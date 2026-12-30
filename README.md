@@ -27,7 +27,7 @@ Projekt telefonu z ekranem 7 cali, zwykłym procesorem x86-64 i dwoma portami US
 
 | Cecha | Projekt |
 | --- | --- |
-| Procesor | Intel Core Ultra 5 226V, 16 GB RAM w obudowie |
+| Procesor | Intel Core Ultra 5 226V, 16 GB RAM w obudowie ([pełna specyfikacja](dokumentacja/procesor.md)) |
 | Dysk | wymienny SSD NVMe M.2 2230 |
 | Ekran | OLED 7 cali, ok. 1280 x 2772 |
 | Porty | 2x USB-C (USB4), bez Jacka i tacki SIM |
@@ -44,6 +44,7 @@ Pojemność, moc ładowania, temperatury i wytrzymałość to obliczenia i szacu
 | Katalog | Zawartość |
 | --- | --- |
 | [dokumentacja](dokumentacja/projekt.md) | pełny opis projektu, źródła danych, ryzyka i plan testów |
+| [specyfikacja procesora](dokumentacja/procesor.md) | dane Intela i osobno założenia projektu |
 | [model-3d](model-3d/) | modele telefonu, etui, podstawki i doku: pliki STEP, źródła i generatory |
 | [plytka-drukowana](plytka-drukowana/) | rozmieszczenie i schematy blokowe w KiCad 7, lista 96 elementów |
 | [druk-probny](druk-probny/) | pliki STL do sprawdzenia kształtu telefonu |

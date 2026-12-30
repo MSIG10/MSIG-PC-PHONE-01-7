@@ -8,7 +8,7 @@ A phone that is a PC.
 
 [Polski opis](README.md)
 
-A concept design for a 7-inch phone built around a regular x86-64 processor (Intel Core Ultra 5 226V, 16 GB RAM) and two USB-C ports. The goal is to install ordinary Windows 11 or Linux from a USB drive.
+A concept design for a 7-inch phone built around a regular x86-64 processor (Intel Core Ultra 5 226V, 16 GB RAM, [full specification](dokumentacja/processor.en.md)) and two USB-C ports. The goal is to install ordinary Windows 11 or Linux from a USB drive.
 
 ## The phone as a desktop PC
 
