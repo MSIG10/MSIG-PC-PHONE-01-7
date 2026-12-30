@@ -17,7 +17,7 @@ part "Wkręty M2,5 i kołki, prawy" {
   sketch axle_plan on yz(105.6 mm) { a = circle(d: 2.5 mm, center: [9.4 mm, 41.2 mm]) }
   axle = extrude(axle_plan, 28.8 mm)
   // Kołek bębenka
-  sketch reel_plan on xy(19.6 mm) { a = circle(d: 3 mm, center: [98.6 mm, 6.6 mm]) }
-  reel_pin = extrude(reel_plan, 12.8 mm)
+  sketch reel_plan on xy(14.8 mm) { a = circle(d: 2.5 mm, center: [114.7 mm, 4.7 mm]) }
+  reel_pin = extrude(reel_plan, 14.3 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

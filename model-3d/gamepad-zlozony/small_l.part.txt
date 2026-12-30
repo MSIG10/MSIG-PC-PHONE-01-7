@@ -1,0 +1,21 @@
+partdown 3
+part "Małe przyciski, lewy" {
+  material "PA12"
+  color "#2f3a40"
+  made by print(process: "SLS")
+  or made by mold, material "ABS"
+  or made by print(process: "FDM"), material "PETG"
+  // Widok i zrzut ekranu
+  sketch caps_plan on xz(7 mm) { a0 = rect(7 mm, 3.6 mm, center: [-95.5 mm, 31 mm], corner: 1.8 mm)
+    a1 = circle(d: 6.4 mm, center: [-95 mm, -19 mm]) }
+  caps = extrude(caps_plan, 2.9 mm)
+  sketch flanges_plan on xz(5.1 mm) { a0 = rect(5.8 mm, 6 mm, center: [-95.5 mm, 31 mm], corner: 1 mm)
+    a1 = circle(d: 6.2 mm, center: [-95 mm, -19 mm]) }
+  flanges = extrude(flanges_plan, 1.92 mm)
+  sketch icons_plan on xz(10 mm) { a0 = rect(2.8 mm, 2 mm, center: [-94.8 mm, 31.2 mm]) - rect(1.8 mm, 1 mm, center: [-94.8 mm, 31.2 mm])
+    a1 = rect(1.7 mm, 0.5 mm, center: [-96.75 mm, 30.15 mm])
+    a2 = rect(3.6 mm, 2.6 mm, center: [-95 mm, -19 mm], corner: 0.4 mm) - rect(2.4 mm, 1.4 mm, center: [-95 mm, -19 mm]) }
+  icons = cut(icons_plan, depth: 0.4 mm)
+  color icons.floor "#f4ead8"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

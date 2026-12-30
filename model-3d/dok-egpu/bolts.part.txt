@@ -1,0 +1,17 @@
+partdown 3
+part "Śruby M4 łączące obie części" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  sketch heads_plan on yz(-63 mm) { a0 = circle(d: 7.2 mm, center: [-40 mm, 12 mm])
+    a1 = circle(d: 7.2 mm, center: [60 mm, 12 mm])
+    a2 = circle(d: 7.2 mm, center: [107 mm, 45 mm])
+    a3 = circle(d: 7.2 mm, center: [205 mm, 12 mm]) }
+  heads = extrude(heads_plan, 2.4 mm)
+  sketch rods_plan on yz(-69 mm) { a0 = circle(d: 3.3 mm, center: [-40 mm, 12 mm])
+    a1 = circle(d: 3.3 mm, center: [60 mm, 12 mm])
+    a2 = circle(d: 3.3 mm, center: [107 mm, 45 mm])
+    a3 = circle(d: 3.3 mm, center: [205 mm, 12 mm]) }
+  rods = extrude(rods_plan, 6.1 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

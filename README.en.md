@@ -27,13 +27,39 @@ A concept design for a phone with a 7-inch 19.5:9 OLED screen (about 1280 x 2772
 
 ## Gamepad
 
-![Top: the phone in the sliding gamepad, seen from the screen side. Bottom: the same set from the back, with the aluminium rail](obrazy/gamepad-en.jpg)
+![Three views: the phone in the extended gamepad, the folded gamepad without the phone, and the phone in the gamepad from the back with two aluminium rails](obrazy/gamepad-en.jpg)
 
 *Rendered from the 3D model. The game library on the screen was drawn for this picture.*
 
-The sliding pad grips the phone in its case from both sides and connects over USB-C, with no battery of its own. A second plug is meant to pass charging through. The sticks and buttons follow an Xbox-like layout. Test files and a description in Polish are in [gamepad](gamepad/).
+- **With the phone:** the pad grips the phone in its case from both sides and connects over USB-C. A second plug is meant to pass charging through.
+- **Without the phone:** the grips slide together to 159 mm, the width of a regular controller. The pad is then meant to work over Bluetooth with its own 1000 mAh battery.
+- **Weight:** about 300 g, or about 720 g with the phone in its case and screen glass.
 
-**The pad has no electronics yet:** its boards and plugs still have to be designed. Strength is an estimate and nobody has tested the prints.
+The sticks and buttons follow an Xbox-like layout. Test files and assembly notes in Polish are in [gamepad](gamepad/).
+
+**The pad has no electronics yet:** its boards, plugs, battery charging and firmware still have to be designed. Strength is an estimate and nobody has tested the prints. Some older Windows games may need the cable or Steam instead of Bluetooth alone.
+
+## Charging stand and dock
+
+Both are shown in the first picture. The phone sits low in them so it is harder to tip over.
+
+- **Qi2 stand:** the bottom of the phone is 12 mm above the desk. At this height you cannot plug a cable in from below.
+- **Monitor dock:** the bottom of the phone is 28 mm above the desk. An 80 mm fan at the back cools the processor area through a heatsink and sends some air to the port electronics. It has HDMI, three data ports, Ethernet and a 3.5 mm jack.
+
+By calculation, both can be tilted by more than 40 degrees before they fall over.
+
+## eGPU dock (concept)
+
+![Top: the dock with a graphics card and the phone from the front. Bottom: from the back, with ports, power supply and card outputs](obrazy/dok-egpu-en.jpg)
+
+*Rendered from the 3D model. This is a concept with no print files.*
+
+A separate, larger dock with a graphics card and an off-the-shelf power supply inside. One USB-C port of the phone connects only to the card, the other provides charging and the ports of the regular dock. It measures 206 x 299 x 174 mm and weighs about 3.7 kg with the phone and card.
+
+- **Card:** fits cards up to about 285 x 125 x 55 mm. In a [2021 test of one card](https://www.engadget.com/2257761/egpu-come-with-limitations/) the loss against a desktop was 7 to 32%.
+- **Intel Arc warning:** Intel says these cards [are not meant for eGPU use](https://www.intel.com/content/www/us/en/support/articles/000098033/graphics.html).
+- **Unconfirmed:** the full 40 Gb/s on the phone's board and card support in UEFI.
+- **Mains power:** only a ready-made certified power supply. An electronics engineer has to design the rest.
 
 ## Updates like on a regular PC
 
@@ -91,10 +117,10 @@ The full documentation is in Polish: [dokumentacja/projekt.md](dokumentacja/proj
 
 | Folder | Contents |
 | --- | --- |
-| `model-3d` | STEP assemblies, text sources and Python generators for the phone, case, stand, dock and gamepad |
+| `model-3d` | STEP assemblies, text sources and Python generators for the phone, case, stand, dock, gamepad and the eGPU dock concept |
 | `plytka-drukowana` | KiCad 7 block-level placement and schematics, parts list |
 | `druk-probny`, `akcesoria` | STL files for test prints, heatsink in STEP |
-| `gamepad` | STL files for the sliding gamepad, rail in DXF and STEP; no electronics |
+| `gamepad` | STL files for the sliding gamepad, two rails in DXF and STEP; no electronics |
 | `obliczenia-ramy` | frame strength calculations |
 
 Licences: hardware CERN-OHL-S-2.0, calculations and helper scripts MIT, documentation and images CC BY-SA 4.0. Details: [LICENCJE.md](LICENCJE.md).

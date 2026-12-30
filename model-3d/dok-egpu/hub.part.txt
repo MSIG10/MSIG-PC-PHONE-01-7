@@ -1,0 +1,41 @@
+partdown 3
+part "Płytka portów i ładowania telefonu" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2b4fa3"
+  mass 55 g
+  bought
+  // rough: hub USB 3.2 z HDMI, USB-C, USB-A, Ethernetem i przetwornicą 12 V na USB-C PD do 65 W, gabaryty założone
+  sketch board_plan on xy(5 mm) { a0 = rect(96 mm, 46 mm, center: [0 mm, 206 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch usbc0_plan on xy(6.6 mm) { a0 = rect(8.8 mm, 8.5 mm, center: [-40 mm, 231.25 mm]) }
+  usbc0 = extrude(usbc0_plan, 3.2 mm)
+  color usbc0 "#c9ced1"
+  sketch hdmi_plan on xy(6.6 mm) { a0 = rect(15 mm, 12.5 mm, center: [-19 mm, 229.25 mm]) }
+  hdmi = extrude(hdmi_plan, 5.6 mm)
+  color hdmi "#c9ced1"
+  sketch usbc1_plan on xy(6.6 mm) { a0 = rect(8.8 mm, 8.5 mm, center: [0 mm, 231.25 mm]) }
+  usbc1 = extrude(usbc1_plan, 3.2 mm)
+  color usbc1 "#c9ced1"
+  sketch usba_plan on xy(6.6 mm) { a0 = rect(13.2 mm, 14.5 mm, center: [17 mm, 228.25 mm]) }
+  usba = extrude(usba_plan, 7.4 mm)
+  color usba "#c9ced1"
+  sketch lan_plan on xy(6.6 mm) { a0 = rect(16 mm, 21.5 mm, center: [39 mm, 224.75 mm]) }
+  lan = extrude(lan_plan, 13.8 mm)
+  color lan "#c9ced1"
+  sketch chip1_plan on xy(6.6 mm) { a0 = rect(12 mm, 12 mm, center: [-6 mm, 205 mm]) }
+  chip1 = extrude(chip1_plan, 1 mm)
+  color chip1 "#2b3033"
+  sketch chip2_plan on xy(6.6 mm) { a0 = rect(8 mm, 8 mm, center: [-34 mm, 207 mm]) }
+  chip2 = extrude(chip2_plan, 0.9 mm)
+  color chip2 "#2b3033"
+  sketch chip3_plan on xy(6.6 mm) { a0 = rect(8 mm, 8 mm, center: [18 mm, 209 mm]) }
+  chip3 = extrude(chip3_plan, 1 mm)
+  color chip3 "#2b3033"
+  sketch pd_plan on xy(6.6 mm) { a0 = rect(20 mm, 14 mm, center: [-36 mm, 191 mm]) }
+  pd = extrude(pd_plan, 7.4 mm)
+  color pd "#e8cf7a"
+  sketch coil_plan on xy(6.6 mm) { a0 = rect(9 mm, 9 mm, center: [-17.5 mm, 189.5 mm]) }
+  coil = extrude(coil_plan, 5.4 mm)
+  color coil "#2b3033"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

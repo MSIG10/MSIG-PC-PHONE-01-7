@@ -72,6 +72,14 @@ part "Przód, prawy uchwyt" {
   sketch small_holes_plan on xz(12 mm) { a0 = rect(7.5 mm, 4.1 mm, center: [96.5 mm, 31 mm], corner: 1.9 mm)
     a1 = circle(d: 6.9 mm, center: [96 mm, -19 mm]) }
   small_holes = cut(small_holes_plan, depth: 5.5 mm)
+  // Wyłącznik na górnej krawędzi, cofnięty, żeby nie przełączał się w plecaku
+  sketch switch_plan on xy(47 mm) { a = rect(4.2 mm, 1.9 mm, center: [95.1 mm, -2.5 mm], corner: 0.6 mm) }
+  switch_slot = cut(switch_plan, depth: 5 mm)
+  sketch nail_plan on xy(47 mm) { a = rect(8 mm, 3.8 mm, center: [95.1 mm, -2.5 mm], corner: 1.6 mm) }
+  nail = cut(nail_plan, depth: 2.9 mm)
+  // Światełko stanu baterii i połączenia
+  sketch led_plan on xz(12 mm) { a0 = circle(d: 1.8 mm, center: [96 mm, 24.4 mm]) }
+  led = cut(led_plan, depth: 5.5 mm)
   // Wycięcie na górny przycisk
   sketch bumper_seat_plan on xz(6.3 mm) { a0 = rect(24.8 mm, 18 mm, center: [120 mm, 51 mm]) }
   bumper_seat = cut(bumper_seat_plan, depth: 11.3 mm)

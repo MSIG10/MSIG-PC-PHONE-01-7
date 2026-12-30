@@ -1,0 +1,23 @@
+partdown 3
+part "Płytka eGPU, klasa ADT-Link UT3G" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2f6f9f"
+  mass 120 g
+  bought
+  // rough: 220 x 65 mm, ASM2464PD, wejście USB4 40 Gb/s, gniazdo x16 pracuje jako PCIe 4.0 x4
+  sketch board_plan on xy(8 mm) { a0 = rect(65 mm, 220 mm, center: [-104 mm, 90 mm]) - circle(d: 3.2 mm, center: [-132 mm, -14 mm]) - circle(d: 3.2 mm, center: [-132 mm, 194 mm]) - circle(d: 3.2 mm, center: [-84 mm, -14 mm]) - circle(d: 3.2 mm, center: [-84 mm, 194 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch slot_plan on xy(9.5 mm) { a0 = rect(7.4 mm, 89 mm, center: [-75.3 mm, 132.5 mm]) - rect(2.4 mm, 83 mm, center: [-75 mm, 132.5 mm]) }
+  slot = extrude(slot_plan, 11 mm)
+  color slot "#22292d"
+  sketch usb_plan on xy(9.5 mm) { a0 = rect(9 mm, 9 mm, center: [-99.5 mm, -17.5 mm], corner: 1 mm) }
+  usb = extrude(usb_plan, 3.2 mm)
+  color usb "#c9ced1"
+  sketch chip_plan on xy(9.5 mm) { a0 = rect(12 mm, 12 mm, center: [-102 mm, 26 mm]) }
+  chip = extrude(chip_plan, 1.2 mm)
+  sketch power_plan on xy(9.5 mm) { a0 = rect(10 mm, 52 mm, center: [-129 mm, 86 mm]) }
+  power = extrude(power_plan, 12 mm)
+  color power "#f4ead8"
+  color chip "#22292d"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

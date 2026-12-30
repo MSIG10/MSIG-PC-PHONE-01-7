@@ -27,13 +27,39 @@ Projekt telefonu z ekranem 7 cali o proporcjach 19,5:9, zwykłym procesorem x86-
 
 ## Gamepad
 
-![U góry telefon w rozsuwanym gamepadzie od strony ekranu, na dole ten sam zestaw od tyłu z aluminiową szyną](obrazy/gamepad.jpg)
+![Trzy widoki: telefon w rozsuniętym gamepadzie, złożony gamepad bez telefonu i telefon w gamepadzie od tyłu z dwiema aluminiowymi szynami](obrazy/gamepad.jpg)
 
 *Obraz z modelu 3D. Biblioteka gier na ekranie jest narysowana na potrzeby obrazu.*
 
-Rozsuwany pad obejmuje telefon w etui z obu stron i łączy się przez USB-C, bez własnej baterii. Drugi wtyk ma przekazywać ładowanie. Układ drążków i przycisków jest podobny do pada Xbox. Pliki próbne i opis są w katalogu [gamepad](gamepad/).
+- **Z telefonem:** pad obejmuje telefon w etui z obu stron i łączy się przez USB-C. Drugi wtyk ma przekazywać ładowanie.
+- **Bez telefonu:** uchwyty zsuwają się do szerokości 159 mm, czyli zwykłego pada. Pad ma wtedy działać przez Bluetooth, z własną baterią 1000 mAh.
+- **Masa:** ok. 300 g, a z telefonem w etui i szkłem ok. 720 g.
 
-**Elektroniki pada jeszcze nie ma:** płytki i wtyki trzeba dopiero zaprojektować. Wytrzymałość jest oszacowana, a wydruków nikt jeszcze nie sprawdził.
+Układ drążków i przycisków jest podobny do pada Xbox. Pliki próbne i opis składania są w katalogu [gamepad](gamepad/).
+
+**Elektroniki pada jeszcze nie ma:** płytki, wtyki, ładowanie baterii i program trzeba dopiero zaprojektować. Wytrzymałość jest oszacowana, a wydruków nikt jeszcze nie sprawdził. Część starszych gier w Windows może wymagać kabla albo Steam zamiast samego Bluetooth.
+
+## Ładowarka i dok
+
+Obie podstawki widać na pierwszym obrazie. Telefon stoi w nich nisko, żeby trudniej go było przewrócić.
+
+- **Podstawka Qi2:** dół telefonu jest 12 mm nad stołem. Na tej wysokości nie podłączysz kabla od dołu.
+- **Dok do monitora:** dół telefonu jest 28 mm nad stołem. Wentylator 80 mm z tyłu chłodzi okolicę procesora przez radiator, a część powietrza kieruje na elektronikę portów. Ma HDMI, trzy porty na dane, Ethernet i jack 3,5 mm.
+
+Według obliczeń oba można przechylić o ponad 40 stopni, zanim się przewrócą. Szczegóły są w [pełnym opisie](dokumentacja/projekt.md#akcesoria).
+
+## Dok z eGPU (koncepcja)
+
+![U góry dok z kartą graficzną i telefonem od przodu, na dole od tyłu: porty, zasilacz i wyjścia karty](obrazy/dok-egpu.jpg)
+
+*Obraz z modelu 3D. To koncepcja, bez plików do druku.*
+
+Osobny, większy dok z kartą graficzną i gotowym zasilaczem w środku. Jeden port USB-C telefonu łączy się tylko z kartą, a drugi daje ładowanie i porty zwykłego doku. Całość ma 206 x 299 x 174 mm i waży ok. 3,7 kg z telefonem i kartą.
+
+- **Karta:** zmieści się karta do ok. 285 x 125 x 55 mm. W [teście jednej karty z 2021 roku](https://www.engadget.com/2257761/egpu-come-with-limitations/) strata względem komputera stacjonarnego wyniosła od 7 do 32%.
+- **Uwaga na Intel Arc:** Intel podaje, że te karty [nie są przeznaczone do eGPU](https://www.intel.com/content/www/us/en/support/articles/000098033/graphics.html).
+- **Niepotwierdzone:** pełna szybkość 40 Gb/s na płycie telefonu i obsługa kart w UEFI.
+- **Zasilanie 230 V:** tylko gotowy, certyfikowany zasilacz. Resztę musi zaprojektować elektronik.
 
 ## Aktualizacje jak w zwykłym komputerze
 
@@ -111,11 +137,11 @@ Pojemność, moc ładowania, temperatury i wytrzymałość to obliczenia i szacu
 | --- | --- |
 | [dokumentacja](dokumentacja/projekt.md) | pełny opis projektu, źródła danych, ryzyka i plan testów |
 | [specyfikacja procesora](dokumentacja/procesor.md) | dane Intela i osobno założenia projektu |
-| [model-3d](model-3d/) | modele telefonu, etui, podstawki, doku i gamepada: pliki STEP, źródła i generatory |
+| [model-3d](model-3d/) | modele telefonu, etui, podstawki, doku, gamepada i koncepcja doku z eGPU: pliki STEP, źródła i generatory |
 | [plytka-drukowana](plytka-drukowana/) | rozmieszczenie i schematy blokowe w KiCad 7, lista 96 elementów |
 | [druk-probny](druk-probny/) | pliki STL do sprawdzenia kształtu telefonu |
 | [akcesoria](akcesoria/) | pliki STL etui, podstawki Qi2 i doku, szkło hartowane na ekran (DXF i STEP), radiator w STEP |
-| [gamepad](gamepad/) | pliki STL rozsuwanego gamepada, szyna w DXF i STEP, opis złożenia; bez elektroniki |
+| [gamepad](gamepad/) | pliki STL rozsuwanego gamepada, dwie szyny w DXF i STEP, opis złożenia; bez elektroniki |
 | [obliczenia-ramy](obliczenia-ramy/) | obliczenia wytrzymałości ramy i ich wyniki |
 
 ## Czego brakuje
@@ -138,13 +164,14 @@ python3 model-3d/generator/telefon.py
 python3 model-3d/generator/etui.py
 python3 model-3d/generator/podstawka_i_dok.py
 python3 model-3d/generator/gamepad.py
+python3 model-3d/generator/dok_z_egpu.py
 python3 model-3d/generator/ramka_i_szklo_probne.py
 python3 plytka-drukowana/zrodlo/przeglad.py
 ```
 
 Skrypty rysujące płytki wymagają KiCad 7, a obliczenia bibliotek wymienionych na początku każdego pliku. Obliczenia pochodzą z roboczego środowiska i mogą wymagać ustawienia ścieżek.
 
-Pliki `.part.txt` i `.asm.txt` to tekstowy zapis modelu z narzędzia 3D Builds w Claude. Nie otworzy ich zwykły program CAD. Dlatego obok są pliki STEP z całymi złożeniami: `telefon.step`, `etui.step`, `podstawka.step`, `dok.step` i `gamepad.step`. Można je otworzyć i zmieniać na przykład w FreeCAD, ale bez historii operacji. Po zmianie generatorów pliki STEP trzeba wyeksportować od nowa.
+Pliki `.part.txt` i `.asm.txt` to tekstowy zapis modelu z narzędzia 3D Builds w Claude. Nie otworzy ich zwykły program CAD. Dlatego obok są pliki STEP z całymi złożeniami: `telefon.step`, `etui.step`, `podstawka.step`, `dok.step`, `gamepad.step`, `gamepad-zlozony.step` i `dok-egpu.step`. Można je otworzyć i zmieniać na przykład w FreeCAD, ale bez historii operacji. Po zmianie generatorów pliki STEP trzeba wyeksportować od nowa.
 
 ## Licencje
 

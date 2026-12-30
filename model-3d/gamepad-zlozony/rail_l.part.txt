@@ -1,0 +1,28 @@
+partdown 3
+part "Szyna aluminiowa, lewa" {
+  material "6061-T6"
+  color "#c9ced1"
+  made by saw then machine
+  or made by laser, material "6061-T6"
+  // Zwykły płaskownik 13 x 5 mm, niemagnetyczny
+  sketch bar_plan on xz(-16.65 mm) { a0 = rect(138 mm, 13 mm, center: [-62.5 mm, 22.2 mm], corner: 2 mm) }
+  bar = extrude(bar_plan, 5 mm)
+  soft = chamfer(edges(bar.start + bar.end, bar.sides), 0.4 mm)
+  // Rowek, w którym zawija się taśma sygnałowa
+  sketch flex_plan on xz(-15.65 mm) { a0 = rect(126.5 mm, 7 mm, center: [-53.75 mm, 22.2 mm]) }
+  flex = cut(flex_plan, depth: 1.1 mm)
+  // Gwinty M3
+  sketch taps_plan on xz(-10.65 mm) { a0 = circle(d: 2.5 mm, center: [-109.8 mm, 22.2 mm])
+    a1 = circle(d: 2.5 mm, center: [-119 mm, 22.2 mm])
+    a2 = circle(d: 2.5 mm, center: [-128.2 mm, 22.2 mm]) }
+  taps = cut(taps_plan, depth: 7 mm)
+  // Gwint M2,5 na kołek oporowy
+  sketch pin_plan on xy(29.7 mm) { a = circle(d: 2.05 mm, center: [2 mm, 13.9 mm]) }
+  pin = cut(pin_plan, depth: 5.4 mm)
+  // Gwinty M2 na koniec sprężyny
+  sketch tape_taps_plan on xz(-10.65 mm) { a0 = circle(d: 1.6 mm, center: [-24.3 mm, 22.2 mm])
+    a1 = circle(d: 1.6 mm, center: [-21.7 mm, 19.2 mm])
+    a2 = circle(d: 1.6 mm, center: [-21.7 mm, 25.2 mm]) }
+  tape_taps = cut(tape_taps_plan, depth: 5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

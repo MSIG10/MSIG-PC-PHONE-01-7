@@ -1,0 +1,14 @@
+partdown 3
+part "Osłonka wtyków" {
+  material "TPU 90A" (density: 1200 kg/m3)
+  color "#c96f3b"
+  made by print(process: "FDM")
+  // Zakłada się na dwa wtyki, gdy pad pracuje bez telefonu
+  sketch plan on yz(76 mm) { a = rect(11 mm, 27 mm, center: [0, 0], corner: 2 mm) }
+  block = extrude(plan, 7.5 mm)
+  soft = fillet(edges(block.start, block.sides), 0.8 mm)
+  sketch holes_plan on yz(83.5 mm) { a = slot(from: [0 mm, 4.61 mm], to: [0 mm, 10.39 mm], width: 2.6 mm)
+    b = slot(from: [0 mm, -10.39 mm], to: [0 mm, -4.61 mm], width: 2.6 mm) }
+  holes = cut(holes_plan, depth: 6.4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

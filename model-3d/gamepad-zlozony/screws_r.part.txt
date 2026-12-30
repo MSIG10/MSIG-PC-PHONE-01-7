@@ -1,0 +1,23 @@
+partdown 3
+part "Wkręty M2,5 i kołki, prawy" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  sketch heads_plan on xz(-9.4 mm) { a0 = circle(d: 4.6 mm, center: [101.5 mm, 40 mm])
+    a1 = circle(d: 4.6 mm, center: [136 mm, 3 mm])
+    a2 = circle(d: 4.6 mm, center: [122 mm, -50 mm])
+    a3 = circle(d: 4.6 mm, center: [97 mm, -30 mm]) }
+  heads = extrude(heads_plan, 1.85 mm)
+  sketch rods_plan on xz(-7.6 mm) { a0 = circle(d: 2.1 mm, center: [101.5 mm, 40 mm])
+    a1 = circle(d: 2.1 mm, center: [136 mm, 3 mm])
+    a2 = circle(d: 2.1 mm, center: [122 mm, -50 mm])
+    a3 = circle(d: 2.1 mm, center: [97 mm, -30 mm]) }
+  rods = extrude(rods_plan, 10 mm)
+  // Oś spustu
+  sketch axle_plan on yz(105.6 mm) { a = circle(d: 2.5 mm, center: [9.4 mm, 41.2 mm]) }
+  axle = extrude(axle_plan, 28.8 mm)
+  // Kołek bębenka
+  sketch reel_plan on xy(14.8 mm) { a = circle(d: 2.5 mm, center: [114.7 mm, 4.7 mm]) }
+  reel_pin = extrude(reel_plan, 14.3 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

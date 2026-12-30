@@ -5,8 +5,8 @@ part "Bębenek sprężyny" {
   made by print(process: "SLS")
   or made by mold, material "ABS"
   or made by print(process: "FDM"), material "PETG"
-  // Obraca się na kołku 3 mm
-  sketch plan on xy(21.5 mm) { a = circle(d: 6.8 mm, center: [98.6 mm, 6.6 mm]) - circle(d: 3.2 mm, center: [98.6 mm, 6.6 mm]) }
-  drum = extrude(plan, 9 mm)
+  // Obraca się na kołku 2,5 mm
+  sketch plan on xy(17 mm) { a = circle(d: 11.2 mm, center: [114.7 mm, 4.7 mm]) - circle(d: 2.8 mm, center: [114.7 mm, 4.7 mm]) }
+  drum = extrude(plan, 10.4 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

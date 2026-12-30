@@ -1,0 +1,40 @@
+partdown 3
+part "Gotowy zasilacz SFX 450 W" {
+  material "Power supply" (density: 1500 kg/m3)
+  color "#2b3033"
+  mass 1200 g
+  bought
+  // rough: standard SFX 125 x 100 x 63,5 mm, z certyfikatem i własnym gniazdem sieciowym
+  sketch box_plan on xy(24.6 mm) { a0 = rect(125 mm, 100 mm, center: [0 mm, 183.6 mm], corner: 2 mm) }
+  box = extrude(box_plan, 63.5 mm)
+  sketch fan_well_plan on xy(90 mm) { a0 = circle(d: 92 mm, center: [0 mm, 183 mm]) }
+  fan_well = cut(fan_well_plan, depth: 6 mm)
+  sketch grille_plan on xy(83 mm) { a0 = circle(d: 88 mm, center: [0 mm, 183 mm]) - circle(d: 85 mm, center: [0 mm, 183 mm])
+    a1 = circle(d: 66 mm, center: [0 mm, 183 mm]) - circle(d: 63 mm, center: [0 mm, 183 mm])
+    a2 = circle(d: 44 mm, center: [0 mm, 183 mm]) - circle(d: 41 mm, center: [0 mm, 183 mm])
+    a3 = circle(d: 22 mm, center: [0 mm, 183 mm]) - circle(d: 19 mm, center: [0 mm, 183 mm])
+    a4 = rect(92 mm, 2.8 mm, center: [0 mm, 183 mm])
+    a5 = rect(2.8 mm, 92 mm, center: [0 mm, 183 mm]) }
+  grille = extrude(grille_plan, 4.5 mm)
+  color grille "#8a949a"
+  // Gniazdo sieciowe i wyłącznik
+  sketch socket_plan on xz(-236.4 mm) { a0 = rect(28 mm, 22 mm, center: [40 mm, 49 mm], corner: 2 mm) - rect(20 mm, 14 mm, center: [40 mm, 49 mm], corner: 3 mm) }
+  socket = extrude(socket_plan, 3.2 mm)
+  sketch switch_plan on xz(-236.4 mm) { a0 = rect(20 mm, 12 mm, center: [40 mm, 72 mm], corner: 1 mm) }
+  switch = extrude(switch_plan, 3.2 mm)
+  color socket "#0f1214"
+  color switch "#c9ced1"
+  sketch exhaust_plan on xz(-234.4 mm) { a0 = slot(from: [-50 mm, 38 mm], to: [-50 mm, 76 mm], width: 3.4 mm)
+    a1 = slot(from: [-43 mm, 38 mm], to: [-43 mm, 76 mm], width: 3.4 mm)
+    a2 = slot(from: [-36 mm, 38 mm], to: [-36 mm, 76 mm], width: 3.4 mm)
+    a3 = slot(from: [-29 mm, 38 mm], to: [-29 mm, 76 mm], width: 3.4 mm)
+    a4 = slot(from: [-22 mm, 38 mm], to: [-22 mm, 76 mm], width: 3.4 mm)
+    a5 = slot(from: [-15 mm, 38 mm], to: [-15 mm, 76 mm], width: 3.4 mm)
+    a6 = slot(from: [-8 mm, 38 mm], to: [-8 mm, 76 mm], width: 3.4 mm)
+    a7 = slot(from: [-1 mm, 38 mm], to: [-1 mm, 76 mm], width: 3.4 mm)
+    a8 = slot(from: [6 mm, 38 mm], to: [6 mm, 76 mm], width: 3.4 mm)
+    a9 = slot(from: [13 mm, 38 mm], to: [13 mm, 76 mm], width: 3.4 mm) }
+  exhaust = extrude(exhaust_plan, 1 mm)
+  color exhaust "#0f1214"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

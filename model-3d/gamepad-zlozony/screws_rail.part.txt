@@ -1,0 +1,18 @@
+partdown 3
+part "Śruby prawej szyny" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  sketch heads_plan on xz(-27.1 mm) { a0 = circle(d: 5.6 mm, center: [110.8 mm, 22.2 mm])
+    a1 = circle(d: 5.6 mm, center: [120 mm, 22.2 mm])
+    a2 = circle(d: 5.6 mm, center: [129.2 mm, 22.2 mm]) }
+  heads = extrude(heads_plan, 1.7 mm)
+  sketch rods_plan on xz(-25.5 mm) { a0 = circle(d: 2.49 mm, center: [110.8 mm, 22.2 mm])
+    a1 = circle(d: 2.49 mm, center: [120 mm, 22.2 mm])
+    a2 = circle(d: 2.49 mm, center: [129.2 mm, 22.2 mm]) }
+  rods = extrude(rods_plan, 6.9 mm)
+  // Kołek oporowy M2,5
+  sketch stop_plan on xy(14.6 mm) { a = circle(d: 2.04 mm, center: [-1 mm, 21.5 mm]) }
+  stop = extrude(stop_plan, 5.1 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

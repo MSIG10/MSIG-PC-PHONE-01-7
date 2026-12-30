@@ -14,9 +14,6 @@ part "Tył, prawy uchwyt" {
   sketch s31_plan on xz(-29.5 mm) { a0 = polygon([[108 mm, 22 mm], [126 mm, 22 mm], [132 mm, 16 mm], [131 mm, -40 mm], [125.5 mm, -49 mm], [117 mm, -48 mm], [111.5 mm, -38 mm], [108 mm, -28 mm]], corner: [5 mm, 6 mm, 8 mm, 12 mm, 6 mm, 5 mm, 5 mm, 5 mm]) }
   sketch s33_plan on xz(-32.5 mm) { a0 = polygon([[113 mm, 16 mm], [122 mm, 16 mm], [126 mm, 11 mm], [125 mm, -36 mm], [121.5 mm, -43 mm], [118.5 mm, -42 mm], [115.5 mm, -34 mm], [113 mm, -24 mm]], corner: [3 mm, 3 mm, 4 mm, 7 mm, 2 mm, 2 mm, 3 mm, 3 mm]) }
   hump = loft([s10_plan, s22_plan, s31_plan, s33_plan])
-  // Zamknięta prowadnica szyny za telefonem, bliżej górnej krawędzi, żeby plecy oddawały ciepło
-  sketch sleeve_plan on xz(-22.8 mm) { a0 = rect(93 mm, 29 mm, center: [52.5 mm, 26 mm], corner: 3 mm) }
-  sleeve = extrude(sleeve_plan, 14.8 mm)
   // Miejsce na koniec telefonu w etui
   sketch pocket_plan on xz(0 mm) { a0 = rect(26.2 mm, 83.8 mm, center: [73.1 mm, 0 mm]) }
   pocket = cut(pocket_plan, depth: 7.55 mm)
@@ -26,6 +23,22 @@ part "Tył, prawy uchwyt" {
   sketch h1_plan on xz(-9.8 mm) { a0 = (offset(polygon([[84 mm, 44.2 mm], [134 mm, 46.5 mm], [143 mm, 30 mm], [142 mm, -46 mm], [131 mm, -66 mm], [112 mm, -64 mm], [103 mm, -45.5 mm], [84 mm, -44.2 mm]], corner: [3 mm, 9 mm, 14 mm, 22 mm, 11 mm, 8 mm, 7 mm, 3 mm]), -2.4 mm) & rect(68.3 mm, 160 mm, center: [125.85 mm, 0 mm])) - rect(54.6 mm, 54.2 mm, center: [132.7 mm, 52.9 mm]) }
   sketch h2_plan on xz(-20.5 mm) { a0 = (offset(polygon([[95 mm, 38 mm], [131 mm, 39 mm], [140 mm, 27 mm], [139.5 mm, -45 mm], [129 mm, -62 mm], [114 mm, -60 mm], [106 mm, -44 mm], [96 mm, -38 mm]], corner: [4 mm, 8 mm, 12 mm, 20 mm, 10 mm, 7 mm, 6 mm, 4 mm]), -2.4 mm) & rect(68.3 mm, 160 mm, center: [125.85 mm, 0 mm])) - rect(54.6 mm, 54.2 mm, center: [132.7 mm, 52.9 mm]) }
   hollow_deep = cut(loft: [h1_plan, h2_plan])
+  // Kanał, w którym po złożeniu chowa się środkowa prowadnica i obie szyny
+  sketch guide_plan on yz(76.2 mm) { a = rect(19.95 mm, 22.1 mm, center: [17.975 mm, 22.2 mm], corner: 3 mm) }
+  guide = extrude(guide_plan, 20.8 mm)
+  sketch guide_in_plan on yz(90 mm) { a = rect(18.7 mm, 22.1 mm, center: [18.6 mm, 22.2 mm], corner: 1.5 mm) }
+  guide_in = extrude(guide_in_plan, 19 mm)
+  // Tu szyna jest skręcona z uchwytem na długości 25 mm
+  sketch grip_plan on yz(107 mm) { a = rect(16.15 mm, 16.8 mm, center: [17.225 mm, 22.2 mm], corner: 1.2 mm) }
+  grip = extrude(grip_plan, 27.6 mm)
+  // Zaczep na górny brzeg docisku baterii
+  sketch lip_plan on xz(-12.5 mm) { a0 = rect(13 mm, 6.8 mm, center: [116.5 mm, 11 mm]) }
+  lip = extrude(lip_plan, 3.5 mm)
+  // Słupek pod docisk baterii
+  sketch cell_posts_plan on xz(-21 mm) { a0 = circle(d: 5 mm, center: [116.5 mm, -42.4 mm]) }
+  cell_posts = extrude(cell_posts_plan, 7.2 mm)
+  sketch cell_taps_plan on xz(-12 mm) { a0 = circle(d: 1.7 mm, center: [116.5 mm, -42.4 mm]) }
+  cell_taps = cut(cell_taps_plan, depth: 7.6 mm)
   // Słupki na wkręty M2,5
   sketch post0_plan on xz(-13.5 mm) { a0 = circle(d: 8 mm, center: [101.5 mm, 40 mm]) }
   post0 = extrude(post0_plan, 10.5 mm)
@@ -46,8 +59,10 @@ part "Tył, prawy uchwyt" {
     a3 = circle(d: 5.2 mm, center: [97 mm, -30 mm]) }
   screw_heads = cut(screw_heads_plan, depth: 37.5 mm)
   // Wycięcie na spust
-  sketch trig_seat_plan on xz(-5.5 mm) { a0 = rect(24.8 mm, 42 mm, center: [120 mm, 49 mm]) }
+  sketch trig_seat_plan on xz(-5.5 mm) { a0 = rect(24.8 mm, 39.1 mm, center: [120 mm, 50.45 mm]) }
   trig_seat = cut(trig_seat_plan, depth: 39.5 mm)
+  sketch trig_low_plan on xz(-25.4 mm) { a0 = rect(24.8 mm, 42 mm, center: [120 mm, 49 mm]) }
+  trig_low = cut(trig_low_plan, depth: 19.6 mm)
   // Oś spustu, stalowy kołek 2,5 mm
   sketch axle_plan on yz(134.6 mm) { a = circle(d: 2.55 mm, center: [9.4 mm, 41.2 mm]) }
   axle = cut(axle_plan, depth: 30 mm)
@@ -61,33 +76,39 @@ part "Tył, prawy uchwyt" {
   plug_windows = cut(plug_plan, depth: 12 mm)
   sketch plug_seat_plan on xz(0 mm) { a0 = rect(4 mm, 28.8 mm, center: [90.7 mm, 0 mm]) }
   plug_seat = cut(plug_seat_plan, depth: 6.8 mm)
-  // Kanał szyny 20 x 4 mm z zaokrąglonymi narożami, żeby nie pękał
-  sketch rail_plan on yz(97 mm) { a = rect(4.55 mm, 20.6 mm, center: [14.775 mm, 26 mm], corner: 0.8 mm) }
-  rail = cut(rail_plan, depth: 100 mm)
-  // Dwa żeberka trzymają bębenek sprężyny
-  sketch reel_ribs_plan on xz(-12.45 mm) { a0 = rect(13 mm, 1.6 mm, center: [95.5 mm, 20.2 mm])
-    a1 = rect(13 mm, 1.6 mm, center: [95.5 mm, 31.8 mm]) }
-  reel_ribs = extrude(reel_ribs_plan, 9.45 mm)
-  sketch reel1_plan on xy(21.2 mm) { a = slot(from: [98.6 mm, 0 mm], to: [98.6 mm, 6.6 mm], width: 3.2 mm) }
-  reel1 = cut(reel1_plan, depth: 2 mm)
-  sketch reel2_plan on xy(32.8 mm) { a = slot(from: [98.6 mm, 0 mm], to: [98.6 mm, 6.6 mm], width: 3.2 mm) }
-  reel2 = cut(reel2_plan, depth: 2 mm)
-  // Miejsce na taśmę sygnałową za szyną
-  sketch flex_plan on xz(-12.5 mm) { a0 = rect(100 mm, 15.8 mm, center: [50 mm, 26 mm]) }
-  flex = cut(flex_plan, depth: 7.8 mm)
-  // Rowek na taśmę sprężyny
-  sketch tape_plan on xz(-12 mm) { a0 = rect(65 mm, 9.2 mm, center: [62.5 mm, 26 mm]) }
-  tape = cut(tape_plan, depth: 1 mm)
-  // Dwie śruby M3 przechodzą przez szczelinę szyny i zatrzymują ją na końcu ruchu
-  sketch pins_plan on xz(-12 mm) { a0 = circle(d: 3.2 mm, center: [10 mm, 26 mm])
-    a1 = circle(d: 3.2 mm, center: [22 mm, 26 mm]) }
-  pins = cut(pins_plan, depth: 33 mm)
-  sketch pin_taps_plan on xz(-8.8 mm) { a0 = circle(d: 2.6 mm, center: [10 mm, 26 mm])
-    a1 = circle(d: 2.6 mm, center: [22 mm, 26 mm]) }
-  pin_taps = cut(pin_taps_plan, depth: 4.2 mm)
-  sketch pin_heads_plan on xz(-21.8 mm) { a0 = circle(d: 6 mm, center: [10 mm, 26 mm])
-    a1 = circle(d: 6 mm, center: [22 mm, 26 mm]) }
-  pin_heads = cut(pin_heads_plan, depth: 23.2 mm)
+  // Półka pod bębenek sprężyny
+  sketch reel_rib_plan on xz(-10 mm) { a0 = rect(14.2 mm, 3 mm, center: [114.7 mm, 14.9 mm]) }
+  reel_rib = extrude(reel_rib_plan, 8.5 mm)
+  // Miejsce na sprężynę, wkłada się ją od przodu
+  sketch reel_plan on xy(27.7 mm) { a = slot(from: [114.7 mm, -5 mm], to: [114.7 mm, 4.7 mm], width: 14 mm) }
+  reel = cut(reel_plan, depth: 11.3 mm)
+  sketch reel_open_plan on xz(-6 mm) { a0 = rect(13.7 mm, 11.3 mm, center: [114.85 mm, 22.05 mm]) }
+  reel_open = cut(reel_open_plan, depth: 5.3 mm)
+  sketch reel1_plan on xy(16.5 mm) { a = slot(from: [114.7 mm, -3 mm], to: [114.7 mm, 4.7 mm], width: 2.7 mm) }
+  reel1 = cut(reel1_plan, depth: 1.8 mm)
+  sketch reel2_plan on xy(29.3 mm) { a = slot(from: [114.7 mm, -3 mm], to: [114.7 mm, 4.7 mm], width: 2.7 mm) }
+  reel2 = cut(reel2_plan, depth: 1.8 mm)
+  // Kanał prowadnicy z luzem 0,25 mm
+  sketch channel_plan on yz(106.2 mm) { a = rect(17.1 mm, 18.9 mm, center: [17.8 mm, 22.2 mm]) }
+  channel = cut(channel_plan, depth: 46.2 mm)
+  // Miejsce na obie szyny obok siebie
+  sketch rails_plan on yz(132.9 mm) { a = rect(12.5 mm, 13.6 mm, center: [17.25 mm, 22.2 mm], corner: 0.5 mm) }
+  rails = cut(rails_plan, depth: 32.9 mm)
+  // Rowek na kołek oporowy drugiej szyny
+  sketch pin_way_plan on yz(130.8 mm) { a = rect(3.2 mm, 1.9 mm, center: [13.9 mm, 28.95 mm]) }
+  pin_way = cut(pin_way_plan, depth: 30.8 mm)
+  // Trzy śruby M3 wchodzą w nagwintowaną szynę
+  sketch pins_plan on xz(-20 mm) { a0 = circle(d: 3.3 mm, center: [110.8 mm, 22.2 mm])
+    a1 = circle(d: 3.3 mm, center: [120 mm, 22.2 mm])
+    a2 = circle(d: 3.3 mm, center: [129.2 mm, 22.2 mm]) }
+  pins = cut(pins_plan, depth: 25 mm)
+  sketch pin_heads_plan on xz(-25.4 mm) { a0 = circle(d: 6 mm, center: [110.8 mm, 22.2 mm])
+    a1 = circle(d: 6 mm, center: [120 mm, 22.2 mm])
+    a2 = circle(d: 6 mm, center: [129.2 mm, 22.2 mm]) }
+  pin_heads = cut(pin_heads_plan, depth: 19.6 mm)
+  // Wyjście taśmy sygnałowej
+  sketch flex_plan on xz(-12 mm) { a0 = rect(8 mm, 4.5 mm, center: [114 mm, 14.25 mm]) }
+  flex = cut(flex_plan, depth: 11.7 mm)
   frame trig = place(origin: [122 mm, 9.4 mm, 41.2 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame slide = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
   // Telefon leży poziomo, górą w lewo, portami w prawo

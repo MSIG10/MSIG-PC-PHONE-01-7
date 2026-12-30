@@ -561,18 +561,35 @@ Przed produkcją wyniki musi sprawdzić konstruktor, a potem potrzebne są prób
 
 ## Akcesoria
 
-Są trzy akcesoria dopasowane do telefonu: etui, podstawka do ładowania bezprzewodowego i dok do monitora z wentylatorem. Telefon pasuje do podstawki i doku w etui, a bez etui z małą wkładką. Wszystkie trzy istnieją na razie tylko jako modele 3D i pliki do próbnego wydruku. Etui uzupełnia szkło hartowane na ekran.
+Są cztery akcesoria dopasowane do telefonu: etui, podstawka do ładowania bezprzewodowego, dok do monitora z wentylatorem i rozsuwany gamepad. Piąte, dok z kartą graficzną w środku, jest na razie koncepcją bez plików do druku. Wszystkie pasują do telefonu w etui. Bez etui podstawka do ładowania, dok i gamepad potrzebują małych wkładek. Istnieją tylko jako modele 3D i pliki do próbnego wydruku. Etui uzupełnia szkło hartowane na ekran.
 
 | Cecha | Etui | Podstawka | Dok do monitora |
 | --- | --- | --- | --- |
 | Model 3D | [Etui](../model-3d/etui/) | [Podstawka Qi2](../model-3d/podstawka/) | [Dok z wentylatorem](../model-3d/dok/) |
-| Wymiary | 83,2 x 171,2 x 16,6 mm | 84 x 138 x 107 mm | 124 x 148 x 190 mm i nóżki 12 mm |
-| Masa bez telefonu | ok. 30 g | ok. 0,5 kg | ok. 1 kg |
+| Wymiary | 83,2 x 171,2 x 16,6 mm | 100 x 138 x 91 mm | 124 x 132 x 157 mm |
+| Masa bez telefonu | ok. 30 g | ok. 0,5 kg | ok. 0,9 kg |
 | Złącza | Dół osłonięty, otwory na dwie wtyczki USB-C, głośnik i mikrofon | USB-C na dole z tyłu | HDMI, 2x USB-C i 1x USB-A na dane, USB-C zasilanie, Ethernet, Jack 3,5 |
 | Główne części | TPU 90A, magnesy Qi2 46–54 mm | Moduł ładowarki Qi2 15 W, klasa [NuVolta Nu222](https://en.prnasia.com/releases/global/nuvolta-qi2-mpp-module-global-debut-431358.shtml) | Płytka huba z HDMI 4K 60 Hz, na przykład z układem [Parade PS188](https://www.paradetech.com/zh-hant/%E7%94%A2%E5%93%81%E4%BB%8B%E7%B4%B9/ps188/) |
-| Chłodzenie | Brak | Brak | Wentylator 80 x 80 x 25 mm w dolnej części, na przykład [Noctua NF-A8 5V PWM](https://www.noctua.at/en/products/nf-a8-5v-pwm/specifications), najwyżej 17,7 dB(A) według producenta |
-| Stalowy ciężarek | Brak | 64 x 88 x 8 mm | 2 sztuki 16 x 73 x 33 mm |
+| Chłodzenie | Brak | Brak | Wentylator 80 x 80 x 25 mm z tyłu, na przykład [Noctua NF-A8 5V PWM](https://www.noctua.at/en/products/nf-a8-5v-pwm/specifications), najwyżej 17,7 dB(A) według producenta |
+| Stalowy ciężarek | Brak | 80 x 78 x 8 mm | 50 x 12 x 110 mm |
 | Próba w symulacji | Leży stabilnie przy nacisku 3 N na róg ekranu | Stoi przy nacisku 3 N na górę ekranu | Stoi przy nacisku 4 N na górę ekranu |
+
+### Telefon stoi niżej
+
+Podstawka trzyma teraz telefon 12 mm nad stołem zamiast 28 mm, a dok 28 mm zamiast 69 mm. Oba zestawy można przechylić o ponad 40 stopni, zanim się przewrócą. Wcześniej wystarczyło około 30.
+
+![Dok i podstawka z boku przed zmianą i po zmianie, w tej samej skali](../obrazy/akcesoria-nizej.png)
+
+*Dok i podstawka z boku przed zmianą i po zmianie, w tej samej skali*
+
+| Siła, przy której zestaw zaczyna się przewracać | Dok wcześniej | Dok teraz | Podstawka wcześniej | Podstawka teraz |
+| --- | --- | --- | --- | --- |
+| Do przodu | 2,7 N | 3,8 N | 2,9 N | 3,2 N |
+| Do tyłu | 5,5 N | 5,1 N | 3,9 N | 4,3 N |
+| W bok | 3,5 N | 4,1 N | 1,9 N | 2,6 N |
+| Na skos do tyłu | 4,5 N | 5,8 N | 2,6 N | 3,7 N |
+
+Siłę liczono w górnej części ekranu, 150 mm od dołu telefonu. Dok jest teraz lżejszy i krótszy, dlatego przy pchaniu prosto do tyłu wypada minimalnie słabiej. We wszystkich innych kierunkach jest lepiej.
 
 ### Etui
 
@@ -617,80 +634,121 @@ Gotowe szkło ze sklepu raczej nie będzie pasować, bo ekran ma własny wymiar.
 
 ### Podstawka do ładowania
 
-![Podstawka z telefonem w nowym etui: przód, port USB-C na dole z tyłu, bok i spód](../obrazy/podstawka-qi2.png)
+![Niższa podstawka z telefonem w etui: widok z ukosa, przód, bok i spód ze stalową płytką](../obrazy/podstawka-qi2.png)
 
-*Podstawka z telefonem w nowym etui: przód, port USB-C na dole z tyłu, bok i spód*
+*Niższa podstawka z telefonem w etui: widok z ukosa, przód, bok i spód ze stalową płytką*
 
-Port USB-C jest na dole z tyłu, więc przewód nie przechodzi obok telefonu. Magnesy przyciągają telefon do ładowarki, a dwa haczyki podpierają jego dolną krawędź. Oba porty telefonu zostają wolne. Telefon bez etui stawia się na małej wkładce nasuwanej na haczyki. Przy ładowaniu bezprzewodowym telefon grzeje się bardziej niż przy kablu, więc podstawka nadaje się do odkładania telefonu, a nie do długiej pracy pod obciążeniem.
+Port USB-C jest na dole z tyłu, więc przewód nie przechodzi obok telefonu. Magnesy przyciągają telefon do ładowarki, a dwa haczyki podpierają jego dolną krawędź. Telefon stoi nisko, więc na podstawce nie podłączysz do niego kabla od dołu. Telefon bez etui stawia się na małej wkładce nasuwanej na haczyki. Przy ładowaniu bezprzewodowym telefon grzeje się bardziej niż przy kablu, więc podstawka nadaje się do odkładania telefonu, a nie do długiej pracy pod obciążeniem.
 
 ### Dok do monitora
 
-![Dok z telefonem w etui: przód, złącza z tyłu, bok z szerokim tunelem powietrza i spód z osłoną wentylatora 80 mm](../obrazy/dok-do-monitora.png)
+![Dok z wentylatorem z tyłu: widok z ukosa, tył ze złączami i przekrój z drogą powietrza](../obrazy/dok-do-monitora.png)
 
-*Dok z telefonem w etui: przód, złącza z tyłu, bok z szerokim tunelem powietrza i spód z osłoną wentylatora 80 mm*
+*Dok z wentylatorem z tyłu: widok z ukosa, tył ze złączami i przekrój z drogą powietrza*
 
 Telefon w etui wsuwa się na wtyk USB-C, a jego drugi port zostaje dostępny z przodu. Telefon bez etui stoi na wkładce, dzięki której trafia na wtyk na tej samej wysokości. Z tyłu doku są zasilanie USB-C, HDMI, USB-C, USB-A i Ethernet. Drugi port USB-C i Jack 3,5 są z prawej strony, żeby łatwo było po nie sięgnąć.
 
-Wentylator nadal leży w dolnej części podstawy i bierze powietrze od spodu. W pierwszej wersji wylot był za wąski: przez dok przechodziła tylko około jedna czwarta powietrza, które ten wentylator przetłacza swobodnie. Prawie 90% ciśnienia traciło się w wąskim przejściu, tunelu i na wylocie, więc wentylator głównie szumiał.
+Wentylator 80 mm jest teraz z tyłu, na wysokości od portów USB do procesora. Dmucha prosto na plecki telefonu, a potem powietrze się dzieli. Większa część idzie w górę przez radiator przy procesorze i wychodzi górą. Reszta schodzi do podstawy, chłodzi elektronikę portów i wychodzi szczelinami po bokach.
 
-![Przekrój doku przed zmianą i po zmianie. Stary wylot miał 60 x 8 mm, nowy ma 73 x 24 mm, a powietrze idzie z wentylatora prosto w górę](../obrazy/dok-przeplyw.png)
+| Szacunek przy 8 W, telefon w etui | Poprzedni dok | Obecny dok |
+| --- | --- | --- |
+| Plecki przy procesorze, pełne obroty (2200 obr/min) | ok. 19 °C ponad pokój | ok. 19 °C ponad pokój |
+| Cicho, ok. 1550 obr/min | ok. 21 °C | ok. 20 °C |
+| Słaby styk etui z radiatorem | ok. 22 °C | ok. 21 °C |
+| Powietrze przez radiator | ok. 22 m³/h | ok. 17 m³/h |
+| Powietrze przez elektronikę portów | niepoliczone | ok. 4 m³/h |
 
-*Przekrój doku przed zmianą i po zmianie. Stary wylot miał 60 x 8 mm, nowy ma 73 x 24 mm, a powietrze idzie z wentylatora prosto w górę*
+Temperatura procesora wychodzi więc praktycznie taka sama, a elektronika portów dostaje własny strumień powietrza.
 
-| Szacunek | Przed zmianą | Po zmianie, pełne obroty | Po zmianie, cicho |
-| --- | --- | --- | --- |
-| Wentylator | 60 mm, 3500 obr/min | 80 mm, 2200 obr/min | 80 mm, ok. 1550 obr/min |
-| Najwęższe miejsce wylotu | 56 x 7 mm | 73 x 18 mm | 73 x 18 mm |
-| Przepływ powietrza | ok. 6 m³/h | ok. 23 m³/h | ok. 16 m³/h |
-| Chłodzenie plecków telefonu | punkt odniesienia | o ok. 1/3 lepsze | takie samo |
-| Hałas samego wentylatora | 19,8 dB(A) | 17,7 dB(A) | ok. 10 dB(A) |
+- **Radiator:** aluminiowa płytka 80,8 x 50 x 2,5 mm z 11 żeberkami 1 x 14 mm, około 47 g, 4 wkręty M2. Między nim a etui jest miękka podkładka termiczna 71 x 48 x 0,5 mm. Bez radiatora plecki byłyby cieplejsze o około 4 °C.
+- **Podpora:** żebro 2 mm pośrodku tunelu sprawia, że telefon odłożony krzywo nie wpada do środka.
+- **Element przy wylocie:** zwężenie ani łopatka nie pomagają. W symulacji poprzedniego doku zwężenie podnosiło temperaturę nawet o 0,4 °C, a najlepsza łopatka obniżała ją tylko o 0,3 °C.
+- **Wtyk USB-C:** jest na małej płytce schowanej pod telefonem. Trzyma go od środka drukowany docisk na dwóch wkrętach M2,5 x 10, a do elektroniki portów idzie krótka taśma.
+- **Drugi port telefonu:** wycięcie z przodu sięga teraz do samego stołu i mieści kątową wtyczkę.
+- **Hałas:** producent podaje [17,7 dB(A)](https://www.noctua.at/en/products/nf-a8-5v-pwm/specifications) przy pełnych obrotach, bez obudowy. W doku będzie głośniej, dlatego lepiej używać niższych obrotów.
+- **Bezpieczeństwo:** osłona z tyłu i kratka w tunelu chronią palce przed łopatkami.
+- **Miejsce:** za dokiem trzeba zostawić kilka centymetrów, bo tam wchodzi powietrze.
 
-- **Opór:** przy tym samym przepływie spadł z około 18 Pa do około 1 Pa.
-- **Hałas:** liczby dla pełnych obrotów podaje producent dla wentylatora bez obudowy ([60 mm](https://www.noctua.at/en/products/nf-a6x15-5v-pwm/specifications), [80 mm](https://www.noctua.at/en/products/nf-a8-5v-pwm/specifications)). Wartość dla cichej pracy wynika z [zależności hałasu od obrotów](https://www.electronics-cooling.com/2019/03/managing-cooling-fan-noise-in-product-design/). W doku będzie głośniej, a w starym najbardziej, bo dławiony wentylator może szumieć o 5 dB lub więcej mocniej.
-- **Wlot:** nóżki są wyższe, a kratka leży 7 mm od łopatek. Kratka tuż przy wentylatorze [podnosi hałas](https://www.noctua.at/en/expertise/tech/na-fg1-improvements-from-offset-mounting) średnio o 1,2 dB(A).
-- **Elektronika:** część powietrza przechodzi przez okno w ściance i chłodzi płytkę huba.
-- **Bezpieczeństwo:** kratki od spodu i pod lejem mają przerwy do 8 mm, żeby palce i drobiazgi nie trafiły w łopatki.
-- **Koszt:** podstawa jest wyższa o 10 mm, a dok cięższy o około 0,1 kg.
+Temperatury dotyczą plecków przy procesorze, a nie samego układu. Najmniej pewny jest styk etui z radiatorem, dlatego tabela ma osobny wiersz na słaby styk. To obliczenia, bez pomiarów, więc temperaturę i hałas trzeba zmierzyć na wydruku. Aluminium leży około 1 cm od anten Wi-Fi, więc zasięg w doku trzeba sprawdzić na prototypie.
 
-To obliczenia ze współczynnikami strat, bez pomiarów. Późniejsza symulacja przepływu w samym tunelu dała podobny opór i podobne chłodzenie. Hałas i temperaturę trzeba zmierzyć na wydruku. Płytka huba musi umieć regulować obroty wentylatora.
+### Rozsuwany gamepad
 
-### Radiator za procesorem i podpora pośrodku
+![Gamepad z telefonem ma 285 mm, a po złożeniu 159 mm, tyle co zwykły pad. Przekrój pokazuje dwie szyny i środkową prowadnicę](../obrazy/gamepad-skladanie.png)
 
-Przy górze tunelu, dokładnie za procesorem, jest teraz aluminiowy radiator. Płaską stroną dotyka plecków etui, a 11 rzadkich żeberek stoi w strumieniu powietrza. Szacunkowo procesor ma dzięki niemu o 4 do 7 °C chłodniej, a przepływ spada tylko z około 23 do 22 m³/h.
+*Gamepad z telefonem ma 285 mm, a po złożeniu 159 mm, tyle co zwykły pad. Przekrój pokazuje dwie szyny i środkową prowadnicę*
 
-![Dok bez telefonu z radiatorem i podporą pośrodku oraz przekrój z telefonem w etui i drogą powietrza](../obrazy/dok-radiator.png)
+Telefon leży poziomo między dwoma uchwytami. Bez telefonu uchwyty zsuwają się do siebie i pad ma szerokość zwykłego pada. Dwie aluminiowe szyny mijają się obok siebie w środkowej prowadnicy, a po złożeniu chowają się w uchwytach. Uchwyty dociąga sprężyna. [Model 3D gamepada](../model-3d/gamepad/) pokazuje go z telefonem, a [drugi model](../model-3d/gamepad-zlozony/) po złożeniu.
 
-*Dok bez telefonu z radiatorem i podporą pośrodku oraz przekrój z telefonem w etui i drogą powietrza*
+| Cecha | Wartość |
+| --- | --- |
+| Wymiary z telefonem | 285 x 116 x 51 mm |
+| Szerokość po złożeniu | 159 mm, w poprzedniej wersji 237 mm. Zwykły pad Xbox ma 153 mm, a pad PS5 160 mm |
+| Masa | pad ok. 300 g, z telefonem w etui i szkłem ok. 720 g |
+| Dla porównania | [Switch 2 ok. 535 g](https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/), [Steam Deck OLED ok. 640 g](https://www.phonearena.com/reviews/nintendo-switch-2-vs-steam-deck-oled_id7193), sam pad [Razer Kishi V3 Pro 268 g](https://www.techradar.com/uk/gaming/razer-kishi-v3-pro-review) |
+| Przyciski | dwa drążki, krzyżak, A B X Y, dwa górne przyciski, dwa spusty i cztery małe przyciski |
+| Połączenie | USB-C, gdy telefon jest w padzie, a Bluetooth, gdy pad jest odpięty |
+| Telefon | w etui bez dodatków, bez etui z dwiema miękkimi wkładkami |
+| Materiał | nylon PA12, dwie szyny z aluminium 13 x 5 mm |
 
-| Ile stopni ponad temperaturę pokoju przy 8 W, telefon w etui | Sam tunel | Z radiatorem | Z radiatorem, słaby styk |
-| --- | --- | --- | --- |
-| Pełne obroty, 2200 obr/min | ok. 26 °C | ok. 19 °C | ok. 22 °C |
-| Cicho, 1550 obr/min | ok. 29 °C | ok. 21 °C | ok. 23 °C |
-| Bardzo cicho, 1000 obr/min | ok. 33 °C | ok. 23 °C | ok. 25 °C |
+**Granie samym padem.** Pad można odpiąć i grać przez Bluetooth, a telefon postawić osobno. Prawy uchwyt ma w środku baterię 1000 mAh, moduł Bluetooth i wyłącznik. Miękka osłonka zakrywa wtedy oba wtyki. Bateria powinna starczyć na ponad 30 godzin. To szacunek z porównania: [Joy-Con](https://nintendo.com/ph/hardware/switch/modal/specs/joy-con.html?width=960) ma 525 mAh i działa około 20 godzin. Pad ładuje się z portu na dole uchwytu albo z telefonu.
 
-- **Zwężenie nie pomaga:** cztery wielkości zwężenia przy górze wylotu wypadły w symulacji tak samo lub gorzej. Powietrze przyspiesza, ale wentylator przetłacza go o 10 do 35% mniej, więc procesor jest cieplejszy nawet o 0,4 °C.
-- **Łopatka też nie:** najlepsza z czterech łopatek kierujących powietrze na plecki dała tylko 0,3 °C.
-- **Radiator:** płytka 80,8 x 50 x 2,5 mm z żeberkami 1 x 14 mm, około 47 g, 4 wkręty M2. Między nim a etui jest miękka podkładka termiczna 71 x 48 x 0,5 mm.
-- **Podpora:** żebro o grubości 2 mm pośrodku tunelu, 0,4 mm za pleckami telefonu. Kończy się pod procesorem, a wyżej tunel zamyka radiator.
-- **Telefon odłożony krzywo:** wcześniej mógł wpaść do tunelu po przesunięciu o 3 do 5 mm w bok. Teraz według obliczeń opiera się pewnie nawet po przesunięciu o 12 mm, w etui i bez etui.
-- **Nacisk na ekran:** podłączony telefon leży na obu bokach tunelu i wytrzymuje w obliczeniach nacisk 10 N w różnych miejscach. Cały dok stoi w symulacji przy nacisku 4 N na górę ekranu.
+**Kabel, gdy telefon jest w padzie.** Prawy uchwyt ma dwa wtyki USB-C. Jeden łączy pada z telefonem, a drugi przekazuje prąd z portu na dole uchwytu, więc telefon ładuje się podczas gry. Przy kablu nie trzeba parować i opóźnienie jest najmniejsze. Bez telefonu pad działa też po kablu z dokiem albo komputerem.
 
-Temperatury dotyczą plecków przy procesorze, a nie samego układu. Najmniej pewny jest styk etui z radiatorem, dlatego tabela ma osobną kolumnę na słaby styk. Aluminium leży około 1 cm od anten Wi-Fi, więc zasięg w doku trzeba sprawdzić na prototypie.
+**Zgodność z grami.** Pad ma przedstawiać się systemowi jako zwykły pad typu Xbox. W Windows gry widzą go wtedy przez [XInput](https://learn.microsoft.com/en-ie/Windows/Win32/xinput/directinput-and-xusb-devices), a w Linuksie obsługuje go [sterownik xpad](https://docs.kernel.org/input/devices/xpad.html). Do prototypu wystarczy płytka z układem RP2040 i darmowy program [GP2040-CE](https://github.com/OpenStickCommunity/GP2040-CE). Na obudowie są tylko neutralne litery, bez znaków Microsoftu i Nintendo. Produkt na sprzedaż potrzebuje własnego identyfikatora USB.
 
-### Wtyczka USB-C schowana w obudowie
+**Bluetooth w Windows i Linuksie.** W obu systemach pad będzie widoczny jako standardowy gamepad.
 
-Belka pod telefonem nie sięgała do podstawy, więc w szczelinie było widać obudowę wtyczki. Teraz belka dochodzi do samej podstawy i zakrywa wtyczkę z przodu i z boków.
+- **Windows:** gry ze Steam i nowsze gry korzystające z [GameInput](https://learn.microsoft.com/en-us/gaming/gdk/docs/features/common/input/hardware/input-hardware-interfaces) powinny go obsłużyć. Część starszych gier rozumie tylko XInput, a Windows daje XInput przez Bluetooth tylko padom, które rozpoznaje jako Xbox. Otwarte projekty [podają w tym celu identyfikator Microsoftu](https://github.com/false00/gcloud-xbox-controller), ale w produkcie na sprzedaż wymaga to licencji. W takich grach trzeba użyć kabla albo uruchomić grę przez Steam.
+- **Linux:** działa zwykły [sterownik gamepadów w jądrze](https://kernel.org/doc/html/latest/input/gamepad.html).
+- **Próba:** najszybciej na płytce ESP32 z biblioteką [ESP32-BLE-CompositeHID](https://github.com/Mystfit/ESP32-BLE-CompositeHID). Wersja GP2040-CE z Bluetooth jest [porzucona](https://www.github.com/OpenStickCommunity/GP2040-BT), więc docelowy pad potrzebuje własnego programu.
 
-![Przód doku przed zmianą i po zmianie oraz przekrój przez wtyczkę schowaną w belce](../obrazy/dok-wtyczka.png)
+**Dostęp do telefonu.** Aparaty, lampa, przycisk zasilania, głośność i suwak prywatności są odsłonięte. Komory w uchwytach kierują dźwięk obu głośników do przodu. Mostek biegnie przy górnej krawędzi, więc plecy przy procesorze są w większości otwarte. Ładowanie bezprzewodowe nie działa w padzie, bo prowadnica zasłania część pierścienia.
 
-*Przód doku przed zmianą i po zmianie oraz przekrój przez wtyczkę schowaną w belce*
+**Wytrzymałość.** Policzono zginanie siłą 30 N (ok. 3 kg) w obie strony, bez telefonu. Najmniejszy zapas to ok. 2,8, w środkowej prowadnicy, przy wymaganym 2. To szacunek dla typowego wydruku z nylonu SLS. Słaby wydruk może pęknąć już przy tej sile. Upadków i zużycia od częstego składania nie liczono.
 
-- **Mocowanie:** wtyczkę trzyma od środka mały drukowany docisk na dwóch wkrętach M3 x 12. Przejmuje on nacisk przy wkładaniu telefonu.
-- **Wymiana:** po odkręceniu dna z wentylatorem i docisku wtyczka wychodzi w dół.
-- **Wyjmowanie telefonu:** na przewodzie pod dociskiem trzeba zacisnąć opaskę, żeby telefon nie wyciągał wtyczki.
-- **Przewód:** idzie teraz przed wentylatorem, a nie nad jego łopatkami.
-- **Dopasowanie:** model nie pokazuje kolizji z telefonem w etui ani bez etui.
-- **Drugi port:** wycięcie z przodu zostało. Zmieści się w nim krótka albo kątowa wtyczka, bo na jej obudowę jest około 18 mm.
+Do potwierdzenia:
+
+- **Elektronika:** płytki pada, wtyki i płaska taśma łącząca uchwyty nie są jeszcze zaprojektowane. Taśma musi wytrzymać wiele złożeń. Przekazywanie ładowania przez wtyk musi sprawdzić elektronik.
+- **Bateria w padzie:** musi mieć układ zabezpieczający. Przez port uchwytu idzie też szybkie ładowanie telefonu do 20 V, więc elektronik musi zadbać, żeby układ ładowania pada dostawał tylko 5 V.
+- **Wi-Fi:** lewy uchwyt i dłoń zakrywają anteny Wi-Fi telefonu, więc zasięg trzeba zmierzyć.
+- **Aparat szerokokątny:** palce lub brzeg uchwytu mogą wejść w róg zdjęcia.
+- **Wtyki:** sama sprężyna może nie wcisnąć obu wtyków do końca, wtedy trzeba docisnąć uchwyt ręką.
+- **Wygoda:** kształt uchwytów najlepiej ocenić na wydruku próbnym.
+
+Pliki do druku próbnego są w katalogu [gamepad](../gamepad/), razem z listą śrub i kolejnością składania.
+
+### Dok z eGPU
+
+To osobny produkt w jednej obudowie. W środku są karta graficzna i zasilacz, a z przodu stoi telefon. Telefon wchodzi na dwa wtyki USB-C. Pierwszy łączy go tylko z kartą. Drugi daje ładowanie i te same porty co zwykły dok. Mały dok do monitora zostaje bez zmian. [Model 3D doku z eGPU](../model-3d/dok-egpu/) pokazuje układ. To koncepcja, bez plików do druku.
+
+![Dok z eGPU z przodu i z tyłu, bok bez osłony z kartą graficzną oraz przekrój z zasilaczem i telefonem](../obrazy/dok-z-egpu.png)
+
+*Dok z eGPU z przodu i z tyłu, bok bez osłony z kartą graficzną oraz przekrój z zasilaczem i telefonem*
+
+| Cecha | Wartość |
+| --- | --- |
+| Wymiary i masa | 206 x 299 x 174 mm, z telefonem i kartą ok. 3,7 kg |
+| Miejsce na kartę | do ok. 285 x 125 x 55 mm, na przykład Arc B580: [280 x 115 x 45 mm](https://techpowerup.com/review/intel-arc-b580/3.html), [190 W](https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics.html) |
+| Zasilacz | gotowy zasilacz komputerowy SFX 450 W z własnym gniazdem 230 V i wyłącznikiem |
+| Pobór mocy | karta, ładowanie telefonu do 65 W i porty razem ok. 300 do 335 W, więc zostaje co najmniej 25% zapasu |
+| Porty z tyłu | wyjścia obrazu karty, HDMI, 2x USB-C, USB-A, Ethernet |
+| Porty z boku | USB-C i jack 3,5 mm |
+| Chłodzenie karty | wentylatory karty biorą powietrze z boku i oddają je górą i tyłem, z dala od telefonu. Powietrze na wylocie ma ok. 9 do 13 °C więcej niż w pokoju |
+| Chłodzenie telefonu | wentylator i radiator jak w małym doku |
+| Stabilność | przewraca go dopiero siła ok. 20 N przy górze telefonu |
+
+Wymiary karty i pobór mocy pochodzą ze źródeł w tabeli. Pozostałe wartości to szacunki z modelu.
+
+- **Arc B580 się mieści, ale to ryzykowny wybór.** Intel podaje, że karty Arc [nie są przeznaczone do eGPU](https://www.intel.com/content/www/us/en/support/articles/000098033/graphics.html). Użytkownicy [zgłaszają](https://community.intel.com/t5/Graphics/B580-eGPU-Functionality-and-Rebar-Support-Issues/m-p/1734045), że przez Thunderbolt nie działa w nich Resizable BAR, a bez niego Arc traci [około 20 do 35% wydajności](https://techfuelhq.com/gaming/resizable-bar-on-or-off-2026/).
+- **Do Windows polecam zacząć od RTX 5060 Ti.** Gotowe pudełko z tą kartą [sprawdzono z procesorem z tej samej rodziny](https://www.notebookcheck.net/The-Aorus-RTX-5060-Ti-AI-Box-turns-compact-notebooks-into-1440p-gaming-rigs.1364139.0.html). Cyberpunk 2077 działał w QHD powyżej 60 klatek na sekundę.
+- **Do Linuksa bezpieczniejszy jest Radeon, ale bez pewności.** RX 7600 XT [działał po wyłączeniu Resizable BAR](https://community.frame.work/t/terrible-framerates-with-an-egpu-try-disableing-rebar/72107), a przy nowszym RX 9060 XT [zgłaszano rozłączanie i zawieszanie](https://community.frame.work/t/framework-13-core-ultra-adt-link-ut3g-rx-9060-xt-egpu-disconnects-link-down-system-freezes-under-linux/83230). Na Fedorze 44 zdarzało się też [zawieszanie przy starcie](https://community.frame.work/t/egpu-bootloop-issues-on-fedora-44/82128?page=7).
+- **Strata na złączu:** w [teście karty RTX 2080 Ti z 2021 roku](https://www.engadget.com/2257761/egpu-come-with-limitations/) strata względem komputera stacjonarnego wyniosła od 7 do 32%.
+- **Płytka eGPU:** kartę łączy z USB-C gotowa płytka klasy [ADT-Link UT3G](https://www.cnx-software.com/2024/05/27/adt-link-ut3g-usb4-to-pcie-adapter-can-drive-an-nvidia-rtx4090-gpu/).
+- **Monitor:** najlepiej podłączyć go do wyjścia karty. Obraz przesyłany z powrotem do telefonu dodatkowo obciąża złącze.
+- **Odłączanie:** nie zdejmuj telefonu, gdy karta pracuje. Do tego jest przycisk „Odłącz kartę” z przodu, ale wymaga jeszcze programu w systemie.
+- **Zasilanie:** część na 230 V to gotowy, certyfikowany zasilacz. Elektronik musi zaprojektować jego włączanie razem z telefonem i przetwornicę do ładowania.
+- **Obudowa:** jest za duża dla typowej drukarki 256 mm. Docelowo powinna być z tworzywa trudnopalnego.
+- **Warunek:** port telefonu musi osiągnąć pełne 40 Gb/s, a UEFI musi pozwalać na karty PCIe przez USB4. Na naszej płycie to jeszcze niepotwierdzone.
 
 ### Co trzeba jeszcze zrobić
 
@@ -702,6 +760,7 @@ Belka pod telefonem nie sięgała do podstawy, więc w szczelinie było widać o
 - Sprawdź biegunowość magnesów na ładowarce, zanim wkleisz je w etui.
 - Na próbnym wydruku telefonu etui będzie ciasne, bo klapka do druku jest grubsza o 0,45 mm.
 - Elektronik musi sprawdzić zasilanie doku i ochronę portów, zanim podłączysz telefon.
+- Kartę graficzną i płytkę eGPU najlepiej sprawdzić najpierw z laptopem z pierwszego etapu prototypu. Ma ten sam procesor i dwa porty Thunderbolt 4, więc pokaże prawdziwą wydajność w Windows i Linuksie, zanim powstanie nasza płyta.
 
 ## Prototyp na biurku
 

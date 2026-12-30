@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461405.360648148
+2461405.6499189814
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461405.360648148
+2461405.6499189814
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-94
+9B
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{FA643CAA-276E-4C67-BEB4-C61A04793769}
+{3D9ADEC0-5A14-47FB-A429-401AF3A6FFC8}
   9
 $VERSIONGUID
   2
-{8B79DDE2-BEC7-4AC6-ABB2-F5338632E2B5}
+{A4301277-36EE-4FCC-9CD7-403D3DF8F8CF}
   9
 $EXTNAMES
 290
@@ -2233,7 +2233,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-4
+7
   0
 LAYER
   5
@@ -2324,6 +2324,78 @@ GWINT_M3
 0
  62
 1
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+8C
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+GWINT_M2
+ 70
+0
+ 62
+5
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+8D
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+ROWEK_1MM
+ 70
+0
+ 62
+3
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+8E
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+OPIS
+ 70
+0
+ 62
+8
   6
 Continuous
 370
@@ -3133,7 +3205,7 @@ ACAD
   0
 APPID
   5
-91
+98
 330
 3
 100
@@ -3147,7 +3219,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-92
+99
 330
 3
 100
@@ -5259,7 +5331,7 @@ ENTITIES
   0
 LWPOLYLINE
   5
-8C
+8F
 330
 17
 100
@@ -5273,121 +5345,45 @@ AcDbPolyline
  70
 1
  10
-1.0
+2.0
  20
 0.0
  10
-105.0
+136.0
  20
 0.0
  42
 0.41421356237309503
  10
-106.0
+138.0
  20
-1.0
+2.0
  10
-106.0
+138.0
  20
-19.0
+11.0
  42
 0.41421356237309503
  10
-105.0
+136.0
  20
-20.0
+13.0
  10
-1.0
+2.0
  20
-20.0
+13.0
  42
 0.41421356237309503
  10
 0.0
  20
-19.0
+11.0
  10
 0.0
  20
-1.0
+2.0
  42
 0.41421356237309503
-  0
-LWPOLYLINE
-  5
-8D
-330
-17
-100
-AcDbEntity
-  8
-CIECIE
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-24.0
- 20
-8.3
- 10
-96.0
- 20
-8.3
- 42
-1.0
- 10
-96.0
- 20
-11.7
- 10
-24.0
- 20
-11.7
- 42
-1.0
-  0
-CIRCLE
-  5
-8E
-330
-17
-100
-AcDbEntity
-  8
-GWINT_M3
-100
-AcDbCircle
- 10
-5.0
- 20
-10.0
- 30
-0.0
- 40
-1.25
-  0
-CIRCLE
-  5
-8F
-330
-17
-100
-AcDbEntity
-  8
-GWINT_M3
-100
-AcDbCircle
- 10
-13.5
- 20
-10.0
- 30
-0.0
- 40
-1.25
   0
 CIRCLE
   5
@@ -5401,13 +5397,175 @@ GWINT_M3
 100
 AcDbCircle
  10
-102.0
+116.3
  20
-10.0
+6.5
  30
 0.0
  40
 1.25
+  0
+CIRCLE
+  5
+91
+330
+17
+100
+AcDbEntity
+  8
+GWINT_M3
+100
+AcDbCircle
+ 10
+125.5
+ 20
+6.5
+ 30
+0.0
+ 40
+1.25
+  0
+CIRCLE
+  5
+92
+330
+17
+100
+AcDbEntity
+  8
+GWINT_M3
+100
+AcDbCircle
+ 10
+134.7
+ 20
+6.5
+ 30
+0.0
+ 40
+1.25
+  0
+LWPOLYLINE
+  5
+93
+330
+17
+100
+AcDbEntity
+  8
+ROWEK_1MM
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+0.0
+ 20
+3.0
+ 10
+123.5
+ 20
+3.0
+ 10
+123.5
+ 20
+10.0
+ 10
+0.0
+ 20
+10.0
+  0
+CIRCLE
+  5
+94
+330
+17
+100
+AcDbEntity
+  8
+GWINT_M2
+100
+AcDbCircle
+ 10
+30.8
+ 20
+6.5
+ 30
+0.0
+ 40
+0.8
+  0
+CIRCLE
+  5
+95
+330
+17
+100
+AcDbEntity
+  8
+GWINT_M2
+100
+AcDbCircle
+ 10
+28.2
+ 20
+3.5
+ 30
+0.0
+ 40
+0.8
+  0
+CIRCLE
+  5
+96
+330
+17
+100
+AcDbEntity
+  8
+GWINT_M2
+100
+AcDbCircle
+ 10
+28.2
+ 20
+9.5
+ 30
+0.0
+ 40
+0.8
+  0
+TEXT
+  5
+97
+330
+17
+100
+AcDbEntity
+  8
+OPIS
+100
+AcDbText
+ 10
+0.0
+ 20
+-8.0
+ 30
+0.0
+ 40
+2.5
+  1
+Aluminium 6061-T6, grubosc 5 mm. Rowek 7 x 1 mm. Kolek oporowy M2,5 w krawedzi wedlug pliku STEP.
+ 11
+0.0
+ 21
+-8.0
+ 31
+0.0
+100
+AcDbText
   0
 ENDSEC
   0
@@ -6499,7 +6657,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-93
+9A
   0
 DICTIONARYVAR
   5
@@ -6511,7 +6669,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-30T08:39:20.619482+00:00
+1.4.5 @ 2026-12-30T15:35:53.273709+00:00
   0
 VISUALSTYLE
   5
@@ -7215,7 +7373,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-93
+9A
 330
 2D
 100
@@ -7223,7 +7381,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-30T08:39:20.623837+00:00
+1.4.5 @ 2026-12-30T15:35:53.276474+00:00
   0
 ENDSEC
   0

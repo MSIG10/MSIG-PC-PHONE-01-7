@@ -1,11 +1,12 @@
 Rozsuwany gamepad do telefonu-PC, pliki do druku próbnego (30.12.2026)
-Pierwsza wersja, do obejrzenia i przymiarki. Nic nie było testowane.
+Trzecia wersja: pad składa się do szerokości 159 mm. Nic nie było testowane.
+Pliki z wcześniejszych wersji nie pasują do tych części.
 
 CZĘŚCI DO DRUKU
-tyl-prawy.stl               tył prawego uchwytu z prowadnicą, 137 x 115 x 30 mm
-tyl-lewy.stl                tył lewego uchwytu z ramieniem, 100 x 115 x 30 mm
-przod-prawy.stl             przód prawego uchwytu
-przod-lewy.stl              przód lewego uchwytu
+tyl-prawy.stl               tył prawego uchwytu, 67 x 115 x 31 mm
+tyl-lewy.stl                tył lewego uchwytu, 67 x 115 x 30 mm
+przod-prawy.stl, przod-lewy.stl
+prowadnica-srodkowa.stl     w niej ślizgają się obie szyny, 85 x 18 x 17 mm
 spust-prawy.stl, spust-lewy.stl
 gorny-przycisk-prawy.stl, gorny-przycisk-lewy.stl
 przyciski-abxy.stl          cztery osobne przyciski
@@ -13,37 +14,71 @@ krzyzak.stl
 male-przyciski-prawe.stl, male-przyciski-lewe.stl   po dwa osobne przyciski
 grzybek-drazka-prawy.stl, grzybek-drazka-lewy.stl   TPU
 bebenek-sprezyny.stl
+docisk-baterii.stl          oddziela baterię od drążka
+oslonka-wtykow-tpu.stl      TPU, na wtyki USB-C, gdy pad jest bez telefonu
 wkladka-od-portow-tpu.stl       tylko do telefonu BEZ etui, TPU
 wkladka-od-aparatow-tpu.stl     tylko do telefonu BEZ etui, TPU
-szyna-probna.stl            zamiennik szyny tylko do przymiarki
+szyna-prawa-probna.stl, szyna-lewa-probna.stl   zamiast aluminium, tylko do
+                            przymiarki, za słabe do grania
 
-SZYNA (nie do druku)
-szyna-aluminiowa.dxf / .step   płaskownik 106 x 20 x 4 mm, aluminium 6061-T6.
-Warstwa CIECIE: obrys i szczelina 3,4 mm. Warstwa GWINT_M3: trzy otwory
-2,5 mm pod gwint M3. Krawędzie sfazuj o 0,7 mm.
+SZYNY (nie do druku)
+szyna-prawa.dxf / .step, szyna-lewa.dxf / .step
+Dwa płaskowniki 138 x 13 x 5 mm, aluminium 6061-T6. Szyny różnią się rowkiem
+i otworami. Warstwa CIECIE: obrys. GWINT_M3: trzy otwory 2,5 mm pod gwint M3.
+GWINT_M2 (tylko lewa): trzy otwory 1,6 mm pod gwint M2. ROWEK_1MM: rowek
+7 mm szeroki, 1 mm głęboki. Otwór pod kołek oporowy M2,5 jest w krawędzi
+szyny, tylko w pliku STEP. Krawędzie sfazuj, żeby nie skrobały prowadnicy.
 
 DRUK
 Do przymiarki: PETG, 4 ścianki, wypełnienie 40%. Pliki leżą już płasko.
-Podpory są potrzebne pod prowadnicą, pod ramieniem i w otworach z przodu.
-Obliczenia wytrzymałości są dla nylonu PA12 drukowanego z proszku (SLS).
-Wydruk z PETG będzie słabszy, zwłaszcza między warstwami.
+Prowadnicę drukuj pionowo, tak jak leży w pliku, 100% wypełnienia, z szerokim
+brzegiem (brim). Szyny mają w niej ok. 0,2 mm luzu, kanały można przetrzeć pilnikiem.
+Podpory są potrzebne w tyłach uchwytów i w otworach z przodu.
+Obliczenia wytrzymałości są dla nylonu PA12 drukowanego z proszku (SLS):
+przy 30 N najmniejszy zapas to 2,8 razy (cel 2 razy). Wydruk z PETG będzie
+słabszy, zwłaszcza między warstwami prowadnicy.
 
 DO DOŁOŻENIA
 8 wkrętów do plastiku M2,5 x 10, łeb do 4,6 mm (po 4 na uchwyt)
-2 śruby M3 x 12 (prowadnica) i 2 śruby M3 x 6 (ramię), łeb do 5,6 mm
-2 kołki stalowe 2,5 x 28 mm (osie spustów), kołek 3 x 12 mm (bębenek)
-Sprężyna o stałej sile ok. 10 N, taśma 8 mm, zwój do 12 mm, wysuw 60 mm
+3 śruby M3 x 6 z łbem walcowym do 5,6 mm (prawa szyna, od tyłu)
+3 śruby M3 x 6 z łbem stożkowym (lewa szyna, od środka uchwytu)
+2 wkręty dociskowe M2,5 x 5 bez łba (kołki oporowe w szynach)
+3 śruby M2 x 3 (koniec taśmy sprężyny), 1 wkręt M2 x 6 (docisk baterii)
+2 kołki stalowe 2,5 x 28 mm (osie spustów), 1 kołek 2,5 x 14 mm (bębenek)
+Sprężyna o stałej sile ok. 7 N: taśma 10 x 0,15 mm, zwój do 13,4 mm, wysuw
+co najmniej 150 mm. Jej koniec przykręca się do lewej szyny.
 2 sprężynki zwrotne do spustów, 2 gotowe moduły drążków 17,8 x 21,3 x 11,2 mm
 z czujnikami magnetycznymi, 2 magnesy i 2 czujniki Halla do spustów.
-Elektronika: na próbę płytka z układem RP2040 i darmowy program GP2040-CE.
+Bateria litowo-polimerowa 1000 mAh, 30 x 48 x 6 mm (typ 603048), z układem
+zabezpieczającym.
+Gotowy moduł Bluetooth z układem nRF52840, 10,4 x 15,4 x 2 mm, mały
+przełącznik suwakowy i dioda.
+Płaska taśma sygnałowa między uchwytami, zwijana w pętlę w rowku 7 x 1 mm
+między szynami. Musi wytrzymać wiele zgięć. Dobiera ją elektronik, w modelu
+nie jest narysowana.
+Elektronika: na próbę po kablu płytka z układem RP2040 i darmowy program
+GP2040-CE. Na próbę Bluetooth płytka ESP32 i biblioteka ESP32-BLE-CompositeHID.
 Płytek pada, wtyków USB-C i ich połączeń jeszcze nie zaprojektowano.
 
 SKŁADANIE
-1. Szynę przykręć do lewego ramienia dwiema śrubami M3 x 6.
-2. Taśmę sprężyny przeciągnij przez prowadnicę i zaczep w otworze na końcu szyny.
-3. Wsuń szynę w prowadnicę i wkręć dwie śruby M3 x 12 przez szczelinę.
-   Te śruby zatrzymują szynę na obu końcach ruchu.
-4. Włóż elektronikę i przyciski, skręć przód z tyłem.
+1. Wsuń prawą szynę w tył prawego uchwytu i przykręć trzema śrubami M3 od tyłu.
+2. Wsuń lewą szynę w tył lewego uchwytu i przykręć trzema śrubami stożkowymi
+   od środka, zanim włożysz moduł drążka.
+3. Nasuń prowadnicę na obie szyny, każdą w jej kanał, i włóż taśmę sygnałową.
+4. Przez otwory w prowadnicy wkręć po jednym wkręcie M2,5 w koniec każdej
+   szyny. One zatrzymują szyny, żeby pad się nie rozpadł po rozsunięciu.
+5. Włóż bębenek ze sprężyną w prawy uchwyt i przykręć koniec taśmy do lewej
+   szyny. Trzymaj taśmę, bo ma ostre krawędzie i mocno się zwija.
+6. Włóż baterię w prawy uchwyt i przykręć docisk. Nie zgniataj baterii.
+7. Włóż elektronikę i przyciski, skręć przód z tyłem.
+
+GRANIE BEZ TELEFONU W PADZIE
+Zsuń uchwyty do końca, załóż osłonkę na wtyki i włącz pad przełącznikiem na
+górnej krawędzi. Pad ma wtedy 159 mm szerokości i łączy się przez Bluetooth.
+Uważaj na palce między uchwytami. Pad ładuje się z portu na dole prawego
+uchwytu albo z telefonu. Elektronik musi dopilnować, żeby układ ładowania
+baterii nie dostał więcej niż 5 V, bo przez ten port idzie też szybkie
+ładowanie telefonu.
 
 ZAKŁADANIE TELEFONU
 Rozsuń uchwyty. Wsuń telefon górą (aparatami) w lewy uchwyt, dosuń dół do
@@ -53,5 +88,5 @@ w uchwytach cienką taśmą dwustronną.
 
 SPRAWDŹ PRZED UŻYCIEM
 Najpierw przymierz wydruk do atrapy telefonu, nie do prawdziwego.
-Konstruktor powinien sprawdzić części, a elektronik wtyki i ładowanie.
-Upadków nie liczono.
+Konstruktor powinien sprawdzić części, a elektronik wtyki, ładowanie i taśmę
+między uchwytami. Upadków i zużycia od częstego składania nie liczono.

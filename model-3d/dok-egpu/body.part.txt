@@ -1,0 +1,188 @@
+partdown 3
+part "Korpus z telefonem i zasilaczem" {
+  material "PC"
+  color "#d8cfbd"
+  made by print(process: "FDM")
+  or made by mold
+  // Niska podstawa na elektronikę portów, telefon stoi tuż nad stołem
+  sketch box_plan on xy { outline = polygon([[-66 mm, -62 mm], [66 mm, -62 mm], [66 mm, 237 mm], [-66 mm, 237 mm]], corner: [1 mm, 14 mm, 4 mm, 1 mm]) }
+  box = extrude(box_plan, 24 mm)
+  box_soft = fillet(edges(box.top, box.sides), 3 mm)
+  // Oparcie z tunelem powietrza i miejscem na wentylator z tyłu, od portów USB do procesora
+  sketch tower_plan on yz(-43.5 mm) { a = polygon([[-22.958 mm, 22.369 mm], [25.883 mm, 156.557 mm], [54.074 mm, 146.296 mm], [69.741 mm, 111.861 mm], [39.472 mm, 28.698 mm], [39.472 mm, 21 mm], [-22.958 mm, 21 mm]]) }
+  tower = extrude(tower_plan, 87 mm)
+  // Półka podpiera całą dolną ściankę etui
+  sketch shelf_plan on yz(-44 mm) { a = polygon([[-21.454 mm, 21.822 mm], [-37.429 mm, 27.636 mm], [-40.429 mm, 21 mm], [-21.454 mm, 21 mm]]) }
+  shelf = extrude(shelf_plan, 88 mm)
+  frame shelf_top = place(origin: [0 mm, -29.77 mm, 24.849 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  sketch clear_plan on yz(45 mm) { a = polygon([[-22.958 mm, 22.369 mm], [-37.993 mm, 27.841 mm], [-26.774 mm, 58.663 mm], [-11.739 mm, 53.191 mm]]) }
+  clear = cut(clear_plan, depth: 90 mm)
+  sketch sound_plan on shelf_top { a = rect(14.4 mm, 14 mm, center: [22.8 mm, -5 mm], corner: 1 mm)
+    b = rect(6.5 mm, 14 mm, center: [-16.7 mm, -5 mm], corner: 1 mm) }
+  sound = cut(sound_plan, depth: 3 mm)
+  // Otwory na kołki wkładki do telefonu bez etui
+  sketch pin_plan on shelf_top { a = circle(d: 4.4 mm, center: [-34 mm, 0])
+    b = circle(d: 4.4 mm, center: [34 mm, 0]) }
+  pins = cut(pin_plan, depth: 4.5 mm)
+  // Wnętrze skrzynki, otwarte od spodu, niższe pod półką
+  sketch cavity_plan on xy(21 mm) { a = rect(126 mm, 255 mm, center: [0 mm, 106.5 mm], corner: 3 mm) }
+  cavity = cut(cavity_plan, depth: 21 mm)
+  sketch cavity_front_plan on xy(16.5 mm) { a = rect(126 mm, 51 mm, center: [0 mm, -33.5 mm], corner: 8 mm) }
+  cavity_front = cut(cavity_front_plan, depth: 16.5 mm)
+  // Tunel: w górę przez radiator do wylotu, w dół do skrzynki z elektroniką
+  sketch duct_plan on yz(36.5 mm) { a = polygon([[28.363 mm, 166.296 mm], [-23.829 mm, 22.899 mm], [-21.386 mm, 22.01 mm], [-21.386 mm, 16 mm], [1.409 mm, 16 mm], [1.409 mm, 24.993 mm], [35.269 mm, 118.023 mm], [54.299 mm, 156.856 mm]]) }
+  air_duct = cut(duct_plan, depth: 73 mm)
+  // Podpora pośrodku: telefon odłożony krzywo nie wpada do tunelu
+  sketch rib_plan on yz(-1 mm) { a = polygon([[4.401 mm, 30.289 mm], [-12.732 mm, 49.295 mm], [7.448 mm, 104.737 mm], [26.805 mm, 97.691 mm], [6.797 mm, 42.719 mm], [7.479 mm, 38.746 mm]]) }
+  rib = extrude(rib_plan, 2 mm)
+  frame fan_front = place(origin: [0 mm, -1.3268 mm, 17.4756 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame fan_seat = place(origin: [0 mm, 5.2511 mm, 15.0814 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame fan_deep = place(origin: [0 mm, -3.2061 mm, 18.1596 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  // Gniazdo wentylatora od tyłu, cztery śruby M4 trzymają go razem z osłoną
+  sketch fan_plan on fan_seat { a = rect(80.8 mm, 80.8 mm, center: [0, 68.0 mm], corner: 4 mm) }
+  fan_pocket = cut(fan_plan, depth: 40 mm)
+  sketch ring_plan on fan_front { a = circle(d: 77 mm, center: [0, 68.0 mm]) & rect(71.6 mm, 79 mm, center: [0, 68.0 mm]) }
+  ring = cut(ring_plan, depth: 8 mm)
+  // Kratka od strony telefonu chroni palce, 5 mm przed wentylatorem
+  sketch grid_plan on fan_front { g0 = rect(1.6 mm, 80 mm, center: [-32.20 mm, 68.0 mm])
+    g1 = rect(1.6 mm, 80 mm, center: [-23.00 mm, 68.0 mm])
+    g2 = rect(1.6 mm, 80 mm, center: [-13.80 mm, 68.0 mm])
+    g3 = rect(1.6 mm, 80 mm, center: [-4.60 mm, 68.0 mm])
+    g4 = rect(1.6 mm, 80 mm, center: [4.60 mm, 68.0 mm])
+    g5 = rect(1.6 mm, 80 mm, center: [13.80 mm, 68.0 mm])
+    g6 = rect(1.6 mm, 80 mm, center: [23.00 mm, 68.0 mm])
+    g7 = rect(1.6 mm, 80 mm, center: [32.20 mm, 68.0 mm]) }
+  grid = extrude(grid_plan, 2 mm, down: true)
+  sketch fan_taps_plan on fan_deep { t0 = circle(d: 3.4 mm, center: [-35.75 mm, 32.25 mm])
+    t1 = circle(d: 3.4 mm, center: [-35.75 mm, 103.75 mm])
+    t2 = circle(d: 3.4 mm, center: [35.75 mm, 32.25 mm])
+    t3 = circle(d: 3.4 mm, center: [35.75 mm, 103.75 mm]) }
+  fan_taps = cut(fan_taps_plan, depth: 12 mm)
+  // Przewód wentylatora schodzi do skrzynki
+  sketch lead_plan on xy(40 mm) { a = rect(8 mm, 6 mm, center: [30 mm, 29.61 mm], corner: 1 mm) }
+  lead = cut(lead_plan, depth: 22 mm)
+  // Gniazdo radiatora za procesorem, 4 wkręty M2
+  frame rest = place(origin: [0 mm, -22.0000 mm, 25.0000 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  sketch sink_plan on rest { a = rect(81.4 mm, 50.6 mm, center: [0, 111 mm], corner: 1 mm) }
+  sink_seat = cut(sink_plan, depth: 2.8 mm)
+  frame sink_floor = place(origin: [0 mm, -19.3689 mm, 24.0423 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  sketch sink_taps_plan on sink_floor { t0 = circle(d: 1.6 mm, center: [-38.2 mm, 92 mm])
+    t1 = circle(d: 1.6 mm, center: [-38.2 mm, 130 mm])
+    t2 = circle(d: 1.6 mm, center: [38.2 mm, 92 mm])
+    t3 = circle(d: 1.6 mm, center: [38.2 mm, 130 mm]) }
+  sink_taps = cut(sink_taps_plan, depth: 6 mm)
+  // Dwa wtyki USB-C przechodzą przez półkę: jeden dla karty, drugi dla portów i zasilania
+  frame plug_frame = place(origin: [7.5 mm, -28.813 mm, 27.48 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  frame plug_seat = place(origin: [7.5 mm, -32.233 mm, 18.083 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  frame plug_deep = place(origin: [7.5 mm, -30.694 mm, 22.311 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  sketch plug_plan on plug_frame { a = rect(13 mm, 8.2 mm, corner: 2 mm)
+    b = rect(13 mm, 8.2 mm, center: [-15 mm, 0], corner: 2 mm) }
+  plug_hole = cut(plug_plan, depth: 30 mm)
+  sketch plug_seat_plan on plug_seat { a = rect(42.5 mm, 15 mm, center: [-0.7 mm, 0]) }
+  plug_seat_cut = cut(plug_seat_plan, depth: 7 mm)
+  sketch plug_taps_plan on plug_deep { a = circle(d: 2.1 mm, center: [16 mm, -4.4 mm])
+    b = circle(d: 2.1 mm, center: [16 mm, 4.4 mm]) }
+  plug_taps = cut(plug_taps_plan, depth: 6 mm)
+  // Blok z tyłu mieści gotowy zasilacz SFX, skos zostawia miejsce na powietrze dla wentylatora telefonu
+  sketch rear_plan on yz(-66 mm) { a = polygon([[100 mm, 21 mm], [237 mm, 21 mm], [237 mm, 96 mm], [128 mm, 96 mm], [100 mm, 66 mm]], corner: [0 mm, 0 mm, 6 mm, 8 mm, 8 mm]) }
+  rear = extrude(rear_plan, 132 mm)
+  // Komora zasilacza z półką 3 mm nad elektroniką portów
+  sketch psu_room_plan on xy(93 mm) { a0 = rect(126.8 mm, 131 mm, center: [0 mm, 168.5 mm], corner: 3 mm) & rect(140 mm, 112 mm, center: [0 mm, 184 mm]) }
+  psu_room = cut(psu_room_plan, depth: 68.8 mm)
+  // Miejsce na przewody zasilacza
+  sketch cable_room_plan on yz(63.4 mm) { a = polygon([[103 mm, 24 mm], [103 mm, 64.6 mm], [129.4 mm, 92.4 mm], [136 mm, 92.4 mm], [136 mm, 24 mm]]) }
+  cable_room = cut(cable_room_plan, depth: 126.8 mm)
+  // Przejście przewodu 12 V do płytki portów
+  sketch cable_drop_plan on xy(30 mm) { a0 = rect(60 mm, 18 mm, center: [0 mm, 115 mm], corner: 3 mm) }
+  cable_drop = cut(cable_drop_plan, depth: 12 mm)
+  // Przejścia do komory karty: przewody zasilania i krótki kabel 40 Gb/s
+  sketch cable_side_plan on yz(-60 mm) { a0 = rect(17 mm, 32 mm, center: [120.5 mm, 46 mm], corner: 4 mm)
+    a1 = rect(20 mm, 10 mm, center: [-24 mm, 10 mm], corner: 3 mm) }
+  cable_side = cut(cable_side_plan, depth: 10 mm)
+  // Zasilacz ma własne gniazdo sieciowe i sam wychodzi na tył
+  sketch psu_window_plan on xz(-230 mm) { a0 = rect(116 mm, 53 mm, center: [0 mm, 56.5 mm], corner: 2 mm)
+    a1 = circle(d: 4 mm, center: [-56.5 mm, 86 mm])
+    a2 = circle(d: 4 mm, center: [56.5 mm, 86 mm])
+    a3 = circle(d: 4 mm, center: [-60.4 mm, 40 mm])
+    a4 = circle(d: 4 mm, center: [60.4 mm, 40 mm]) }
+  psu_window = cut(psu_window_plan, depth: 12 mm)
+  // Wlot powietrza do wentylatora zasilacza
+  sketch psu_vent_plan on xy(100 mm) { a0 = slot(from: [-44 mm, 144 mm], to: [44 mm, 144 mm], width: 5 mm)
+    a1 = slot(from: [-44 mm, 153 mm], to: [44 mm, 153 mm], width: 5 mm)
+    a2 = slot(from: [-44 mm, 162 mm], to: [44 mm, 162 mm], width: 5 mm)
+    a3 = slot(from: [-44 mm, 171 mm], to: [44 mm, 171 mm], width: 5 mm)
+    a4 = slot(from: [-44 mm, 180 mm], to: [44 mm, 180 mm], width: 5 mm)
+    a5 = slot(from: [-44 mm, 189 mm], to: [44 mm, 189 mm], width: 5 mm)
+    a6 = slot(from: [-44 mm, 198 mm], to: [44 mm, 198 mm], width: 5 mm)
+    a7 = slot(from: [-44 mm, 207 mm], to: [44 mm, 207 mm], width: 5 mm)
+    a8 = slot(from: [-44 mm, 216 mm], to: [44 mm, 216 mm], width: 5 mm)
+    a9 = slot(from: [-44 mm, 225 mm], to: [44 mm, 225 mm], width: 5 mm) }
+  psu_vent = cut(psu_vent_plan, depth: 12 mm)
+  // Te same złącza co w zwykłym doku
+  sketch io_plan on xz(-230 mm) { a0 = rect(10 mm, 4.2 mm, center: [-40 mm, 8.2 mm], corner: 0.8 mm)
+    a1 = rect(16 mm, 6.6 mm, center: [-19 mm, 9.4 mm], corner: 0.8 mm)
+    a2 = rect(10 mm, 4.2 mm, center: [0 mm, 8.2 mm], corner: 0.8 mm)
+    a3 = rect(14.4 mm, 8.4 mm, center: [17 mm, 10.3 mm], corner: 0.8 mm)
+    a4 = rect(17 mm, 14.8 mm, center: [39 mm, 13.4 mm], corner: 0.8 mm) }
+  io = cut(io_plan, depth: 12 mm)
+  // Z boku pod ręką drugi USB-C i jack
+  sketch side_io_plan on yz(70 mm) { a0 = rect(10 mm, 4.2 mm, center: [40.4 mm, 8.2 mm], corner: 0.8 mm)
+    a1 = circle(d: 7 mm, center: [52 mm, 9.4 mm]) }
+  side_io = cut(side_io_plan, depth: 8 mm)
+  // Tędy wychodzi powietrze znad płytki portów
+  sketch slits_plan on yz(70 mm) { a0 = slot(from: [64 mm, 13.6 mm], to: [64 mm, 17.4 mm], width: 2.8 mm)
+    a1 = slot(from: [70 mm, 13.6 mm], to: [70 mm, 17.4 mm], width: 2.8 mm)
+    a2 = slot(from: [76 mm, 13.6 mm], to: [76 mm, 17.4 mm], width: 2.8 mm)
+    a3 = slot(from: [82 mm, 13.6 mm], to: [82 mm, 17.4 mm], width: 2.8 mm)
+    a4 = slot(from: [88 mm, 13.6 mm], to: [88 mm, 17.4 mm], width: 2.8 mm)
+    a5 = slot(from: [94 mm, 13.6 mm], to: [94 mm, 17.4 mm], width: 2.8 mm)
+    a6 = slot(from: [180 mm, 13.6 mm], to: [180 mm, 17.4 mm], width: 2.8 mm)
+    a7 = slot(from: [186 mm, 13.6 mm], to: [186 mm, 17.4 mm], width: 2.8 mm)
+    a8 = slot(from: [192 mm, 13.6 mm], to: [192 mm, 17.4 mm], width: 2.8 mm)
+    a9 = slot(from: [198 mm, 13.6 mm], to: [198 mm, 17.4 mm], width: 2.8 mm)
+    a10 = slot(from: [204 mm, 13.6 mm], to: [204 mm, 17.4 mm], width: 2.8 mm)
+    a11 = slot(from: [210 mm, 13.6 mm], to: [210 mm, 17.4 mm], width: 2.8 mm)
+    a12 = slot(from: [216 mm, 13.6 mm], to: [216 mm, 17.4 mm], width: 2.8 mm)
+    a13 = slot(from: [222 mm, 13.6 mm], to: [222 mm, 17.4 mm], width: 2.8 mm) }
+  slits = cut(slits_plan, depth: 8 mm)
+  frame rear_face = place(origin: [0 mm, 237 mm, 0 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  // Podpisy złączy, czyta się je od tyłu
+  sketch names_plan on rear_face { t0 = text("USB-C", height: 2.8 mm, font: bold, at: [40 mm, 22.6 mm], align: center)
+    t1 = text("HDMI", height: 2.8 mm, font: bold, at: [19 mm, 22.6 mm], align: center)
+    t2 = text("USB-C", height: 2.8 mm, font: bold, at: [0 mm, 22.6 mm], align: center)
+    t3 = text("USB-A", height: 2.8 mm, font: bold, at: [-17 mm, 22.6 mm], align: center)
+    t4 = text("LAN", height: 2.8 mm, font: bold, at: [-39 mm, 22.6 mm], align: center) }
+  names = cut(names_plan, depth: 0.5 mm)
+  color names.floor "#5b5346"
+  // Przycisk bezpiecznego odłączania karty i światełko
+  sketch button_hole_plan on xy(30 mm) { a0 = circle(d: 10.4 mm, center: [44 mm, -51 mm])
+    a1 = circle(d: 2.2 mm, center: [33.5 mm, -51 mm]) }
+  button_hole = cut(button_hole_plan, depth: 20 mm)
+  sketch eject_plan on xy(24 mm) { a = text("ODŁĄCZ KARTĘ", height: 3 mm, font: bold, at: [10 mm, -52.5 mm], align: center) }
+  eject = cut(eject_plan, depth: 0.5 mm)
+  color eject.floor "#5b5346"
+  // Słupki dna z otworami na śruby M3
+  sketch bosses_plan on xy(3 mm) { a0 = circle(d: 8 mm, center: [-54 mm, -50 mm])
+    a1 = circle(d: 8 mm, center: [20 mm, -50 mm])
+    a2 = circle(d: 8 mm, center: [-57 mm, 88 mm])
+    a3 = circle(d: 8 mm, center: [57 mm, 88 mm])
+    a4 = circle(d: 8 mm, center: [-57 mm, 226 mm])
+    a5 = circle(d: 8 mm, center: [57 mm, 226 mm]) }
+  bosses = extrude(bosses_plan, 18.5 mm)
+  sketch taps_plan on xy(15 mm) { a0 = circle(d: 2.6 mm, center: [-54 mm, -50 mm])
+    a1 = circle(d: 2.6 mm, center: [20 mm, -50 mm])
+    a2 = circle(d: 2.6 mm, center: [-57 mm, 88 mm])
+    a3 = circle(d: 2.6 mm, center: [57 mm, 88 mm])
+    a4 = circle(d: 2.6 mm, center: [-57 mm, 226 mm])
+    a5 = circle(d: 2.6 mm, center: [57 mm, 226 mm]) }
+  taps = cut(taps_plan, depth: 13 mm)
+  // Śruby M4 łączą obie części w jedno urządzenie
+  sketch joint_holes_plan on yz(-60 mm) { a0 = circle(d: 4.4 mm, center: [-40 mm, 12 mm])
+    a1 = circle(d: 4.4 mm, center: [60 mm, 12 mm])
+    a2 = circle(d: 4.4 mm, center: [107 mm, 45 mm])
+    a3 = circle(d: 4.4 mm, center: [205 mm, 12 mm]) }
+  joint_holes = cut(joint_holes_plan, depth: 8 mm)
+  // Miejsce telefonu w etui, plecki etui leżą na oparciu
+  frame seat = place(origin: [0 mm, -28.813 mm, 27.48 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

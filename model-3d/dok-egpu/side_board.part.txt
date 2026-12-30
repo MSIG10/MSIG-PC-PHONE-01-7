@@ -1,0 +1,17 @@
+partdown 3
+part "Boczne złącza" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2b4fa3"
+  mass 8 g
+  bought
+  // rough: USB-C i jack na małej płytce, taśma do płytki portów
+  sketch board_plan on xy(5 mm) { a0 = rect(12.5 mm, 24 mm, center: [54.25 mm, 45 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch usbc_plan on xy(6.6 mm) { a0 = rect(8 mm, 8.8 mm, center: [60.5 mm, 40.4 mm]) }
+  usbc = extrude(usbc_plan, 3.2 mm)
+  color usbc "#c9ced1"
+  sketch jack_plan on xy(6.6 mm) { a0 = rect(12.9 mm, 7 mm, center: [56.45 mm, 52 mm]) }
+  jack = extrude(jack_plan, 5.6 mm)
+  color jack "#2b3033"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

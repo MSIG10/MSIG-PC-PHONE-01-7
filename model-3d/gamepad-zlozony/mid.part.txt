@@ -1,0 +1,34 @@
+partdown 3
+part "Środkowa prowadnica" {
+  material "PA12"
+  color "#46545c"
+  made by print(process: "SLS")
+  or made by mold, material "ABS"
+  or made by print(process: "FDM"), material "PETG"
+  // Trzyma obie szyny, każda wchodzi w nią na co najmniej 41 mm
+  sketch body_plan on yz(-42.3 mm) { a = rect(16.6 mm, 18.4 mm, center: [17.8 mm, 22.2 mm], corner: 1.6 mm) }
+  body = extrude(body_plan, 84.6 mm)
+  soft = fillet(edges(body.end + body.start, body.sides), 0.6 mm)
+  sketch rail_l_plan on yz(43.3 mm) { a = rect(5.35 mm, 13.6 mm, center: [14.125 mm, 22.2 mm], corner: 0.4 mm) }
+  rail_l = cut(rail_l_plan, depth: 86.6 mm)
+  sketch rail_r_plan on yz(43.3 mm) { a = rect(5.3 mm, 13.6 mm, center: [20.95 mm, 22.2 mm], corner: 0.4 mm) }
+  rail_r = cut(rail_r_plan, depth: 86.6 mm)
+  // Między szynami zostają dwa żebra, pośrodku przechodzi taśma sygnałowa
+  sketch gap_plan on yz(43.3 mm) { a = rect(3 mm, 8 mm, center: [17.5 mm, 22.2 mm]) }
+  gap = cut(gap_plan, depth: 86.6 mm)
+  // Miejsce na taśmę sprężyny
+  sketch tape_plan on yz(43.3 mm) { a = rect(1 mm, 10.6 mm, center: [11.5 mm, 22.2 mm]) }
+  tape = cut(tape_plan, depth: 86.6 mm)
+  // Rowki od środka na kołki oporowe, prowadnica nie może zsunąć się z szyn
+  sketch stop_l_plan on xy(30.1 mm) { a = rect(48.8 mm, 3 mm, center: [18.9 mm, 13.9 mm], corner: 1.4 mm) }
+  stop_l = cut(stop_l_plan, depth: 2.1 mm)
+  sketch stop_r_plan on xy(16.5 mm) { a = rect(49.8 mm, 3 mm, center: [-18.4 mm, 21.5 mm], corner: 1.4 mm) }
+  stop_r = cut(stop_r_plan, depth: 2.2 mm)
+  // Otworki, przez które wkręca się kołki po nasunięciu prowadnicy
+  sketch pin_l_plan on xy(33 mm) { a = circle(d: 2.9 mm, center: [25 mm, 13.9 mm]) }
+  pin_l = cut(pin_l_plan, depth: 4 mm)
+  sketch pin_r_plan on xy(15.4 mm) { a = circle(d: 2.9 mm, center: [-25 mm, 21.5 mm]) }
+  pin_r = cut(pin_r_plan, depth: 3.4 mm)
+  frame slide = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

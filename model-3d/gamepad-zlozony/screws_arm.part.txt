@@ -1,0 +1,27 @@
+partdown 3
+part "Śruby lewej szyny" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  sketch h0a_plan on xz(-9.15 mm) { a0 = circle(d: 6.2 mm, center: [-109.8 mm, 22.2 mm]) }
+  sketch h0b_plan on xz(-10.8 mm) { a0 = circle(d: 2.49 mm, center: [-109.8 mm, 22.2 mm]) }
+  head0 = loft([h0a_plan, h0b_plan])
+  sketch h1a_plan on xz(-9.15 mm) { a0 = circle(d: 6.2 mm, center: [-119 mm, 22.2 mm]) }
+  sketch h1b_plan on xz(-10.8 mm) { a0 = circle(d: 2.49 mm, center: [-119 mm, 22.2 mm]) }
+  head1 = loft([h1a_plan, h1b_plan])
+  sketch h2a_plan on xz(-9.15 mm) { a0 = circle(d: 6.2 mm, center: [-128.2 mm, 22.2 mm]) }
+  sketch h2b_plan on xz(-10.8 mm) { a0 = circle(d: 2.49 mm, center: [-128.2 mm, 22.2 mm]) }
+  head2 = loft([h2a_plan, h2b_plan])
+  sketch rods_plan on xz(-16 mm) { a0 = circle(d: 2.49 mm, center: [-109.8 mm, 22.2 mm])
+    a1 = circle(d: 2.49 mm, center: [-119 mm, 22.2 mm])
+    a2 = circle(d: 2.49 mm, center: [-128.2 mm, 22.2 mm]) }
+  rods = extrude(rods_plan, 5.3 mm)
+  // Kołek oporowy M2,5
+  sketch stop_plan on xy(24.7 mm) { a = circle(d: 2.04 mm, center: [2 mm, 13.9 mm]) }
+  stop = extrude(stop_plan, 5.1 mm)
+  sketch tape_screws_plan on xz(-15 mm) { a0 = circle(d: 1.59 mm, center: [-24.3 mm, 22.2 mm])
+    a1 = circle(d: 1.59 mm, center: [-21.7 mm, 19.2 mm])
+    a2 = circle(d: 1.59 mm, center: [-21.7 mm, 25.2 mm]) }
+  tape_screws = extrude(tape_screws_plan, 3.3 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

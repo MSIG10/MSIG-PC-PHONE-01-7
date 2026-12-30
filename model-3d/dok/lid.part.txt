@@ -3,29 +3,20 @@ part "Dno doku" {
   material "PETG"
   color "#b7a78f"
   made by print(process: "FDM")
-  // Trzyma wentylator, płytkę i ciężarki, przykręcane czterema śrubami M3
-  sketch plan on xy { outline = rect(117.4 mm, 141.4 mm, center: [0, 22 mm], corner: 10.7 mm) }
+  // Trzyma płytkę huba i stal, przykręcane czterema śrubami M3
+  sketch plan on xy { outline = rect(117.4 mm, 125.4 mm, center: [0, 20 mm], corner: 10.7 mm) - rect(17.6 mm, 40 mm, center: [-7.5 mm, -42.7 mm]) }
   plate = extrude(plan, 3 mm)
-  // Kołnierz trzyma wentylator 8 mm nad spodem i uszczelnia go, żeby powietrze nie krążyło w kółko
-  sketch collar_plan on plate.top { a = rect(81 mm, 81 mm, center: [0, -4 mm], corner: 5 mm) }
-  collar = extrude(collar_plan, 5 mm)
-  sketch inlet_plan on xy(8 mm) { a = circle(d: 76 mm, center: [0, -4 mm]) }
-  inlet = cut(inlet_plan, depth: 8 mm)
-  inlet_soft = fillet(edges(inlet.walls, plate.bottom), 2.5 mm)
-  // Rzadka osłona na samym dole, 7,5 mm od łopatek
-  sketch guard_plan on xy { a = (circle(d: 81 mm, center: [0, -4 mm]) & (spin(rect(1.8 mm, 82 mm, center: [0, -4 mm]), count: 6, about: [0, -4 mm]))) + (circle(d: 21.6 mm, center: [0, -4 mm]) - circle(d: 18.4 mm, center: [0, -4 mm])) + (circle(d: 40.8 mm, center: [0, -4 mm]) - circle(d: 37.6 mm, center: [0, -4 mm])) + (circle(d: 60.0 mm, center: [0, -4 mm]) - circle(d: 56.8 mm, center: [0, -4 mm])) }
-  guard = extrude(guard_plan, 2 mm)
-  sketch fan_plan on xy(8 mm) { b0 = circle(d: 4.4 mm, center: [-35.75 mm, -39.75 mm])
-    b1 = circle(d: 4.4 mm, center: [35.75 mm, -39.75 mm])
-    b2 = circle(d: 4.4 mm, center: [-35.75 mm, 31.75 mm])
-    b3 = circle(d: 4.4 mm, center: [35.75 mm, 31.75 mm]) }
-  fan_holes = cut(fan_plan, depth: 8 mm)
-  sketch post_plan on plate.top { a = circle(d: 6 mm, center: [-44 mm, 49 mm])
-    b = circle(d: 6 mm, center: [44 mm, 49 mm])
-    c = circle(d: 6 mm, center: [-44 mm, 86 mm])
-    d = circle(d: 6 mm, center: [44 mm, 86 mm]) }
-  posts = extrude(post_plan, 4 mm)
-  screws = hole(plate.bottom, at: [[-53 mm, 43 mm], [53 mm, 43 mm], [-53 mm, -87 mm], [53 mm, -87 mm]], d: 3.4 mm, depth: 3 mm, countersink_d: 6 mm)
-  feet_seats = hole(plate.bottom, at: [[-50 mm, 30 mm], [50 mm, 30 mm], [-40 mm, -82 mm], [40 mm, -82 mm]], d: 14.4 mm, depth: 1 mm)
+  // Listwy ustalają stalowy płaskownik
+  sketch rail_plan on plate.top { a = rect(32 mm, 2 mm, center: [-34 mm, -22.4 mm])
+    c = rect(46 mm, 2 mm, center: [27 mm, -22.4 mm])
+    b = rect(100 mm, 2 mm, center: [0, 30.4 mm]) }
+  rails = extrude(rail_plan, 3 mm)
+  sketch post_plan on plate.top { a = circle(d: 6 mm, center: [-44 mm, 37 mm])
+    b = circle(d: 6 mm, center: [44 mm, 37 mm])
+    c = circle(d: 6 mm, center: [-43 mm, 70 mm])
+    d = circle(d: 6 mm, center: [20 mm, 62 mm]) }
+  posts = extrude(post_plan, 2 mm)
+  screws = hole(plate.bottom, at: [[-36 mm, 38 mm], [36 mm, 38 mm], [-53 mm, -62 mm], [53 mm, -62 mm]], d: 3.4 mm, depth: 3 mm, countersink_d: 6 mm)
+  feet_seats = hole(plate.bottom, at: [[-51 mm, 35 mm], [51 mm, 35 mm], [-51 mm, -75 mm], [51 mm, -75 mm]], d: 10.4 mm, depth: 1 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

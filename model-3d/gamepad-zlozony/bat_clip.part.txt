@@ -1,0 +1,17 @@
+partdown 3
+part "Docisk baterii" {
+  material "PA12"
+  color "#dcd3c2"
+  made by print(process: "SLS")
+  or made by mold, material "ABS"
+  or made by print(process: "FDM"), material "PETG"
+  // Oddziela baterię od drążka, górny brzeg wchodzi pod zaczep, na dole wkręt M2
+  sketch plate_plan on xz(-13.8 mm) { a0 = rect(26 mm, 49.8 mm, center: [116.5 mm, -14.1 mm], corner: 3 mm) + rect(16 mm, 9.4 mm, center: [118 mm, -40.7 mm], corner: 3 mm) }
+  plate = extrude(plate_plan, 1.2 mm)
+  sketch holes_plan on xz(-11 mm) { a0 = circle(d: 2.3 mm, center: [116.5 mm, -42.4 mm]) }
+  holes = cut(holes_plan, depth: 4 mm)
+  // Lżej i widać napis na baterii
+  sketch window_plan on xz(-11 mm) { a0 = rect(17 mm, 24 mm, center: [116.5 mm, -8 mm], corner: 3 mm) }
+  window = cut(window_plan, depth: 4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

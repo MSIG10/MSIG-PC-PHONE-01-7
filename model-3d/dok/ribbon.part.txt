@@ -1,0 +1,15 @@
+partdown 3
+part "Taśma od wtyku do huba" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#e8cf7a"
+  mass 3 g
+  bought
+  // rough: krótka taśma koncentryczna, idzie nad stalą
+  sketch top_plan on xy(15.6 mm) { a = rect(12 mm, 54.6 mm, center: [8 mm, 4.7 mm]) }
+  top = extrude(top_plan, 0.6 mm)
+  sketch down_plan on xy(8.5 mm) { a = rect(12 mm, 0.6 mm, center: [8 mm, 32 mm]) }
+  down = extrude(down_plan, 7.4 mm)
+  sketch end_plan on xy(8.5 mm) { a = rect(12 mm, 4 mm, center: [8 mm, 33.8 mm]) }
+  end = extrude(end_plan, 0.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
