@@ -21,6 +21,13 @@ wkladka-od-aparatow-tpu.stl     tylko do telefonu BEZ etui, TPU
 szyna-prawa-probna.stl, szyna-lewa-probna.stl   zamiast aluminium, tylko do
                             przymiarki, za słabe do grania
 
+naklejki-qr.pdf             naklejki z kodem QR w skali 1:1, do pada 15 x 15 mm
+
+NAPISY
+Na lewym uchwycie z przodu jest napis MSIG Gamepad, a z tyłu na prowadnicy
+nazwa i zagłębienie 0,2 mm na naklejkę z kodem QR. Kod widać także po złożeniu
+pada. Zmieniły się tylko dwa pliki: przod-lewy.stl i prowadnica-srodkowa.stl.
+
 SZYNY (nie do druku)
 szyna-prawa.dxf / .step, szyna-lewa.dxf / .step
 Dwa płaskowniki 138 x 13 x 5 mm, aluminium 6061-T6. Szyny różnią się rowkiem

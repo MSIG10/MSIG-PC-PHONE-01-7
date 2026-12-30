@@ -1,0 +1,12 @@
+partdown 3
+part "Gumowe nóżki 8 mm" {
+  material "Silicone" (density: 1100 kg/m3)
+  color "#2b3033"
+  bought
+  sketch plan on xy(-0.9 mm) { f0 = circle(d: 8 mm, center: [-38.5 mm, -15.3 mm])
+    f1 = circle(d: 8 mm, center: [38.5 mm, -15.3 mm])
+    f2 = circle(d: 8 mm, center: [-38.5 mm, 61.5 mm])
+    f3 = circle(d: 8 mm, center: [38.5 mm, 61.5 mm]) }
+  feet = extrude(plan, 1.7 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

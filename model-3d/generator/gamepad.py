@@ -5,6 +5,7 @@ def katalog(n):
     p=os.path.join(MODEL,n);os.makedirs(p,exist_ok=True);return p+os.sep
 # Generator modelu: rozsuwany gamepad do telefonu-PC (X w prawo, Z w górę, przód w stronę -Y, jak w rękach)
 import shutil,json,sys,re,os
+import lab
 EXTRA=katalog('gamepad-dodatki')
 D=katalog('gamepad'); ET=katalog('etui')  # najpierw uruchom etui.py i podstawka_i_dok.py
 HF='  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])\n}\n'
@@ -81,6 +82,7 @@ for s,n,side in SIDES:
         t+='  sketch nail_plan on xy(47 mm) { a = rect(8 mm, 3.8 mm, center: [95.1 mm, -2.5 mm], corner: 1.6 mm) }\n  nail = cut(nail_plan, depth: 2.9 mm)\n'
         t+=cut('led',-12,-6.5,cir(1,96,24.4,1.8),note='Światełko stanu baterii i połączenia')
     t+=cut('bumper_seat',-6.3,5,box(s,107.6,132.4,42,60),note='Wycięcie na górny przycisk')
+    if not R: t+=lab.front('xz(9.3 mm)','Gamepad',3.6,X(s,108),-38.5,INK)
     w(f'front_{n}',t)
     # ---------------- tył
     hol=lambda Q:f'(offset({poly(s,Q)}, -2.4 mm) & {box(s,91.7,160,-80,80)}) - {box(s,105.4,160,25.8,80)}'
@@ -220,6 +222,10 @@ t+='  // Rowki od środka na kołki oporowe, prowadnica nie może zsunąć się 
 for n,x0,x1,y,z0,z1 in(('l',-4-1.5,MH+1,13.9,28,30.1),('r',-MH-1,5+1.5,21.5,14.3,16.5)): t+=f'  sketch stop_{n}_plan on xy({P(z1)}) {{ a = rect({P(x1-x0)}, 3 mm, center: [{P((x0+x1)/2)}, {P(y)}], corner: 1.4 mm) }}\n  stop_{n} = cut(stop_{n}_plan, depth: {P(z1-z0)})\n'
 t+='  // Otworki, przez które wkręca się kołki po nasunięciu prowadnicy\n'
 for n,x,y,z1,z0 in(('l',25,13.9,33,29),('r',-25,21.5,15.4,12)): t+=f'  sketch pin_{n}_plan on xy({P(z1)}) {{ a = circle(d: 2.9 mm, center: [{P(x)}, {P(y)}]) }}\n  pin_{n} = cut(pin_{n}_plan, depth: {P(z1-z0)})\n'
+# kod QR pośrodku, więc widać go w całości także po złożeniu pada, nazwa chowa się wtedy w uchwycie
+QS,QG=15,6; QT=lab.words(QS,'Gamepad',0,0,gap=QG)[2]
+t+=f'  frame back_face = place(origin: [0, 26.1 mm, {P(ZM)}], z: [0, 1, 0], x: [-1, 0, 0])\n'+lab.block('back_face',QS,'Gamepad',QT/2-QS/2,0,lab.LIGHT,(0,26.1,ZM),(0,1,0),(-1,0,0),(0,0,1),depth=.25,gap=QG)
+lab.sticker(D+'qr_label.part.txt',QS)
 t+='  frame slide = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])\n'
 w('mid',t)
 def spring(lug):
@@ -242,7 +248,7 @@ def stop(px,py,z0,z1): return f'  // Kołek oporowy M2,5\n  sketch stop_plan on 
 w('screws_rail','part "Śruby prawej szyny" {\n'+MET+ext('heads',27.1,25.4,*[cir(1,x,ZM,5.6) for x in XB])+ext('rods',25.5,18.6,*[cir(1,x,ZM,2.49) for x in XB])+stop(PIN[1],21.5,ZA-1.1,ZA+4))
 w('screws_arm','part "Śruby lewej szyny" {\n'+MET+''.join(sk(f'h{k}a',9.15,cir(-1,x,ZM,6.2))+sk(f'h{k}b',10.8,cir(-1,x,ZM,2.49))+f'  head{k} = loft([h{k}a_plan, h{k}b_plan])\n' for k,x in enumerate(XB))+ext('rods',16,10.7,*[cir(-1,x,ZM,2.49) for x in XB])+stop(PIN[-1],13.9,ZB-4,ZB+1.1)+ext('tape_screws',15,11.7,cir(1,-24.3,ZM,1.59),cir(1,-21.7,ZM-3,1.59),cir(1,-21.7,ZM+3,1.59)))
 # ---------------- miękkie wkładki dla telefonu bez etui: końce tego samego kształtu co etui
-case=open(ET+'case.part.txt').read()
+case=lab.bez_napisu(open(ET+'case.part.txt').read())
 for n,ti,keep,drop in(('insert_ports','Wkładka od strony portów','rect(120 mm, 200 mm, center: [0, 108.2 mm])',('top_sound',)),('insert_top','Wkładka od strony aparatów','rect(120 mm, 200 mm, center: [0, 60.8 mm])',('bottom','grooves'))):
     c=case.replace('part "Etui"',f'part "{ti}"')
     lines=c.split('\n'); out=[]; skip=False
@@ -257,7 +263,8 @@ for n,ti,keep,drop in(('insert_ports','Wkładka od strony portów','rect(120 mm,
     txt=txt.replace('\n  frame home',f'\n  // Zostaje sam koniec długości 10 mm, wsuwa się w uchwyt i trzyma goły telefon\n  sketch keep_plan on xz(-20 mm) {{ a = {keep} }}\n  keep = cut(keep_plan, depth: -40 mm)\n  frame home'.replace('-20 mm) {','20 mm) {').replace('-40 mm','40 mm'))
     open(EXTRA+n+'.part.txt','w').write(txt)
 # ---------------- telefon w etui, ekran w poziomie
-for p in('case','case_magnets','glass','glass_glue'): shutil.copy(ET+p+'.part.txt',D)
+for p in('case_magnets','glass','glass_glue'): shutil.copy(ET+p+'.part.txt',D)
+open(D+'case.part.txt','w').write(lab.bez_napisu(open(katalog('etui')+'case.part.txt').read()))
 src=open(katalog('dok')+'phone.part.txt').read(); assert 'mass 316 g' in src
 open(D+'phone.part.txt','w').write(src.replace('mass 316 g','mass 318 g'))
 R0='rect(161.4 mm, 74.4 mm, center: [0, 0], corner: 5.2 mm)'
@@ -298,11 +305,12 @@ PARTS=sys.argv[1] if len(sys.argv)>1 else 'case'
 left='front_l trigger_l bumper_l pcb_l stick_l cap_l small_l dpad rail_l screws_arm screws_l'.split()
 right='front_r bumper_r pcb_r stick_r cap_r small_r abxy plugs drum rail_r screws_rail screws_r battery bat_clip screws_bat'.split()
 ph=['phone','case','case_magnets','glass','glass_glue']
-allp=['back_r','back_l','mid']+left+right+['trigger_r','spring','screen','screen_image']+ph
+allp=['back_r','back_l','mid','qr_label']+left+right+['trigger_r','spring','screen','screen_image']+ph
 a='partdown 3\nassembly "Rozsuwany gamepad do telefonu-PC" {\n'+''.join(f'  use {p} = part("{p}.part")\n' for p in allp)
 a+='  joint base = fixed(world, back_r.home, same_way: true)\n  // Lewy uchwyt odsuwa się o 12 mm, żeby wyjąć telefon\n  joint slide = prismatic(back_r.slide, back_l.slide, limit: 0..12 mm, same_way: true)\n  joint slide_mid = prismatic(back_r.slide, mid.slide, limit: -6..6 mm, same_way: true)\n'
 a+=''.join(f'  joint j_{p} = fixed(back_l.home, {p}.home, same_way: true)\n' for p in left if p!='trigger_l')
 a+=''.join(f'  joint j_{p} = fixed(back_r.home, {p}.home, same_way: true)\n' for p in right+['spring','screen','screen_image'])
+a+='  joint j_qr = fixed(mid.qr_seat, qr_label.home, same_way: true)\n'
 a+='  // Spusty wchodzą o 16 stopni\n  joint press_r = revolute(back_r.trig, trigger_r.hinge, limit: -16..0 deg, same_way: true)\n  joint press_l = revolute(back_l.trig, trigger_l.hinge, limit: -16..0 deg, same_way: true)\n'
 a+=''.join(f'  joint j_{p} = fixed(back_r.seat, {p}.home, same_way: true)\n' for p in ph)
 a+='  check no_collisions(sweep: [])\n}\n'

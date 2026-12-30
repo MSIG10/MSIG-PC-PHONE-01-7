@@ -1,0 +1,11 @@
+partdown 3
+part "Ekran telefonu w poziomie" {
+  material "Glass and OLED" (density: 2500 kg/m3)
+  color "#22292d"
+  mass 51 g
+  bought
+  // rough: panel telefonu, obraz to przykładowa biblioteka gier
+  sketch plan on xz(4.8 mm) { a = rect(164.2 mm, 77.2 mm, center: [0, 0], corner: 6.6 mm) }
+  glass = extrude(plan, 1.4 mm)
+  frame home = place(origin: [83.5 mm, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+}

@@ -17,6 +17,6 @@ k=R(k,('part "Tylna klapka"','part "Klapka do wydruku"'),('  made by mold then c
 ('rect(77.2 mm, 164.2 mm, center: [0, 83.5 mm], corner: 6.6 mm)','rect(76.6 mm, 163.6 mm, center: [0, 83.5 mm], corner: 6.3 mm)'),('rect(74.6 mm, 161.6 mm, center: [0, 83.5 mm], corner: 5.3 mm)','rect(74.4 mm, 161.4 mm, center: [0, 83.5 mm], corner: 5.2 mm)'),
 ('rect(1.88 mm','rect(1.7 mm'),('  sketch plan on xz(-6.2 mm)','  // Do próby grubsza o 0,45 mm na zewnątrz, bo cieńszej drukarnie zwykle nie przyjmą\n  sketch plan on xz(-6.65 mm)'),('extrude(plan, 0.55 mm)','extrude(plan, 1 mm)'),
 ('d: 2.2 mm, depth: 0.5 mm','d: 2.3 mm, depth: 0.9 mm'),('d: 1.3 mm, depth: 2 mm','d: 1.5 mm, depth: 3 mm'),('cut(name_plan, depth: 0.05 mm)','cut(name_plan, depth: 0.3 mm)'))
-a=k.index('  // Kod QR'); b=k.index('  // Koniec kodu QR\n')+len('  // Koniec kodu QR\n'); k=k[:a]+k[b:]
+a=k.index('  sketch qr_plan'); b=k.index('  // Koniec kodu QR\n')+len('  // Koniec kodu QR\n'); k=k[:a]+k[b:]
 a=k.index('  // Grubsze końce'); b=k.index('  // Płaskie łby'); k=k[:a]+k[b:]
 open(P+'klapka_druk.part.txt','w').write(k)

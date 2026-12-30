@@ -12,6 +12,7 @@ assembly "Dok do monitora" {
   use ribbon = part("ribbon.part")
   use plug_clip = part("plug_clip.part")
   use feet = part("feet.part")
+  use qr_label = part("qr_label.part")
   use phone = part("phone.part")
   use display = part("display.part")
   use case = part("case.part")
@@ -32,5 +33,6 @@ assembly "Dok do monitora" {
   joint j_display = fixed(body.seat, display.home, same_way: true)
   joint j_case = fixed(body.seat, case.home, same_way: true)
   joint j_case_magnets = fixed(body.seat, case_magnets.home, same_way: true)
+  joint j_qr = fixed(lid.qr_seat, qr_label.home, same_way: true)
   check no_collisions(sweep: [])
 }

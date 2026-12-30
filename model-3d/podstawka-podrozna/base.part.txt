@@ -1,0 +1,59 @@
+partdown 3
+part "Podstawa" {
+  material "PETG"
+  color "#46545c"
+  made by print(walls: 6, infill: 100)
+  // Przekrój: rynna na dolną krawędź telefonu, bez progu z przodu, brzegi z osią oparcia
+  sketch profile on yz(-45 mm) { a = polygon([[-20.5 mm, 0], [-20.5 mm, 16.66 mm], [-5.5 mm, 8.0 mm], [-4 mm, 7.5 mm], [0 mm, 11.3 mm], [68.5 mm, 11.3 mm], [68.5 mm, 0]], corner: [1.5 mm, 1 mm, 0 mm, 0 mm, 0 mm, 1.5 mm, 1.5 mm]) + circle(d: 11 mm, center: [0 mm, 5.7 mm]) }
+  body = extrude(profile, 90 mm)
+  corners = fillet(edges(body.end + body.start, body.sides), 0.8 mm)
+  // Wgłębienie, w które składa się oparcie
+  sketch tray_plan on xy(11.3 mm) { a = rect(64.00 mm, 65.00 mm, center: [0.00 mm, 32.50 mm]) }
+  tray = cut(tray_plan, depth: 7.4 mm)
+  tray_round = fillet(edges(tray.walls, tray.floor), 1.2 mm)
+  // Miejsce na obrót oparcia i wycięcie na palec
+  sketch turn_plan on yz(32 mm) { a = circle(d: 11.7 mm, center: [0 mm, 5.7 mm]) + rect(12.65 mm, 14.30 mm, center: [0.48 mm, 12.85 mm]) + rect(6.40 mm, 6.00 mm, center: [0.00 mm, 2.00 mm]) }
+  turn_room = cut(turn_plan, depth: 64 mm)
+  turn_round = fillet(edges(turn_room.walls, turn_room.start + turn_room.floor), 1.2 mm)
+  sketch finger_plan on xy(12 mm) { a = rect(26.00 mm, 12.00 mm, center: [0.00 mm, 66.00 mm], corner: 3 mm) }
+  finger = cut(finger_plan, depth: 6 mm)
+  // Wycięcie pośrodku ukosu odsłania dół ekranu i ułatwia chwycenie telefonu
+  sketch notch_plan on xy(30 mm) { a = rect(42.00 mm, 9.50 mm, center: [0.00 mm, -19.75 mm], corner: 1 mm) }
+  front_notch = cut(notch_plan, depth: 18.7 mm)
+  frame body_bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  // Trzy ustawienia: stopka rozpórki wchodzi w rowek i opiera się o ząbek
+  sketch groove_plan on xy(3.9 mm) { g0 = rect(27.00 mm, 4.80 mm, center: [0.00 mm, 20.67 mm])
+    g1 = rect(27.00 mm, 4.80 mm, center: [0.00 mm, 33.60 mm])
+    g2 = rect(27.00 mm, 4.80 mm, center: [0.00 mm, 45.34 mm]) }
+  grooves = cut(groove_plan, depth: 1 mm)
+  sketch tooth_plan on xy(2.5 mm) { t0 = rect(24.60 mm, 3.00 mm, center: [0.00 mm, 24.57 mm])
+    t1 = rect(24.60 mm, 3.00 mm, center: [0.00 mm, 37.50 mm])
+    t2 = rect(24.60 mm, 3.00 mm, center: [0.00 mm, 49.24 mm]) }
+  teeth = extrude(tooth_plan, 2.5 mm)
+  // Oś: jeden stalowy kołek 4 x 86 mm przez całą szerokość, bez gwintów w plastiku
+  sketch bore_plan on yz(46 mm) { a = circle(d: 4.2 mm, center: [0 mm, 5.7 mm]) }
+  bore = cut(bore_plan, depth: 89.3 mm)
+  // Mały otwór do wypchnięcia kołka przy naprawie
+  sketch eject_plan on yz(-40 mm) { a = circle(d: 1.8 mm, center: [0 mm, 5.7 mm]) }
+  eject = cut(eject_plan, depth: 8 mm)
+  // Gniazda gumowych nóżek
+  sketch foot_plan on xy(0.8 mm) { f0 = circle(d: 8.4 mm, center: [-38.5 mm, -15.3 mm])
+    f1 = circle(d: 8.4 mm, center: [38.5 mm, -15.3 mm])
+    f2 = circle(d: 8.4 mm, center: [-38.5 mm, 61.5 mm])
+    f3 = circle(d: 8.4 mm, center: [38.5 mm, 61.5 mm]) }
+  foot_seats = cut(foot_plan, depth: 1 mm)
+  // Sam napis z przodu
+  sketch front_name_plan on xz(20.5 mm) { a = text("MSIG Travel Stand", height: 4.8 mm, font: bold, at: [0 mm, 3.3 mm], align: center) }
+  front_name = cut(front_name_plan, depth: 0.4 mm)
+  color front_name.floor "#f4ead8"
+  // Nazwa i kod QR, jak na wzorze MSIG
+  sketch mark_plan on body_bottom { w0 = text("MSIG", height: 10.08 mm, font: bold, at: [-4.379 mm, -39.596 mm], align: left)
+    w1 = text("Travel Stand", height: 4.007 mm, font: sans, at: [-3.893 mm, -46.484 mm], align: left) }
+  mark = cut(mark_plan, depth: 0.4 mm)
+  color mark.floor "#f4ead8"
+  sketch mark_qr_plan on body_bottom { a = rect(24.4 mm, 24.4 mm, center: [-20.292 mm, -38 mm]) }
+  mark_qr = cut(mark_qr_plan, depth: 0.2 mm)
+  frame qr_seat = place(origin: [-20.292 mm, 38 mm, 0.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame hinge = place(origin: [0, 0, 5.7 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -15,6 +15,7 @@ szklo-hartowane.dxf    obrys szkła dla dostawcy, ciąć tylko warstwę CIECIE
 szklo-hartowane.step   szkło 0,33 mm ze szlifem krawędzi (nie do druku)
 szklo-probne.stl       atrapa szkła 0,6 mm z PETG, do sprawdzenia pasowania
 ramka-do-szkla.stl     ramka do równego naklejenia szkła, PETG lub PLA
+naklejki-qr.pdf        naklejki z kodem QR w skali 1:1 do wszystkich akcesoriów
 
 SZKŁO HARTOWANE NA EKRAN
 Szkło 76 x 163 mm, rogi 6 mm, grubość 0,33 mm, tolerancja +0 / -0,2 mm.
@@ -41,6 +42,14 @@ elektronikę portów. Wszystkie starsze pliki podstawki i doku nie pasują.
 Bez zmian: radiator, wkładka doku, etui i szkło.
 Etui ma cieńsze boki (1,5 mm zamiast 2,2 mm) i mniejsze rogi (ok. 3,5 mm
 zamiast 5,5 mm). Dół jest zasłonięty na całej długości ścianką 2,5 mm.
+
+NAZWY I KODY QR
+Podstawka i dok mają z przodu napis, a od spodu nazwę i kwadratowe zagłębienie
+0,2 mm na naklejkę z kodem QR: podstawka 22 x 22 mm, dok 26 x 26 mm. Napisy mają
+0,4 mm głębokości i można je wypełnić ciemną farbą. Naklejki wydrukuj w skali
+100% na folii samoprzylepnej. Kod prowadzi do projektu na GitHubie.
+Na etui nazwa i kod są nadrukiem na pleckach, więc w pliku etui.stl ich nie ma.
+Na próbę przyklej naklejkę 20 x 20 mm.
 
 MATERIAŁ
 Etui: elastyczne TPU o twardości 90A lub 95A. Bardziej miękkie 85A gorzej

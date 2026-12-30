@@ -31,5 +31,13 @@ part "Dno pod telefonem" {
     a6 = slot(from: [20 mm, 196 mm], to: [20 mm, 224 mm], width: 3 mm)
     a7 = slot(from: [28 mm, 196 mm], to: [28 mm, 224 mm], width: 3 mm) }
   vents = cut(vents_plan, depth: 5 mm)
+  // Nazwa i kod QR, jak na wzorze MSIG
+  sketch mark_plan on plate.bottom { w0 = text("MSIG", height: 10.92 mm, font: bold, at: [-4.744 mm, -46.402 mm], align: left)
+    w1 = text("eGPU Dock", height: 4.996 mm, font: sans, at: [-4.283 mm, -54.518 mm], align: left) }
+  mark = cut(mark_plan, depth: 0.4 mm)
+  color mark.floor "#22292d"
+  sketch mark_qr_plan on plate.bottom { a = rect(26.4 mm, 26.4 mm, center: [-21.983 mm, -45 mm]) }
+  mark_qr = cut(mark_qr_plan, depth: 0.2 mm)
+  frame qr_seat = place(origin: [-21.983 mm, 45 mm, 0.2 mm], z: [0, 0, -1], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

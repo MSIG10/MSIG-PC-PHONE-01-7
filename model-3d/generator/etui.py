@@ -3,6 +3,7 @@ import os,sys
 TU=os.path.dirname(os.path.abspath(__file__));MODEL=os.path.dirname(TU);REPO=os.path.dirname(MODEL)
 def katalog(n):
     p=os.path.join(MODEL,n);os.makedirs(p,exist_ok=True);return p+os.sep
+import lab
 D=katalog('etui');T=katalog('telefon')
 # Części telefonu bierze z modelu telefonu (najpierw uruchom telefon.py)
 import shutil
@@ -10,6 +11,11 @@ for p in 'chassis insert display back ring camera camera_wide flash_window power
 HF='  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])\n}\n'
 def w(n,t): open(D+n+'.part.txt','w').write('partdown 3\n'+t+HF)
 def rr(a,b,c): return f'rect({a} mm, {b} mm, center: [0, 83.5 mm], corner: {c} mm)'
+# Nazwa i kod QR znakowane laserem pod pierścieniem magnesów, plecki zostają gładkie
+_t,(_qx,_qy),_,_=lab.words(20,'Case',0,15.5)
+_o,_,_=lab.runs(lab.URL,20,_qx,_qy,dark=False,fr=0)
+MARK=('  // Nazwa i kod QR, jak na wzorze MSIG\n  frame back_face = place(origin: [0, 7.25 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])\n  sketch mark_plan on back_face { '+'\n    '.join(f'w{i} = {e}' for i,e in enumerate(_t))
+ +' }\n  mark = cut(mark_plan, depth: 0.2 mm)\n  color mark.floor "'+lab.LIGHT+'"\n  sketch qr_plan on back_face { '+'\n    '.join(f'q{i} = {e}' for i,e in enumerate(_o))+' }\n  qr = cut(qr_plan, depth: 0.05 mm)\n  color qr.floor "'+lab.LIGHT+'"\n')
 w('case','''part "Etui" {
   material "TPU 90A" (density: 1200 kg/m3, modulus: 30 MPa, yield: 30 MPa)
   color "#3f6f8c"
@@ -67,7 +73,7 @@ w('case','''part "Etui" {
   // Gniazdo na pierścień magnesów Qi2, od środka
   sketch magnet_plan on xz(-6 mm) { a = circle(d: 54.4 mm, center: [0, 57 mm]) - circle(d: 45.6 mm, center: [0, 57 mm]) }
   magnet_seat = cut(magnet_plan, depth: 0.8 mm)
-''')
+'''+MARK)
 w('case_magnets','''part "Magnesy Qi2 w etui" {
   material "Neodymium" (density: 7500 kg/m3)
   color "#c5ccd1"

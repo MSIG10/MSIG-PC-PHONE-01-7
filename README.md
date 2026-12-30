@@ -12,9 +12,9 @@ Projekt telefonu z ekranem 7 cali o proporcjach 19,5:9, zwykłym procesorem x86-
 
 ## Tył telefonu
 
-![Tył telefonu bez etui: dwa aparaty pod wspólną osłoną, lampa, 18 śrub klapki, napis MSIG PC-PHONE 01 i kod QR, obok zbliżenie aparatów, śrub i przycisków](obrazy/tyl-telefonu.jpg)
+![Tył telefonu bez etui: dwa aparaty pod wspólną osłoną, lampa, 18 śrub kremowej klapki, napis MSIG PC-PHØNE 01 i kod QR, obok zbliżenie aparatów, śrub i przycisków](obrazy/tyl-telefonu.jpg)
 
-*Wizualizacja z modelu 3D. Klapkę trzyma 18 śrub, żeby dało się wymienić baterię i dysk, a kod QR zawiera krótką instrukcję otwierania.*
+*Wizualizacja z modelu 3D. Klapkę trzyma 18 śrub, żeby dało się wymienić baterię i dysk, a kod QR zawiera krótką instrukcję otwierania i działa bez internetu.*
 
 ## Telefon jako komputer przy biurku
 
@@ -39,6 +39,20 @@ Układ drążków i przycisków jest podobny do pada Xbox. Pliki próbne i opis 
 
 **Elektroniki pada jeszcze nie ma:** płytki, wtyki, ładowanie baterii i program trzeba dopiero zaprojektować. Wytrzymałość jest oszacowana, a wydruków nikt jeszcze nie sprawdził. Część starszych gier w Windows może wymagać kabla albo Steam zamiast samego Bluetooth.
 
+## Podstawka podróżna
+
+![U góry telefon w etui stoi poziomo na podstawce obok złożonego gamepada, na dole podstawka złożona na płasko z przodu i od spodu z kodem QR](obrazy/podstawka-podrozna.jpg)
+
+*Obraz z modelu 3D. Biblioteka gier na ekranie jest narysowana na potrzeby obrazu.*
+
+Mała składana podstawka do grania odpiętym padem, na przykład w pociągu. Telefon stoi na niej poziomo, w etui albo bez, a porty z boku zostają wolne.
+
+- **Po złożeniu:** 90 x 89 mm, grubość 11,3 mm, a przy przednim brzegu 15,9 mm. Waży ok. 112 g.
+- **Ustawienia:** 20, 35 albo 50 stopni od pionu. W pociągu lepsze są 35 i 50, bo przy 20 telefon najłatwiej przewrócić do przodu.
+- **Budowa:** trzy części z PETG i dwa stalowe kołki. Telefon leży na ukosie, bez progu z przodu, więc mocne szarpnięcie może go zsunąć.
+
+Pliki do druku i opis są w katalogu [podstawka-podrozna](podstawka-podrozna/). Wytrzymałość jest oszacowana, a wydruku nikt jeszcze nie sprawdził.
+
 ## Ładowarka i dok
 
 Obie podstawki widać na pierwszym obrazie. Telefon stoi w nich nisko, żeby trudniej go było przewrócić.
@@ -60,6 +74,12 @@ Osobny, większy dok z kartą graficzną i gotowym zasilaczem w środku. Jeden p
 - **Uwaga na Intel Arc:** Intel podaje, że te karty [nie są przeznaczone do eGPU](https://www.intel.com/content/www/us/en/support/articles/000098033/graphics.html).
 - **Niepotwierdzone:** pełna szybkość 40 Gb/s na płycie telefonu i obsługa kart w UEFI.
 - **Zasilanie 230 V:** tylko gotowy, certyfikowany zasilacz. Resztę musi zaprojektować elektronik.
+
+## Nazwy i kody QR
+
+![Telefon, etui, ładowarka, dok, dok z eGPU, gamepad i podstawka podróżna z nazwami z przodu oraz kodami QR z tyłu albo od spodu](obrazy/nazwy-i-kody-qr.png)
+
+Każde akcesorium ma z przodu samą nazwę, a z tyłu albo od spodu nazwę z kodem QR, który prowadzi do tego repozytorium. Na etui i telefonie nazwa jest tylko z tyłu. Arkusz naklejek w skali 1:1 to [naklejki-qr.pdf](akcesoria/naklejki-qr.pdf).
 
 ## Aktualizacje jak w zwykłym komputerze
 
@@ -137,11 +157,12 @@ Pojemność, moc ładowania, temperatury i wytrzymałość to obliczenia i szacu
 | --- | --- |
 | [dokumentacja](dokumentacja/projekt.md) | pełny opis projektu, źródła danych, ryzyka i plan testów |
 | [specyfikacja procesora](dokumentacja/procesor.md) | dane Intela i osobno założenia projektu |
-| [model-3d](model-3d/) | modele telefonu, etui, podstawki, doku, gamepada i koncepcja doku z eGPU: pliki STEP, źródła i generatory |
+| [model-3d](model-3d/) | modele telefonu, etui, podstawki, doku, gamepada, podstawki podróżnej i koncepcja doku z eGPU: pliki STEP, źródła i generatory |
 | [plytka-drukowana](plytka-drukowana/) | rozmieszczenie i schematy blokowe w KiCad 7, lista 96 elementów |
 | [druk-probny](druk-probny/) | pliki STL do sprawdzenia kształtu telefonu |
-| [akcesoria](akcesoria/) | pliki STL etui, podstawki Qi2 i doku, szkło hartowane na ekran (DXF i STEP), radiator w STEP |
+| [akcesoria](akcesoria/) | pliki STL etui, podstawki Qi2 i doku, szkło hartowane na ekran (DXF i STEP), radiator w STEP, naklejki z kodami QR |
 | [gamepad](gamepad/) | pliki STL rozsuwanego gamepada, dwie szyny w DXF i STEP, opis złożenia; bez elektroniki |
+| [podstawka-podrozna](podstawka-podrozna/) | pliki STL składanej podstawki, lista kołków i nóżek, obliczenia |
 | [obliczenia-ramy](obliczenia-ramy/) | obliczenia wytrzymałości ramy i ich wyniki |
 
 ## Czego brakuje
@@ -157,7 +178,7 @@ Jeśli znasz się na którejś z tych rzeczy, otwórz zgłoszenie (Issue). Najba
 
 ## Jak odtworzyć pliki
 
-Generatory modeli wymagają tylko Pythona 3. Uruchom je w tej kolejności:
+Generatory modeli wymagają Pythona 3 i biblioteki segno do kodów QR (`pip install segno`). Uruchom je w tej kolejności:
 
 ```
 python3 model-3d/generator/telefon.py
@@ -165,13 +186,14 @@ python3 model-3d/generator/etui.py
 python3 model-3d/generator/podstawka_i_dok.py
 python3 model-3d/generator/gamepad.py
 python3 model-3d/generator/dok_z_egpu.py
+python3 model-3d/generator/podstawka_podrozna.py
 python3 model-3d/generator/ramka_i_szklo_probne.py
 python3 plytka-drukowana/zrodlo/przeglad.py
 ```
 
 Skrypty rysujące płytki wymagają KiCad 7, a obliczenia bibliotek wymienionych na początku każdego pliku. Obliczenia pochodzą z roboczego środowiska i mogą wymagać ustawienia ścieżek.
 
-Pliki `.part.txt` i `.asm.txt` to tekstowy zapis modelu z narzędzia 3D Builds w Claude. Nie otworzy ich zwykły program CAD. Dlatego obok są pliki STEP z całymi złożeniami: `telefon.step`, `etui.step`, `podstawka.step`, `dok.step`, `gamepad.step`, `gamepad-zlozony.step` i `dok-egpu.step`. Można je otworzyć i zmieniać na przykład w FreeCAD, ale bez historii operacji. Po zmianie generatorów pliki STEP trzeba wyeksportować od nowa.
+Pliki `.part.txt` i `.asm.txt` to tekstowy zapis modelu z narzędzia 3D Builds w Claude. Nie otworzy ich zwykły program CAD. Dlatego obok są pliki STEP z całymi złożeniami: `telefon.step`, `etui.step`, `podstawka.step`, `dok.step`, `gamepad.step`, `gamepad-zlozony.step`, `podstawka-podrozna.step` i `dok-egpu.step`. Można je otworzyć i zmieniać na przykład w FreeCAD, ale bez historii operacji. Po zmianie generatorów pliki STEP trzeba wyeksportować od nowa.
 
 ## Licencje
 

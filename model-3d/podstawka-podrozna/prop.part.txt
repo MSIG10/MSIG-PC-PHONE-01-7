@@ -1,0 +1,16 @@
+partdown 3
+part "Rozpórka" {
+  material "PETG"
+  color "#dcd3c2"
+  made by print(walls: 6, infill: 100)
+  // Podpiera oparcie od tyłu, okrągła stopka wchodzi w rowek podstawy
+  sketch plan on xy(5.6 mm) { a = rect(24.40 mm, 32.00 mm, center: [0.00 mm, 46.00 mm]) - rect(12.00 mm, 19.00 mm, center: [0.00 mm, 46.50 mm], corner: 2 mm) }
+  plate = extrude(plan, 4.4 mm)
+  sketch barrel_plan on yz(-12.2 mm) { a = circle(d: 7 mm, center: [30 mm, 7.8 mm])
+    b = circle(d: 4.4 mm, center: [62 mm, 7.8 mm]) }
+  barrel = extrude(barrel_plan, 24.4 mm)
+  sketch pin_plan on yz(13 mm) { a = circle(d: 3.25 mm, center: [30 mm, 7.8 mm]) }
+  pin = cut(pin_plan, depth: 26 mm)
+  frame hinge = place(origin: [0, 30 mm, 7.8 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

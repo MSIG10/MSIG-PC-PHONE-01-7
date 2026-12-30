@@ -3,6 +3,7 @@ assembly "Rozsuwany gamepad do telefonu-PC" {
   use back_r = part("back_r.part")
   use back_l = part("back_l.part")
   use mid = part("mid.part")
+  use qr_label = part("qr_label.part")
   use front_l = part("front_l.part")
   use trigger_l = part("trigger_l.part")
   use bumper_l = part("bumper_l.part")
@@ -70,6 +71,7 @@ assembly "Rozsuwany gamepad do telefonu-PC" {
   joint j_spring = fixed(back_r.home, spring.home, same_way: true)
   joint j_screen = fixed(back_r.home, screen.home, same_way: true)
   joint j_screen_image = fixed(back_r.home, screen_image.home, same_way: true)
+  joint j_qr = fixed(mid.qr_seat, qr_label.home, same_way: true)
   // Spusty wchodzą o 16 stopni
   joint press_r = revolute(back_r.trig, trigger_r.hinge, limit: -16..0 deg, same_way: true)
   joint press_l = revolute(back_l.trig, trigger_l.hinge, limit: -16..0 deg, same_way: true)

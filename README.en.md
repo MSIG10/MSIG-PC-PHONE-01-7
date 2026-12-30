@@ -12,9 +12,9 @@ A concept design for a phone with a 7-inch 19.5:9 OLED screen (about 1280 x 2772
 
 ## Back of the phone
 
-![Back of the phone without the case: two cameras under one cover, flash, 18 cover screws, the MSIG PC-PHONE 01 name and a QR code, next to a close-up of the cameras, screws and buttons](obrazy/tyl-telefonu-en.jpg)
+![Back of the phone without the case: two cameras under one cover, flash, 18 screws in the cream cover, the MSIG PC-PHØNE 01 name and a QR code, next to a close-up of the cameras, screws and buttons](obrazy/tyl-telefonu-en.jpg)
 
-*Rendered from the 3D model. The cover is held by 18 screws so the battery and SSD can be replaced, and the QR code holds short opening instructions in Polish.*
+*Rendered from the 3D model. The cover is held by 18 screws so the battery and SSD can be replaced, and the QR code holds short opening instructions in Polish and works offline.*
 
 ## The phone as a desktop PC
 
@@ -39,6 +39,20 @@ The sticks and buttons follow an Xbox-like layout. Test files and assembly notes
 
 **The pad has no electronics yet:** its boards, plugs, battery charging and firmware still have to be designed. Strength is an estimate and nobody has tested the prints. Some older Windows games may need the cable or Steam instead of Bluetooth alone.
 
+## Travel stand
+
+![Top: the phone in its case stands sideways on the stand next to the folded gamepad. Bottom: the stand folded flat, from the front and from below with its QR code](obrazy/podstawka-podrozna-en.jpg)
+
+*Rendered from the 3D model. The game library on the screen was drawn for this picture.*
+
+A small folding stand for playing with the gamepad detached, for example on a train. The phone stands sideways on it, with or without the case, and the side ports stay free.
+
+- **Folded:** 90 x 89 mm, 11.3 mm thick and 15.9 mm at the front edge. It weighs about 112 g.
+- **Positions:** 20, 35 or 50 degrees from vertical. On a train, 35 and 50 are better, because at 20 the phone tips forward most easily.
+- **Build:** three PETG parts and two steel pins. The phone rests on a slope with no lip in front, so a hard jerk can slide it off.
+
+Print files and notes in Polish are in [podstawka-podrozna](podstawka-podrozna/). Strength is an estimate and nobody has tested a print.
+
 ## Charging stand and dock
 
 Both are shown in the first picture. The phone sits low in them so it is harder to tip over.
@@ -60,6 +74,12 @@ A separate, larger dock with a graphics card and an off-the-shelf power supply i
 - **Intel Arc warning:** Intel says these cards [are not meant for eGPU use](https://www.intel.com/content/www/us/en/support/articles/000098033/graphics.html).
 - **Unconfirmed:** the full 40 Gb/s on the phone's board and card support in UEFI.
 - **Mains power:** only a ready-made certified power supply. An electronics engineer has to design the rest.
+
+## Names and QR codes
+
+![Phone, case, charging stand, dock, eGPU dock, gamepad and travel stand with names on the front and QR codes on the back or underside; captions in Polish](obrazy/nazwy-i-kody-qr.png)
+
+Each accessory has just its name on the front, and its name with a QR code leading to this repository on the back or underside. The case and phone carry the name only on the back. A 1:1 sticker sheet is in [naklejki-qr.pdf](akcesoria/naklejki-qr.pdf).
 
 ## Updates like on a regular PC
 
@@ -117,10 +137,11 @@ The full documentation is in Polish: [dokumentacja/projekt.md](dokumentacja/proj
 
 | Folder | Contents |
 | --- | --- |
-| `model-3d` | STEP assemblies, text sources and Python generators for the phone, case, stand, dock, gamepad and the eGPU dock concept |
+| `model-3d` | STEP assemblies, text sources and Python generators for the phone, case, stand, dock, gamepad, travel stand and the eGPU dock concept; the generators need Python 3 and `segno` |
 | `plytka-drukowana` | KiCad 7 block-level placement and schematics, parts list |
-| `druk-probny`, `akcesoria` | STL files for test prints, heatsink in STEP |
+| `druk-probny`, `akcesoria` | STL files for test prints, heatsink in STEP, QR code stickers |
 | `gamepad` | STL files for the sliding gamepad, two rails in DXF and STEP; no electronics |
+| `podstawka-podrozna` | STL files and calculations for the folding travel stand |
 | `obliczenia-ramy` | frame strength calculations |
 
 Licences: hardware CERN-OHL-S-2.0, calculations and helper scripts MIT, documentation and images CC BY-SA 4.0. Details: [LICENCJE.md](LICENCJE.md).

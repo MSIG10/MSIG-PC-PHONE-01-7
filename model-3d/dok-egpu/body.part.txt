@@ -182,6 +182,10 @@ part "Korpus z telefonem i zasilaczem" {
     a2 = circle(d: 4.4 mm, center: [107 mm, 45 mm])
     a3 = circle(d: 4.4 mm, center: [205 mm, 12 mm]) }
   joint_holes = cut(joint_holes_plan, depth: 8 mm)
+  // Sam napis z przodu
+  sketch front_name_plan on xz(62 mm) { a = text("MSIG eGPU Dock", height: 7 mm, font: bold, at: [0 mm, 8.2 mm], align: center) }
+  front_name = cut(front_name_plan, depth: 0.4 mm)
+  color front_name.floor "#22292d"
   // Miejsce telefonu w etui, plecki etui leżą na oparciu
   frame seat = place(origin: [0 mm, -28.813 mm, 27.48 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

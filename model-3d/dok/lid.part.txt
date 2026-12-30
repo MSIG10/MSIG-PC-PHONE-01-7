@@ -18,5 +18,13 @@ part "Dno doku" {
   posts = extrude(post_plan, 2 mm)
   screws = hole(plate.bottom, at: [[-36 mm, 38 mm], [36 mm, 38 mm], [-53 mm, -62 mm], [53 mm, -62 mm]], d: 3.4 mm, depth: 3 mm, countersink_d: 6 mm)
   feet_seats = hole(plate.bottom, at: [[-51 mm, 35 mm], [51 mm, 35 mm], [-51 mm, -75 mm], [51 mm, -75 mm]], d: 10.4 mm, depth: 1 mm)
+  // Nazwa i kod QR, jak na wzorze MSIG
+  sketch mark_plan on plate.bottom { w0 = text("MSIG", height: 10.92 mm, font: bold, at: [-4.744 mm, -20.897 mm], align: left)
+    w1 = text("Dock", height: 6.006 mm, font: sans, at: [-4.384 mm, -30.023 mm], align: left) }
+  mark = cut(mark_plan, depth: 0.4 mm)
+  color mark.floor "#22292d"
+  sketch mark_qr_plan on plate.bottom { a = rect(26.4 mm, 26.4 mm, center: [-21.983 mm, -20 mm]) }
+  mark_qr = cut(mark_qr_plan, depth: 0.2 mm)
+  frame qr_seat = place(origin: [-21.983 mm, 20 mm, 0.2 mm], z: [0, 0, -1], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

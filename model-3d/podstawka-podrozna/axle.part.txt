@@ -1,0 +1,9 @@
+partdown 3
+part "Kołek stalowy 4 x 86, oś oparcia" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  sketch plan on yz(-43 mm) { a = circle(d: 4 mm, center: [0 mm, 5.7 mm]) }
+  rod = extrude(plan, 86 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

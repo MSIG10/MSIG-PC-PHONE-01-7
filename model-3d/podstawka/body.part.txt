@@ -49,6 +49,18 @@ part "Korpus podstawki" {
   sketch usb_plan on foot.back { a = slot(from: [-3 mm, 5.3 mm], to: [3 mm, 5.3 mm], width: 3.8 mm) }
   usb = cut(usb_plan, depth: 4 mm)
   feet_seats = hole(foot.bottom, at: [[-39 mm, 37 mm], [39 mm, 37 mm], [-39 mm, -80 mm], [39 mm, -80 mm]], d: 10.4 mm, depth: 1 mm)
+  // Sam napis z przodu
+  sketch front_name_plan on xy(5 mm) { a = text("MSIG Wireless Charging", height: 3.8 mm, font: bold, at: [0 mm, -44.3 mm], align: center) }
+  front_name = cut(front_name_plan, depth: 0.4 mm)
+  color front_name.floor "#22292d"
+  // Nazwa i kod QR, jak na wzorze MSIG
+  sketch mark_plan on foot.bottom { w0 = text("MSIG", height: 9.24 mm, font: bold, at: [-4.014 mm, 31.948 mm], align: left)
+    w1 = text("Wireless Charging", height: 2.496 mm, font: sans, at: [-3.451 mm, 26.812 mm], align: left) }
+  mark = cut(mark_plan, depth: 0.4 mm)
+  color mark.floor "#22292d"
+  sketch mark_qr_plan on foot.bottom { a = rect(22.4 mm, 22.4 mm, center: [-18.601 mm, 34 mm]) }
+  mark_qr = cut(mark_qr_plan, depth: 0.2 mm)
+  frame qr_seat = place(origin: [-18.601 mm, -34 mm, 0.2 mm], z: [0, 0, -1], x: [1, 0, 0])
   // Miejsce telefonu w etui, plecki etui leżą na oparciu
   frame seat = place(origin: [0 mm, -32.071 mm, 13.064 mm], z: [0, 0.422618, 0.906308], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

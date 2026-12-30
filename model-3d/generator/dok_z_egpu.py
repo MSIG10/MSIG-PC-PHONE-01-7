@@ -5,7 +5,8 @@ import os,sys
 TU=os.path.dirname(os.path.abspath(__file__));MODEL=os.path.dirname(TU);REPO=os.path.dirname(MODEL)
 def katalog(n):
     p=os.path.join(MODEL,n);os.makedirs(p,exist_ok=True);return p+os.sep
-import re,shutil,json,os
+import re,shutil,json,os,sys
+import lab
 DK=katalog('dok'); O=katalog('dok-egpu')  # najpierw uruchom podstawka_i_dok.py
 HF='  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])\n}\n'
 def w(n,t): open(O+n+'.part.txt','w').write('partdown 3\n'+t+HF)
@@ -63,9 +64,12 @@ BOS=[(-54,-50),(20,-50),(-57,88),(57,88),(-57,226),(57,226)]
 s+=ext('bosses',XY(3),18.5,*[C(x,y,8) for x,y in BOS],note='Słupki dna z otworami na śruby M3')+cut('taps',XY(15),13,*[C(x,y,2.6) for x,y in BOS])
 BLT=[(-40,12),(60,12),(107,45),(205,12)]          # śruby M4 łączące obie części, y i z
 s+=cut('joint_holes',YZ(-60),8,*[C(y,z,4.4) for y,z in BLT],note='Śruby M4 łączą obie części w jedno urządzenie')
+s+=lab.front(f'xz({-Y0} mm)','eGPU Dock',7,0,8.2,lab.INK)
 open(O+'body.part.txt','w').write(s+tail)
 t='part "Dno pod telefonem" {\n'+MAT+f'  color "#b7a78f"\n'+MADE+ext('plate',XY(0),3,R(-62.6,62.6,-58.6,233.6,3)+' - '+R(100,101,0,1) if 0 else R(-62.6,62.6,-58.6,233.6,8),note='Trzyma płytkę portów, przykręcane sześcioma śrubami M3')
 t+=ext('posts',XY(2.9),2.1,*[C(x,y+DY,6) for x,y in((-44,37),(44,37),(-43,70),(20,62))],C(51,36,5),C(51,54,5))+cut('holes',XY(4),5,*[C(x,y,3.4) for x,y in BOS])+cut('vents',XY(4),5,*[f'slot(from: [{x} mm, 196 mm], to: [{x} mm, 224 mm], width: 3 mm)' for x in range(-28,36,8)],note='Dopływ powietrza pod płytką portów')
+t+=lab.block('plate.bottom',26,'eGPU Dock',0,-45,lab.INK,(0,0,0),(0,0,-1),(1,0,0),(0,-1,0))
+lab.sticker(O+'qr_label.part.txt',26)
 w('lid',t)
 # ---------------- komora karty
 bay=lambda e:f'polygon([[{BX+e} mm, {Y0+e} mm], [{-HX-e if e else -HX} mm, {Y0+e} mm], [{-HX-e if e else -HX} mm, {Y1-e} mm], [{BX+e} mm, {Y1-e} mm]], corner: [{max(14-e,1)} mm, 1 mm, 1 mm, {max(8-e,1)} mm])'
@@ -131,5 +135,5 @@ FT=[(-126,-48),(-52,-36),(52,-36),(-126,223),(-52,206),(52,206)]
 w('feet','part "Gumowe nóżki" {\n  material "Silicone" (density: 1100 kg/m3)\n  color "#2b3033"\n  bought\n'+ext('feet',XY(-4),4,*[C(x,y,14) for x,y in FT]))
 # ---------------- złożenie
 P1=['body','lid','bay','panel','gpu','egpu_board','psu','hub','side_board','plug','plug_clip','button','bolts','feet','sink','sink_pad','fan','guard']; P2=['phone','display','case','case_magnets']
-a='partdown 3\nassembly "Dok z eGPU w jednej obudowie" {\n'+''.join(f'  use {p} = part("{p}.part")\n' for p in P1+P2)+'  joint base = fixed(world, body.home, same_way: true)\n'+''.join(f'  joint j_{p} = fixed(body.home, {p}.home, same_way: true)\n' for p in P1[1:])+''.join(f'  joint j_{p} = fixed(body.seat, {p}.home, same_way: true)\n' for p in P2)+'  check no_collisions(sweep: [])\n}\n'
+a='partdown 3\nassembly "Dok z eGPU w jednej obudowie" {\n'+''.join(f'  use {p} = part("{p}.part")\n' for p in P1+['qr_label']+P2)+'  joint base = fixed(world, body.home, same_way: true)\n'+''.join(f'  joint j_{p} = fixed(body.home, {p}.home, same_way: true)\n' for p in P1[1:])+''.join(f'  joint j_{p} = fixed(body.seat, {p}.home, same_way: true)\n' for p in P2)+'  joint j_qr = fixed(lid.qr_seat, qr_label.home, same_way: true)\n  check no_collisions(sweep: [])\n}\n'
 open(O+'main.asm.txt','w').write(a)

@@ -1,0 +1,24 @@
+partdown 3
+part "Oparcie" {
+  material "PETG"
+  color "#c96f3b"
+  made by print(walls: 6, infill: 100)
+  // Płytka z okrągłym końcem na osi
+  sketch plan on xy(4.3 mm) { a = rect(63.00 mm, 60.00 mm, center: [0.00 mm, 30.00 mm], corner: 1 mm) }
+  plate = extrude(plan, 7 mm)
+  sketch barrel_plan on yz(-31.5 mm) { a = circle(d: 11 mm, center: [0 mm, 5.7 mm]) }
+  barrel = extrude(barrel_plan, 63 mm)
+  // Okno na rozpórkę
+  sketch window_plan on xy(12 mm) { a = rect(25.40 mm, 40.70 mm, center: [0.00 mm, 41.65 mm]) }
+  window = cut(window_plan, depth: 9 mm)
+  // Kołek 4 mm siedzi tu na wcisk, obraca się razem z oparciem
+  sketch bore_plan on yz(32 mm) { a = circle(d: 4.02 mm, center: [0 mm, 5.7 mm]) }
+  bore = cut(bore_plan, depth: 64 mm)
+  // Otwór na stalowy kołek 3 x 50 mm, z lewej strony ślepy
+  sketch pin_plan on yz(32 mm) { a = circle(d: 3.05 mm, center: [30 mm, 7.8 mm]) }
+  pin = cut(pin_plan, depth: 57.5 mm)
+  frame hinge = place(origin: [0, 0, 5.7 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame prop = place(origin: [0, 30 mm, 7.8 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame seat = place(origin: [83.5 mm, 40.349 mm, 18.590 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

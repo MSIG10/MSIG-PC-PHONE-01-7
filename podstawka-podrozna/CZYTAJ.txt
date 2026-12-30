@@ -1,0 +1,44 @@
+Składana podstawka podróżna do telefonu-PC, wersja próbna do wydruku (30.12.2026)
+Piąta wersja: bez progu z przodu, z wyższym i krótszym ukosem. Telefon stoi na
+niej poziomo, w etui albo bez. Nic nie było testowane.
+Pliki z wcześniejszych wersji nie pasują do tych części.
+
+podstawa.stl     90 x 89 x 16 mm, z trzema rowkami do ustawiania kąta
+oparcie.stl      63 x 66 x 11 mm
+rozporka.stl     38 x 24 x 7 mm
+naklejki-qr.pdf  naklejki z kodem QR w skali 1:1, do tej podstawki 24 x 24 mm
+
+CO SIĘ ZMIENIŁO
+Nie ma progu z przodu, zostało tylko wycięcie pośrodku. Ukos kończy się równo
+z grubością telefonu. Jest stromszy (30 stopni zamiast 20), więc według obliczeń
+telefon nie zsuwa się z niego sam, nawet gdy jest śliski.
+Z przodu jest napis MSIG Travel Stand, od spodu nazwa i miejsce na naklejkę z
+kodem QR.
+Obliczony zapas wytrzymałości przy nacisku 30 N (ok. 3 kg): ukos pod telefonem
+4,4 razy (wcześniej 2,8), oparcie 5,5, podstawa 2,2. Celem było co najmniej 2.
+Źle sklejone warstwy wydruku mogą obniżyć zapas podstawy poniżej 1, więc drukuj
+wolno i w dobrej temperaturze.
+
+DRUK
+PETG, 6 ścianek, wypełnienie 100% we wszystkich częściach. Podstawę drukuj na
+płask, oparcie gładką stroną do stołu, a rozporkę na boku, tak jak leżą pliki.
+Podpory tylko małe, przy zawiasach. Otwory na kołki przewierć na wymiar.
+Napisy mają 0,4 mm głębokości. Można je wypełnić farbą w jasnym kolorze.
+
+DO DOŁOŻENIA
+1 kołek ze stali nierdzewnej 4 x 86 mm (oś oparcia), 1 kołek stalowy 3 x 50 mm
+(oś rozporki), 4 gumowe nóżki o średnicy 8 mm. Całość waży ok. 112 g.
+Kołek osi zabezpiecz kroplą kleju z jednej strony, żeby się nie wysuwał.
+
+USTAWIENIA
+Podnieś oparcie i odchyl rozporkę. Wstaw ją w jeden z rowków podstawy: telefon
+stoi odchylony od pionu o 20, 35 albo 50 stopni.
+Po złożeniu wszystko leży płasko, grubość 11,3 mm, przy przednim brzegu 15,9 mm.
+
+UWAGI
+Obliczona siła na górnej krawędzi telefonu, przy której zestaw zaczyna się
+przewracać do przodu: 1,5 N (20 stopni), 2,2 N (35) i 3,0 N (50). To trochę mniej
+niż w wersji z progiem. W pociągu wybierz 35 albo 50 stopni. Bez progu mocne
+szarpnięcie może też zsunąć telefon do przodu. To szacunki, upadków nie liczono.
+Najpierw przymierz wydruk do atrapy telefonu, nie do prawdziwego.
+Przed użyciem części powinien sprawdzić konstruktor.

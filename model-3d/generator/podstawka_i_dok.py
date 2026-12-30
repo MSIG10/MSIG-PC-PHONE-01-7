@@ -4,7 +4,8 @@ TU=os.path.dirname(os.path.abspath(__file__));MODEL=os.path.dirname(TU);REPO=os.
 def katalog(n):
     p=os.path.join(MODEL,n);os.makedirs(p,exist_ok=True);return p+os.sep
 KAT={'stand':'podstawka','dock':'dok'}
-import math
+import math,sys
+import lab
 HF='  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])\n}\n'
 def mk(D,a,yo,zo):
     s,c=math.sin(math.radians(a)),math.cos(math.radians(a))
@@ -18,7 +19,8 @@ def seat(pt,a):
     y,z=pt(0,7.25);return f'  // Miejsce telefonu w etui, plecki etui leżą na oparciu\n  frame seat = place(origin: [0 mm, {y} mm, {z} mm], z: [0, {math.sin(math.radians(a)):.6f}, {math.cos(math.radians(a)):.6f}], x: [1, 0, 0])\n'
 P17=katalog('telefon')
 def phone(D,w):
-    for f,p in(('case',katalog('etui')),('case_magnets',katalog('etui')),('display',P17)): shutil.copy(p+f+'.part.txt',katalog(KAT[D]))
+    for f,p in(('case_magnets',katalog('etui')),('display',P17)): shutil.copy(p+f+'.part.txt',katalog(KAT[D]))
+    open(katalog(KAT[D])+'case.part.txt','w').write(lab.bez_napisu(open(katalog('etui')+'case.part.txt').read()))   # napis etui jest tylko w modelu etui
     w('phone','partdown_x'.replace('partdown_x','')+'''part "Telefon (makieta)" {
   material "Phone" (density: 2350 kg/m3)
   color "#b7a78f"
@@ -41,9 +43,10 @@ def phone(D,w):
   usb = cut(usb_plan, depth: 15 mm)
 ''')
 PH=['phone','display','case','case_magnets']
-def asm(D,t,ps):
+def asm(D,t,ps,qr=None):
     s=f'partdown 3\nassembly "{t}" {{\n'+''.join(f'  use {p} = part("{f}.part")\n' for p,f in ps)
     s+=f'  joint base = fixed(world, {ps[0][0]}.home, same_way: true)\n'+''.join(f'  joint j_{p} = fixed({ps[0][0]}.{"seat" if p in PH else "home"}, {p}.home, same_way: true)\n' for p,_ in ps[1:])
+    if qr: s=s.replace('  use phone =','  use qr_label = part("qr_label.part")\n  use phone =',1)+f'  joint j_qr = fixed({qr}.qr_seat, qr_label.home, same_way: true)\n'
     open(katalog(KAT[D])+'main.asm.txt','w').write(s+'  check no_collisions(sweep: [])\n}\n')
 # ---------------- podstawka
 w,fr,pt=mk('stand',25,-25.5,10)
@@ -99,7 +102,7 @@ w('body','''part "Korpus podstawki" {
   sketch usb_plan on foot.back { a = slot(from: [-3 mm, 5.3 mm], to: [3 mm, 5.3 mm], width: 3.8 mm) }
   usb = cut(usb_plan, depth: 4 mm)
   feet_seats = hole(foot.bottom, at: [[-39 mm, 37 mm], [39 mm, 37 mm], [-39 mm, -80 mm], [39 mm, -80 mm]], d: 10.4 mm, depth: 1 mm)
-'''+seat(pt,25))
+'''+lab.front('xy(5 mm)','Wireless Charging',3.8,0,-44.3,lab.INK)+lab.block('foot.bottom',22,'Wireless Charging',0,34,lab.INK,(0,0,0),(0,0,-1),(1,0,0),(0,-1,0))+seat(pt,25))
 w('puck','''part "Ładowarka Qi2 15 W" {
   material "Electronics" (density: 2200 kg/m3)
   color "#e6e2d8"
@@ -146,7 +149,8 @@ def feet(w,ps,d=10,h=2.4):
   feet = extrude(plan, '''+str(h)+''' mm)
 ''')
 feet(w,[(-39,-37),(39,-37),(-39,80),(39,80)])
-asm('stand','Podstawka Qi2',[(p,p) for p in('body','puck','weight','port','port_lid','feet')+tuple(PH)])
+lab.sticker(katalog('podstawka')+'qr_label.part.txt',22)
+asm('stand','Podstawka Qi2',[(p,p) for p in('body','puck','weight','port','port_lid','feet')+tuple(PH)],'body')
 w('pad','''part "Wkładka do telefonu bez etui" {
   material "PETG"
   color "#b7a78f"
@@ -279,7 +283,7 @@ w('body',"""part "Korpus doku" {
     c = circle(d: 2.6 mm, center: [-53 mm, 62 mm])
     d = circle(d: 2.6 mm, center: [53 mm, 62 mm]) }
   taps = cut(tap_plan, depth: 13 mm)
-"""+seat(pt,20))
+"""+lab.front('xz(46 mm)','Dock',5.6,24.6,9.2,lab.INK)+seat(pt,20))
 w('lid',"""part "Dno doku" {
   material "PETG"
   color "#b7a78f"
@@ -299,7 +303,7 @@ w('lid',"""part "Dno doku" {
   posts = extrude(post_plan, 2 mm)
   screws = hole(plate.bottom, at: [[-36 mm, 38 mm], [36 mm, 38 mm], [-53 mm, -62 mm], [53 mm, -62 mm]], d: 3.4 mm, depth: 3 mm, countersink_d: 6 mm)
   feet_seats = hole(plate.bottom, at: [[-51 mm, 35 mm], [51 mm, 35 mm], [-51 mm, -75 mm], [51 mm, -75 mm]], d: 10.4 mm, depth: 1 mm)
-""")
+"""+lab.block('plate.bottom',26,'Dock',0,-20,lab.INK,(0,0,0),(0,0,-1),(1,0,0),(0,-1,0)))
 def bx(w,n,t,mat,col,note,bs,mass=None):
     s=f'part "{t}" {{\n  material {mat}\n  color "{col}"\n'+(f'  mass {mass} g\n' if mass else '')+f'  bought\n  // rough: {note}\n'
     for nm,x0,x1,y0,y1,z0,z1,cc in bs:
@@ -394,5 +398,6 @@ w('plug_clip',"""part "Docisk wtyku USB-C" {
   bar = extrude(plan, 4.5 mm, down: true)
 """)
 feet(w,[(-51,-35),(51,-35),(-51,75),(51,75)],10,3.4)
-asm('dock','Dok do monitora',[(p,p) for p in('body','lid','sink','sink_pad','hub','weight','fan','guard','plug','ribbon','plug_clip','feet')+tuple(PH)])
+asm('dock','Dok do monitora',[(p,p) for p in('body','lid','sink','sink_pad','hub','weight','fan','guard','plug','ribbon','plug_clip','feet')+tuple(PH)],'lid')
+lab.sticker(katalog('dok')+'qr_label.part.txt',26)
 

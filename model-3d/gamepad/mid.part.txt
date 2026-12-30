@@ -29,6 +29,15 @@ part "Środkowa prowadnica" {
   pin_l = cut(pin_l_plan, depth: 4 mm)
   sketch pin_r_plan on xy(15.4 mm) { a = circle(d: 2.9 mm, center: [-25 mm, 21.5 mm]) }
   pin_r = cut(pin_r_plan, depth: 3.4 mm)
+  frame back_face = place(origin: [0, 26.1 mm, 22.2 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  // Nazwa i kod QR, jak na wzorze MSIG
+  sketch mark_plan on back_face { w0 = text("MSIG", height: 6.3 mm, font: bold, at: [12.946 mm, -0.705 mm], align: left)
+    w1 = text("Gamepad", height: 3.089 mm, font: sans, at: [13.191 mm, -5.595 mm], align: left) }
+  mark = cut(mark_plan, depth: 0.25 mm)
+  color mark.floor "#f4ead8"
+  sketch mark_qr_plan on back_face { a = rect(15.4 mm, 15.4 mm, center: [0 mm, 0 mm]) }
+  mark_qr = cut(mark_qr_plan, depth: 0.2 mm)
+  frame qr_seat = place(origin: [0 mm, 25.9 mm, 22.2 mm], z: [0, 1, 0], x: [-1, 0, 0])
   frame slide = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

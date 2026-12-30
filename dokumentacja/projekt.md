@@ -69,7 +69,7 @@ Nie ma gniazda Jack 3,5 mm, tacki SIM ani czytnika kart.
 
 Źródła modelu są w katalogu [model-3d](../model-3d/).
 
-Model ma 121 części w skali 1:1, które się nie przenikają. Układ od góry: aparaty z ramieniem płyty głównej, płyta główna z procesorem, dwa ogniwa baterii obok siebie, a na dole płytka z dwoma portami USB-C i głośnikiem. Porty, przyciski, głośniki i mikrofony leżą w jednej linii na środku grubości telefonu. Na klapce jest napis MSIG PC-PHONE 01. Ekran pokazuje menu w stylu Fedora KDE Plasma Mobile; ikony są uproszczone.
+Model ma 121 części w skali 1:1, które się nie przenikają. Układ od góry: aparaty z ramieniem płyty głównej, płyta główna z procesorem, dwa ogniwa baterii obok siebie, a na dole płytka z dwoma portami USB-C i głośnikiem. Porty, przyciski, głośniki i mikrofony leżą w jednej linii na środku grubości telefonu. Na klapce w kremowym kolorze akcesoriów są kod QR i nazwa MSIG PC-PHØNE 01. Ekran pokazuje menu w stylu Fedora KDE Plasma Mobile; ikony są uproszczone.
 
 Rogi obrazu mają promień 5,2 mm zamiast 9,2 mm, a rogi obudowy 8 mm zamiast 12 mm. Zaokrąglenia zasłaniają teraz łącznie około 23 mm² obrazu zamiast 73 mm², a elektronika ma więcej miejsca w narożach. Porty USB-C są osadzone w wycięciach płytki dolnej, dzięki czemu trafiają na środek grubości.
 
@@ -408,7 +408,7 @@ Pliki do druku różnią się od projektu:
 - Klapka ma 1 mm grubości i wystaje z tyłu o 0,45 mm. Drukarnie zalecają [co najmniej 1 mm](https://www.materialise.com/en/academy/industrial/design-am/pa12-mjf), a docelowa klapka ma 0,55 mm.
 - Luz między klapką a ramą to 0,4 mm z każdej strony, bo dokładność druku wynosi około 0,3 mm.
 - Śruby wkręca się prosto w plastik, w otwory 1 mm. Nie ma mosiężnych nakrętek.
-- Napis MSIG PC-PHONE 01 jest wgłębiony na 0,3 mm. W gotowym telefonie byłby znakowany laserem.
+- Napis MSIG PC-PHØNE 01 jest wgłębiony na 0,3 mm. W gotowym telefonie byłby znakowany laserem.
 - Rama ma wycięcie na paznokieć, schowek na zapasowe śruby i otwór suwaka. Samego suwaka i kodu QR nie ma w plikach, bo są zbyt drobne do tego druku.
 
 Potrzebne są też: 20 śrub (w tym 2 zapasowe do schowka) M1,2 x 2,5 z płaskim łbem o średnicy 2 mm (warto mieć kilka zapasowych), miękki sznurek silikonowy 1 mm, wiertło 1 mm, szczelinomierz i prosta linijka.
@@ -561,7 +561,7 @@ Przed produkcją wyniki musi sprawdzić konstruktor, a potem potrzebne są prób
 
 ## Akcesoria
 
-Są cztery akcesoria dopasowane do telefonu: etui, podstawka do ładowania bezprzewodowego, dok do monitora z wentylatorem i rozsuwany gamepad. Piąte, dok z kartą graficzną w środku, jest na razie koncepcją bez plików do druku. Wszystkie pasują do telefonu w etui. Bez etui podstawka do ładowania, dok i gamepad potrzebują małych wkładek. Istnieją tylko jako modele 3D i pliki do próbnego wydruku. Etui uzupełnia szkło hartowane na ekran.
+Jest pięć akcesoriów dopasowanych do telefonu: etui, podstawka do ładowania bezprzewodowego, dok do monitora z wentylatorem, rozsuwany gamepad i składana podstawka podróżna. Szósty, dok z kartą graficzną w środku, jest na razie koncepcją bez plików do druku. Wszystkie pasują do telefonu w etui. Bez etui podstawka do ładowania, dok i gamepad potrzebują małych wkładek. Istnieją tylko jako modele 3D i pliki do próbnego wydruku. Etui uzupełnia szkło hartowane na ekran.
 
 | Cecha | Etui | Podstawka | Dok do monitora |
 | --- | --- | --- | --- |
@@ -573,6 +573,19 @@ Są cztery akcesoria dopasowane do telefonu: etui, podstawka do ładowania bezpr
 | Chłodzenie | Brak | Brak | Wentylator 80 x 80 x 25 mm z tyłu, na przykład [Noctua NF-A8 5V PWM](https://www.noctua.at/en/products/nf-a8-5v-pwm/specifications), najwyżej 17,7 dB(A) według producenta |
 | Stalowy ciężarek | Brak | 80 x 78 x 8 mm | 50 x 12 x 110 mm |
 | Próba w symulacji | Leży stabilnie przy nacisku 3 N na róg ekranu | Stoi przy nacisku 3 N na górę ekranu | Stoi przy nacisku 4 N na górę ekranu |
+
+### Nazwy i kody QR
+
+Każde akcesorium ma nazwę. Z przodu jest sam napis, na przykład MSIG Dock, a z tyłu albo od spodu nazwa z kodem QR. Tylna klapka telefonu ma ten sam kremowy kolor co podstawka i dok.
+
+![Telefon, etui, ładowarka, dok, dok z eGPU, gamepad i podstawka podróżna z nazwami z przodu oraz z kodami QR z tyłu albo od spodu](../obrazy/nazwy-i-kody-qr.png)
+
+*Telefon, etui, ładowarka, dok, dok z eGPU, gamepad i podstawka podróżna z nazwami z przodu oraz z kodami QR z tyłu albo od spodu*
+
+- **Kod na akcesoriach** otwiera stronę projektu na GitHubie. Jest na naklejce w płytkim zagłębieniu, a na etui jako nadruk.
+- **Kod na telefonie** nadal zawiera krótką instrukcję naprawy i działa bez internetu.
+- **Telefon i etui** mają nazwę tylko z tyłu, bo z przodu jest sam ekran. Szkło ochronne zostaje bez napisu.
+- **Naklejki w skali 1:1** są w pliku [naklejki-qr.pdf](../akcesoria/naklejki-qr.pdf).
 
 ### Telefon stoi niżej
 
@@ -593,9 +606,9 @@ Siłę liczono w górnej części ekranu, 150 mm od dołu telefonu. Dok jest ter
 
 ### Etui
 
-![Etui z telefonem: przód, tył z pierścieniem magnesów, bok i osłonięty dół z otworami na USB-C, głośnik i mikrofon](../obrazy/etui.png)
+![Etui z telefonem: przód, tył z pierścieniem magnesów, nazwą i kodem QR, bok i osłonięty dół z otworami na USB-C, głośnik i mikrofon](../obrazy/etui.png)
 
-*Etui z telefonem: przód, tył z pierścieniem magnesów, bok i osłonięty dół z otworami na USB-C, głośnik i mikrofon*
+*Etui z telefonem: przód, tył z pierścieniem magnesów, nazwą i kodem QR, bok i osłonięty dół z otworami na USB-C, głośnik i mikrofon*
 
 Plecki mają 1 mm, jak wcześniej. Boki i górna ścianka mają 1,5 mm zamiast 2,2 mm, a rogi około 3,5 mm na dole i 2,9 mm na górze zamiast 5,5 mm. Krawędź wystaje 1,2 mm nad ekran, a ramka wokół aparatów 0,65 mm nad ich osłonę. Są też otwory na przycisk zasilania z czytnikiem palca, suwak prywatności, aparaty, lampę i górny głośnik. Głośność naciska się przez cieńszą ściankę.
 
@@ -634,9 +647,9 @@ Gotowe szkło ze sklepu raczej nie będzie pasować, bo ekran ma własny wymiar.
 
 ### Podstawka do ładowania
 
-![Niższa podstawka z telefonem w etui: widok z ukosa, przód, bok i spód ze stalową płytką](../obrazy/podstawka-qi2.png)
+![Podstawka z telefonem w etui: widok z ukosa, przód, bok i spód z nazwą, kodem QR i stalową płytką](../obrazy/podstawka-qi2.png)
 
-*Niższa podstawka z telefonem w etui: widok z ukosa, przód, bok i spód ze stalową płytką*
+*Podstawka z telefonem w etui: widok z ukosa, przód, bok i spód z nazwą, kodem QR i stalową płytką*
 
 Port USB-C jest na dole z tyłu, więc przewód nie przechodzi obok telefonu. Magnesy przyciągają telefon do ładowarki, a dwa haczyki podpierają jego dolną krawędź. Telefon stoi nisko, więc na podstawce nie podłączysz do niego kabla od dołu. Telefon bez etui stawia się na małej wkładce nasuwanej na haczyki. Przy ładowaniu bezprzewodowym telefon grzeje się bardziej niż przy kablu, więc podstawka nadaje się do odkładania telefonu, a nie do długiej pracy pod obciążeniem.
 
@@ -690,7 +703,7 @@ Telefon leży poziomo między dwoma uchwytami. Bez telefonu uchwyty zsuwają si�
 | Telefon | w etui bez dodatków, bez etui z dwiema miękkimi wkładkami |
 | Materiał | nylon PA12, dwie szyny z aluminium 13 x 5 mm |
 
-**Granie samym padem.** Pad można odpiąć i grać przez Bluetooth, a telefon postawić osobno. Prawy uchwyt ma w środku baterię 1000 mAh, moduł Bluetooth i wyłącznik. Miękka osłonka zakrywa wtedy oba wtyki. Bateria powinna starczyć na ponad 30 godzin. To szacunek z porównania: [Joy-Con](https://nintendo.com/ph/hardware/switch/modal/specs/joy-con.html?width=960) ma 525 mAh i działa około 20 godzin. Pad ładuje się z portu na dole uchwytu albo z telefonu.
+**Granie samym padem.** Pad można odpiąć i grać przez Bluetooth, a telefon postawić na składanej podstawce. Prawy uchwyt ma w środku baterię 1000 mAh, moduł Bluetooth i wyłącznik. Miękka osłonka zakrywa wtedy oba wtyki. Bateria powinna starczyć na ponad 30 godzin. To szacunek z porównania: [Joy-Con](https://nintendo.com/ph/hardware/switch/modal/specs/joy-con.html?width=960) ma 525 mAh i działa około 20 godzin. Pad ładuje się z portu na dole uchwytu albo z telefonu.
 
 **Kabel, gdy telefon jest w padzie.** Prawy uchwyt ma dwa wtyki USB-C. Jeden łączy pada z telefonem, a drugi przekazuje prąd z portu na dole uchwytu, więc telefon ładuje się podczas gry. Przy kablu nie trzeba parować i opóźnienie jest najmniejsze. Bez telefonu pad działa też po kablu z dokiem albo komputerem.
 
@@ -716,6 +729,29 @@ Do potwierdzenia:
 - **Wygoda:** kształt uchwytów najlepiej ocenić na wydruku próbnym.
 
 Pliki do druku próbnego są w katalogu [gamepad](../gamepad/), razem z listą śrub i kolejnością składania.
+
+### Składana podstawka podróżna
+
+Podstawka do grania samym padem, na przykład w pociągu. Telefon stoi na niej poziomo, w etui albo bez, a porty z boku zostają wolne, więc można go wtedy ładować. Z przodu nie ma progu. Telefon leży na ukosie, który ma co najmniej 8 mm grubości i kończy się równo z telefonem. Ukos jest nachylony o 30 stopni, więc według obliczeń telefon sam się z niego nie zsunie, ale mocne szarpnięcie może go zsunąć. Oparcie obraca się na stalowym kołku przez całą szerokość. [Model 3D podstawki](../model-3d/podstawka-podrozna/) pokazuje ją z telefonem.
+
+![Telefon na podstawce obok złożonego gamepada, trzy ustawienia podstawki i podstawka złożona na płasko](../obrazy/pad-bluetooth.png)
+
+*Telefon na podstawce obok złożonego gamepada, trzy ustawienia podstawki i podstawka złożona na płasko*
+
+![Podstawka podróżna w przekroju: wcześniej z progiem, teraz bez progu, z wyższym ukosem. Pod spodem podstawka złożona i jej spód z kodem QR](../obrazy/podstawka-podrozna.png)
+
+*Podstawka podróżna w przekroju: wcześniej z progiem, teraz bez progu, z wyższym ukosem. Pod spodem podstawka złożona i jej spód z kodem QR*
+
+| Cecha | Wartość |
+| --- | --- |
+| Złożona | 90 x 89 mm, grubość 11,3 mm, a przy przednim brzegu 15,9 mm |
+| Masa | ok. 112 g |
+| Ustawienia | telefon odchylony o 20, 35 albo 50 stopni od pionu |
+| Części | trzy z PETG, stalowe kołki 4 x 86 mm i 3 x 50 mm, 4 gumowe nóżki |
+| Najłatwiej przewrócić do przodu | siłą 1,5 N przy 20°, 2,2 N przy 35° i 3,0 N przy 50° |
+| Wytrzymałość | przy sile 30 N (ok. 3 kg) ukos pod telefonem ma zapas 4,4, oparcie 5,5, a podstawa 2,2. Wymagane są co najmniej 2, a słabo sklejony wydruk może mieć mniej. To szacunek, a upadków nie liczono |
+
+W pociągu lepsze są ustawienia 35 i 50 stopni, bo przy 20 stopniach telefon najłatwiej przewraca się do przodu. Siłę liczono na górnej krawędzi telefonu. Pliki do druku są w katalogu [podstawka-podrozna](../podstawka-podrozna/).
 
 ### Dok z eGPU
 
