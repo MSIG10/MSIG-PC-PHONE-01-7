@@ -1,0 +1,18 @@
+partdown 3
+part "Styki sprężyste cewki" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#d9b24a"
+  mass 0.2 g
+  bought
+  // rough: sprężynki na płycie głównej, wysokość pracy 3,47 mm
+  sketch p0_plan on xz(-5.320 mm) { a = rect(1.200 mm, 3.000 mm, center: [-11.700 mm, 100.500 mm]) }
+  p0 = extrude(p0_plan, 3.470 mm)
+  sketch p1_plan on xz(-5.320 mm) { a = rect(1.200 mm, 3.000 mm, center: [-9.850 mm, 100.500 mm]) }
+  p1 = extrude(p1_plan, 3.470 mm)
+  sketch p2_plan on xz(-5.320 mm) { a = rect(1.200 mm, 3.000 mm, center: [-8.000 mm, 100.500 mm]) }
+  p2 = extrude(p2_plan, 3.470 mm)
+  sketch p3_plan on xz(-5.320 mm) { a = rect(1.200 mm, 3.000 mm, center: [-6.150 mm, 100.500 mm]) }
+  p3 = extrude(p3_plan, 3.470 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

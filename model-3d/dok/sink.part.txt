@@ -1,0 +1,33 @@
+partdown 3
+part "Radiator za procesorem" {
+  material "6063-T5 aluminum"
+  color "#c3c9cc"
+  made by mill
+  // Płytka 2,5 mm i 11 rzadkich żeberek 1 x 14 mm wzdłuż przepływu
+  frame back = place(origin: [0 mm, -21.3689 mm, 57.0423 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  sketch base_plan on back { a = rect(80.8 mm, 50 mm, center: [0, 111 mm], corner: 0.8 mm) }
+  base = extrude(base_plan, 2.5 mm)
+  sketch fins_plan on back { f0 = rect(1 mm, 50 mm, center: [-34.0 mm, 111 mm])
+    f1 = rect(1 mm, 50 mm, center: [-27.2 mm, 111 mm])
+    f2 = rect(1 mm, 50 mm, center: [-20.4 mm, 111 mm])
+    f3 = rect(1 mm, 50 mm, center: [-13.6 mm, 111 mm])
+    f4 = rect(1 mm, 50 mm, center: [-6.8 mm, 111 mm])
+    f5 = rect(1 mm, 50 mm, center: [0.0 mm, 111 mm])
+    f6 = rect(1 mm, 50 mm, center: [6.8 mm, 111 mm])
+    f7 = rect(1 mm, 50 mm, center: [13.6 mm, 111 mm])
+    f8 = rect(1 mm, 50 mm, center: [20.4 mm, 111 mm])
+    f9 = rect(1 mm, 50 mm, center: [27.2 mm, 111 mm])
+    f10 = rect(1 mm, 50 mm, center: [34.0 mm, 111 mm]) }
+  fins = extrude(fins_plan, 14 mm, down: true)
+  frame face = place(origin: [0 mm, -23.7181 mm, 57.8974 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  sketch screws_plan on face { s0 = circle(d: 2.2 mm, center: [-38.2 mm, 92 mm])
+    s1 = circle(d: 2.2 mm, center: [-38.2 mm, 130 mm])
+    s2 = circle(d: 2.2 mm, center: [38.2 mm, 92 mm])
+    s3 = circle(d: 2.2 mm, center: [38.2 mm, 130 mm]) }
+  screws = cut(screws_plan, depth: 2.5 mm)
+  heads = chamfer(edges(screws.walls, base.end), 0.85 mm)
+  // Skos od strony wentylatora, powietrze nie uderza w krawędź płytki
+  sketch nose_plan on yz(36 mm) { a = polygon([[8.105 mm, 137.728 mm], [6.225 mm, 138.412 mm], [9.233 mm, 140.829 mm]]) }
+  nose = cut(nose_plan, depth: 72 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

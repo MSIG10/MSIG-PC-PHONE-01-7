@@ -1,0 +1,17 @@
+partdown 3
+part "eSIM (eUICC MFF2)" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#d9b24a"
+  mass 0.1 g
+  bought
+  // rough: obudowa MFF2 6 x 5 mm
+  // Bryła podzespołu
+  sketch plan on xz(-2.75 mm) { outline = rect(6.00 mm, 5.00 mm, center: [7.90 mm, 149.50 mm], corner: 0.2 mm) }
+  body = extrude(plan, 0.90 mm)
+  // Opis widoczny po zdjęciu obudowy
+  sketch label_plan on body.back { words = text("eSIM", height: 1.4 mm, font: bold, at: [-7.90 mm, 148.80 mm], align: center) }
+  words = cut(label_plan, depth: 0.05 mm)
+  color words.floor "#f0ebe0"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

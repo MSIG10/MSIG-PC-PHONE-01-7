@@ -1,0 +1,10 @@
+Telefon-PC, druk próbny (wersja z 2026-12-30, mocniejsza rama i okienko czujnika)
+
+rama-telefonu.stl    rama z dwiema ściankami poprzecznymi i okienkiem 5,4 x 2,6 mm
+                     na czujnik światła i zbliżenia, obok przedniego aparatu
+klapka-tylna.stl     tylna klapka, 1 mm zamiast 0,55 mm
+atrapa-wnetrza.stl   atrapa baterii i płytek, bateria skrócona do 81,4 mm
+
+Jednostka: milimetry. Materiał: nylon PA12, druk SLS lub MJF.
+To próba kształtu i dopasowania. Wydruk z nylonu nie pokazuje wytrzymałości metalowej ramy.
+Przed zamówieniem pliki powinna sprawdzić osoba znająca druk 3D.

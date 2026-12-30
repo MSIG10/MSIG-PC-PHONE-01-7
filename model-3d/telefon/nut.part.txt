@@ -1,0 +1,10 @@
+partdown 3
+part "Tulejka mosiężna M1,2" {
+  material "360 brass"
+  color "#c9a94a"
+  bought
+  sketch plan on xz { ring = circle(d: 2.2 mm) - circle(d: 0.95 mm) }
+  ring = extrude(plan, 2.2 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

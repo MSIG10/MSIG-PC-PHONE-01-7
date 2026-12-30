@@ -1,0 +1,11 @@
+partdown 3
+part "Antena NFC" {
+  material "Polyimide flex" (density: 2500 kg/m3)
+  color "#e2b93b"
+  bought
+  // rough: pętla wokół magnesów na własnym ferrycie, strojenie po stronie inżyniera RF
+  sketch plan on xz(-5.500 mm) { outline = rect(59.4 mm, 59 mm, center: [0, 57 mm], corner: 4 mm) - rect(56 mm, 56 mm, center: [0, 57 mm], corner: 3 mm) }
+  body = extrude(plan, 0.25 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

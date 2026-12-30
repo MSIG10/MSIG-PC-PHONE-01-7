@@ -1,0 +1,13 @@
+partdown 3
+part "Retimery Thunderbolt 4 JHL9040R" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#3f6f55"
+  bought
+  // rough: obudowa BGA 6 x 6 mm z karty produktu
+  sketch u30_plan on xz(1.700 mm) { a = rect(6.000 mm, 6.000 mm, center: [-16.200 mm, 9.700 mm]) }
+  u30 = extrude(u30_plan, 1.000 mm)
+  sketch u31_plan on xz(1.700 mm) { a = rect(6.000 mm, 6.000 mm, center: [16.200 mm, 9.700 mm]) }
+  u31 = extrude(u31_plan, 1.000 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

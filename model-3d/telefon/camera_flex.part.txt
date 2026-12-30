@@ -1,0 +1,29 @@
+partdown 3
+part "Taśma aparatów" {
+  material "Polyimide flex" (density: 1900 kg/m3)
+  color "#d08a2e"
+  bought
+  // rough: krótka taśma prosto na ramię płyty
+  sketch top_plan on xz(3.200 mm) { a = rect(39.000 mm, 3.500 mm, center: [-11.500 mm, 148.150 mm]) }
+  top = extrude(top_plan, 0.200 mm)
+  sketch rear_plan on xz(1.500 mm) { a = rect(8.000 mm, 1.900 mm, center: [-24.000 mm, 148.950 mm]) }
+  rear = extrude(rear_plan, 1.700 mm)
+  sketch front_plan on xz(3.200 mm) { a = rect(4.200 mm, 4.100 mm, center: [0.400 mm, 151.950 mm]) }
+  front = extrude(front_plan, 0.200 mm)
+  sketch wide_plan on xz(-1.750 mm) { a = rect(6.000 mm, 0.600 mm, center: [-11.250 mm, 148.900 mm]) }
+  wide = extrude(wide_plan, 4.950 mm)
+  sketch wide_end_plan on xz(-1.750 mm) { a = rect(6.000 mm, 3.400 mm, center: [-11.250 mm, 150.300 mm]) }
+  wide_end = extrude(wide_end_plan, 0.200 mm)
+  sketch up_plan on xz(-0.350 mm) { a = rect(9.600 mm, 0.200 mm, center: [3.200 mm, 149.700 mm]) }
+  up = extrude(up_plan, 3.550 mm)
+  sketch tail_plan on xz(-0.350 mm) { a = rect(9.600 mm, 2.800 mm, center: [3.200 mm, 148.400 mm]) }
+  tail = extrude(tail_plan, 0.200 mm)
+  sketch led_plan on xz(-4.200 mm) { a = rect(1.000 mm, 1.000 mm, center: [9.000 mm, 157.500 mm]) }
+  led = extrude(led_plan, 2.350 mm)
+  sketch czujnik_plan on xz(3.200 mm) { a = rect(2.200 mm, 3.900 mm, center: [6.700 mm, 151.850 mm]) }
+  czujnik = extrude(czujnik_plan, 0.200 mm)
+  sketch czujnik_pole_plan on xz(3.200 mm) { a = rect(7.800 mm, 5.200 mm, center: [7.500 mm, 156.400 mm]) }
+  czujnik_pole = extrude(czujnik_pole_plan, 0.200 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

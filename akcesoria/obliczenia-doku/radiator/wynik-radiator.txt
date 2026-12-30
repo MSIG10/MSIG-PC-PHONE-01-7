@@ -1,0 +1,20 @@
+Szukanie elementu przy górze wylotu doku, 30.12.2026. Szacunki, bez pomiarów.
+Symulacja 2D przepływu (OpenFOAM, case.py, par.py), krzywa wentylatora i przewodzenie w pleckach (ocena.py),
+radiator ze wzorów na przepływ w kanałach (radiator.py, wybor.py). 8 W, telefon w etui.
+Temperatura = plecki przy procesorze ponad temperaturę pokoju.
+
+Wariant                         przepływ m3/h   pełne obroty   1540 obr/min
+sam tunel                       23,3            26,2           29,1
+zwężenie do 16 / 14 / 12 / 10   20,6-15,6       26,3-26,6      29,3-29,6
+4 łopatki kierujące             23,1-17,8       25,9-27,1      28,9-30,1
+radiator 11 x 1 x 14 mm         21,6            19,4           20,7
+  słaby styk (0,01 m2K/W)       21,6            21,8           23,2
+  bardzo słaby styk (0,015)     21,6            23,4
+  oddawanie ciepła o połowę mniejsze            22,3
+bez etui: sam tunel 24,6, radiator 16,3-19,5
+
+Opór radiatora ok. 2,5 Pa, podpory ok. 0,3 Pa przy pełnych obrotach.
+Podpora: 2 mm, 0,4 mm za pleckami, od 58 do 85 mm nad dolną krawędzią telefonu. Procesor 106-133 mm, radiator 86-136 mm.
+Telefon przesunięty w bok: stary dok do 4,5 mm (etui) i 3 mm (bez etui), nowy ponad 12 mm.
+Nacisk 10 N w 15 punktach ekranu: leży pewnie do 4,5 mm (etui) i 3 mm (bez etui) przesunięcia; wtyczka USB-C nie pozwala na więcej.
+Symulacja nacisku 4 N na górę ekranu: dok stoi.

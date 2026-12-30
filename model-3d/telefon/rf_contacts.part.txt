@@ -1,0 +1,13 @@
+partdown 3
+part "Złącza dolnych anten" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#d9b24a"
+  bought
+  // rough: gniazda koncentryczne przy modemie i styki na płytce dolnej, sygnał idzie taśmami bocznymi
+  sketch j18_plan on xz(-1.050 mm) { a = rect(4.500 mm, 2.000 mm, center: [-30.550 mm, 104.000 mm]) }
+  j18 = extrude(j18_plan, 0.900 mm)
+  sketch j19_plan on xz(0.700 mm) { a = rect(6.000 mm, 1.800 mm, center: [-6.000 mm, 11.300 mm]) }
+  j19 = extrude(j19_plan, 0.200 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

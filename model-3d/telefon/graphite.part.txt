@@ -1,0 +1,19 @@
+partdown 3
+part "Folia grafitowa" {
+  material "Graphite" (density: 1900 kg/m3)
+  color "#33383b"
+  bought
+  // rough: grubość 0,1 mm
+  sketch sheet_plan on xz(-5.420 mm) { a = rect(72.000 mm, 56.800 mm, center: [0.000 mm, 115.600 mm]) }
+  sheet = extrude(sheet_plan, 0.100 mm)
+  sketch leg_a_plan on xz(-5.420 mm) { a = rect(5.500 mm, 74.200 mm, center: [-33.250 mm, 50.100 mm]) }
+  leg_a = extrude(leg_a_plan, 0.100 mm)
+  sketch leg_b_plan on xz(-5.420 mm) { a = rect(5.500 mm, 74.200 mm, center: [33.250 mm, 50.100 mm]) }
+  leg_b = extrude(leg_b_plan, 0.100 mm)
+  // Przejścia dwóch śrub przy procesorze
+  sketch tail_plan on sheet.back { a = rect(9 mm, 15.8 mm, center: [8.9 mm, 95 mm]) }
+  tail = cut(tail_plan, depth: 0.1 mm)
+  passes = hole(sheet.back, at: [[-27 mm, 141.3 mm], [-24.3 mm, 101.1 mm]], d: 4.6 mm, depth: 2 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

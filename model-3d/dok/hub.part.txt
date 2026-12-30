@@ -1,0 +1,49 @@
+partdown 3
+part "Płytka huba USB-C" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2b4fa3"
+  mass 50 g
+  bought
+  // rough: hub USB 3.2 z HDMI, trzema portami danych, Ethernetem, dźwiękiem i przepustem zasilania, układy do dobrania, gabaryty założone
+  sketch board_plan on xy(7 mm) { a = rect(96.00 mm, 46.00 mm, center: [0.00 mm, 65.00 mm]) }
+  board = extrude(board_plan, 1.60 mm)
+  sketch board_side_plan on xy(7 mm) { a = rect(8.10 mm, 38.00 mm, center: [51.95 mm, 62.00 mm]) }
+  board_side = extrude(board_side_plan, 1.60 mm)
+  sketch power_plan on xy(8.6 mm) { a = rect(8.80 mm, 8.50 mm, center: [-40.00 mm, 90.25 mm]) }
+  power = extrude(power_plan, 3.20 mm)
+  color power "#c9ced1"
+  sketch hdmi_plan on xy(8.6 mm) { a = rect(15.00 mm, 12.50 mm, center: [-19.00 mm, 88.25 mm]) }
+  hdmi = extrude(hdmi_plan, 5.60 mm)
+  color hdmi "#c9ced1"
+  sketch usbc1_plan on xy(8.6 mm) { a = rect(8.80 mm, 8.50 mm, center: [0.00 mm, 90.25 mm]) }
+  usbc1 = extrude(usbc1_plan, 3.20 mm)
+  color usbc1 "#c9ced1"
+  sketch usba_plan on xy(8.6 mm) { a = rect(13.20 mm, 14.50 mm, center: [17.00 mm, 87.25 mm]) }
+  usba = extrude(usba_plan, 7.40 mm)
+  color usba "#c9ced1"
+  sketch lan_plan on xy(8.6 mm) { a = rect(16.00 mm, 21.50 mm, center: [39.00 mm, 83.75 mm]) }
+  lan = extrude(lan_plan, 13.80 mm)
+  color lan "#c9ced1"
+  sketch usbc2_plan on xy(8.6 mm) { a = rect(8.00 mm, 8.80 mm, center: [56.50 mm, 54.00 mm]) }
+  usbc2 = extrude(usbc2_plan, 3.20 mm)
+  color usbc2 "#c9ced1"
+  sketch jack_plan on xy(8.6 mm) { a = rect(10.80 mm, 7.00 mm, center: [53.40 mm, 71.00 mm]) }
+  jack = extrude(jack_plan, 5.60 mm)
+  color jack "#2b3033"
+  sketch chip1_plan on xy(8.6 mm) { a = rect(12.00 mm, 12.00 mm, center: [-6.00 mm, 64.00 mm]) }
+  chip1 = extrude(chip1_plan, 1.00 mm)
+  color chip1 "#2b3033"
+  sketch chip2_plan on xy(8.6 mm) { a = rect(8.00 mm, 8.00 mm, center: [-34.00 mm, 66.00 mm]) }
+  chip2 = extrude(chip2_plan, 0.90 mm)
+  color chip2 "#2b3033"
+  sketch chip3_plan on xy(8.6 mm) { a = rect(8.00 mm, 8.00 mm, center: [18.00 mm, 68.00 mm]) }
+  chip3 = extrude(chip3_plan, 1.00 mm)
+  color chip3 "#2b3033"
+  sketch chip4_plan on xy(8.6 mm) { a = rect(6.00 mm, 6.00 mm, center: [33.00 mm, 61.00 mm]) }
+  chip4 = extrude(chip4_plan, 0.90 mm)
+  color chip4 "#2b3033"
+  sketch plug_socket_plan on xy(8.6 mm) { a = rect(11.00 mm, 6.00 mm, center: [22.50 mm, 46.00 mm]) }
+  plug_socket = extrude(plug_socket_plan, 3.40 mm)
+  color plug_socket "#e8cf7a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

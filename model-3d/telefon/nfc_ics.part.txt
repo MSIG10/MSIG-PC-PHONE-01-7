@@ -1,0 +1,13 @@
+partdown 3
+part "Kontroler NFC" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#5a7d3a"
+  bought
+  // rough: PN7160 6 x 6 mm i filtr anteny
+  sketch u71_plan on xz(-2.850 mm) { a = rect(6.000 mm, 6.000 mm, center: [24.000 mm, 126.500 mm]) }
+  u71 = extrude(u71_plan, 1.000 mm)
+  sketch fl71_plan on xz(-2.650 mm) { a = rect(5.000 mm, 4.000 mm, center: [30.500 mm, 125.500 mm]) }
+  fl71 = extrude(fl71_plan, 0.800 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

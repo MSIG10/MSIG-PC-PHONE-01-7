@@ -1,0 +1,17 @@
+partdown 3
+part "Modem 5G M.2" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#4f7f9c"
+  mass 8.7 g
+  bought
+  // rough: karta M.2 3052, wysokość z karty katalogowej
+  // Bryła podzespołu
+  sketch plan on xz(0.7 mm) { outline = rect(52.00 mm, 30.00 mm, center: [-7.00 mm, 128.40 mm], corner: 0.3 mm) }
+  body = extrude(plan, 2.30 mm)
+  // Opis widoczny po zdjęciu obudowy
+  sketch label_plan on body.front { words = text("5G", height: 8 mm, font: bold, at: [-7.00 mm, 124.40 mm], align: center) }
+  words = cut(label_plan, depth: 0.05 mm)
+  color words.floor "#f0ebe0"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Taśma cewki i anteny" {
+  material "Polyimide flex" (density: 1900 kg/m3)
+  color "#d08a2e"
+  bought
+  // rough: dotyka styków płyty, więc klapkę można zdjąć bez wypinania
+  sketch run_plan on xz(-5.420 mm) { a = rect(7.000 mm, 15.400 mm, center: [-8.900 mm, 94.500 mm]) }
+  run = extrude(run_plan, 0.100 mm)
+  sketch out_plan on xz(-5.600 mm) { a = rect(7.000 mm, 7.800 mm, center: [-8.900 mm, 82.900 mm]) }
+  out = extrude(out_plan, 0.100 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,97 @@
+﻿Oznaczenie;Element;Płytka;Strona;X środka mm;Z środka mm;Szerokość mm;Długość mm;Wysokość mm;Gabaryt;Uwagi
+U1;Intel Core Ultra 5 226V z 16 GB RAM;główna;procesora;5,75;119,50;27,50;27,00;1,35;z dokumentacji;ma 16 GB LPDDR5X w obudowie, 2833 kulki, wysokosc 1,35 mm
+J1;Zlacze pakietu ogniw 1, moc i pomiar;główna;procesora;31,15;101,20;8,30;5,00;1,05;założony;"pakiet ma wlasna plytke z ukladem klasy BQ28Z610-R1; klasa 15 A, np. JAE WP12"
+U10;RAA225019 zasilanie procesora;główna;ekranu;-11,68;127,27;5,04;3,74;0,53;z dokumentacji;108 kulek, wejscie 2,7-4,5 V, wspolpraca z IMVP9.2
+L101;Cewka fazy 2,5 x 2,0;główna;ekranu;-18,75;125,40;2,50;2,00;1,00;założony;
+L102;Cewka fazy 2,5 x 2,0;główna;ekranu;-18,75;127,60;2,50;2,00;1,00;założony;
+L103;Cewka fazy 2,5 x 2,0;główna;ekranu;-18,75;129,80;2,50;2,00;1,00;założony;
+L104;Cewka fazy 2,5 x 2,0;główna;ekranu;-16,05;125,40;2,50;2,00;1,00;założony;
+L105;Cewka fazy 2,5 x 2,0;główna;ekranu;-16,05;127,60;2,50;2,00;1,00;założony;
+L106;Cewka fazy 2,5 x 2,0;główna;ekranu;-16,05;129,80;2,50;2,00;1,00;założony;
+U13;Zasilanie RAM i 1,8 V;główna;ekranu;-23,05;123,65;4,50;4,50;0,90;założony;
+L131;Cewka 2,5 x 2,0;główna;ekranu;-29,55;122,40;2,50;2,00;1,00;założony;
+L132;Cewka 2,5 x 2,0;główna;ekranu;-29,55;124,60;2,50;2,00;1,00;założony;
+L133;Cewka 2,5 x 2,0;główna;ekranu;-26,85;122,40;2,50;2,00;1,00;założony;
+L134;Cewka 2,5 x 2,0;główna;ekranu;-26,85;124,60;2,50;2,00;1,00;założony;
+C1;Pole kondensatorow procesora;główna;ekranu;6,00;121,85;22,00;15,50;0,60;założony;
+Y1;Kwarce 38,4 MHz i 32 kHz;główna;ekranu;10,00;138,00;2,00;1,60;0,60;założony;
+U18;Zasilacz aparatow;główna;procesora;3,00;147,50;3,00;3,00;0,80;założony;
+U20;BQ25798 ladowarka dwoch ogniw szeregowo;główna;procesora;23,00;113,50;4,00;4,00;0,80;z dokumentacji;"1-4 ogniwa, do 5 A, dwa wejscia; przy dwoch ogniwach ok. 40 W, takze poczatek i koniec ladowania"
+L20;Cewka ladowarki 4 x 4;główna;procesora;27,60;113,50;4,00;4,00;1,20;założony;
+Q1;Drugie zabezpieczenie ogniw i czujnik pradu;główna;ekranu;29,00;105,90;6,00;4,00;0,80;założony;
+U30;JHL9040R retimer Thunderbolt 4 A;dolna;ekranu;-16,20;9,70;6,00;6,00;1,00;z dokumentacji;obudowa 6 x 6 mm
+U31;JHL9040R retimer Thunderbolt 4 B;dolna;ekranu;16,20;9,70;6,00;6,00;1,00;z dokumentacji;obudowa 6 x 6 mm
+J2;Tasma lewa: port A;główna;ekranu;-31,25;100,30;8,50;3,40;0,90;założony;
+U32;Mostek eDP na MIPI DSI;główna;ekranu;-6,40;103,40;8,00;8,00;1,00;założony;ma wlasny program, ktory musi uruchomic panel jeszcze przed systemem
+J3;Zlacze ekranu;główna;ekranu;5,00;107,90;14,00;3,00;1,00;założony;
+U33;Zasilanie OLED;główna;ekranu;1,50;111,65;3,00;2,50;0,80;założony;
+L33;Cewka OLED;główna;ekranu;4,65;111,60;2,50;2,00;1,00;założony;
+U40;Wi-Fi 7 Intel BE201, modul 1216;główna;ekranu;-18,70;105,40;16,00;12,00;1,70;z dokumentacji;12 x 16 x 1,7 mm
+J4;Gniazdo M.2 klucz B, modem 5G;główna;ekranu;21,85;128,40;5,50;22,00;3,85;założony;
+H9;Slupek mocowania modemu;główna;ekranu;-33,30;128,40;3,80;4,00;1,75;założony;
+U41;eSIM MFF2;główna;procesora;7,90;149,50;6,00;5,00;0,90;z dokumentacji;
+U42;Przetwornica 3,3 V modemu;główna;ekranu;14,50;111,30;3,00;3,00;0,80;założony;
+L42;Cewka 4 x 4;główna;ekranu;18,40;111,80;4,00;4,00;1,20;założony;
+U43;Przetwornica podwyzszajaco-obnizajaca 3,3 V;główna;ekranu;28,00;113,40;3,00;3,00;0,80;założony;
+L43;Cewka 2,5 x 2,0;główna;ekranu;31,15;113,20;2,50;2,00;1,00;założony;
+U50;Kontroler EC;główna;ekranu;11,10;142,30;5,00;5,00;0,80;założony;"program EC od dostawcy UEFI; dobor ukladu razem z nim"
+U51;SPI NOR 64 MB (UEFI);główna;ekranu;4,80;142,30;6,00;5,00;0,80;założony;miejsce na dwie kopie UEFI
+U52;Wzmacniacz glosnika dolnego (klasa CS35L56 lub RT1320);główna;ekranu;-1,50;141,50;3,00;3,00;0,60;założony;"uklad z listy obslugiwanej przez Linuksa; potrzebne pliki strojenia od producenta"
+U53;Wzmacniacz glosnika gornego (klasa CS35L56 lub RT1320);główna;procesora;2,90;151,50;3,00;3,00;0,60;założony;"uklad z listy obslugiwanej przez Linuksa; potrzebne pliki strojenia od producenta"
+U54;Akcelerometr i zyroskop;główna;procesora;2,90;154,75;3,00;2,50;0,86;z dokumentacji;
+U55;Magnetometr;główna;procesora;-3,60;158,00;2,00;2,00;0,60;założony;przeniesiony na ramie, z dala od cewek i magnesow
+J5;Zlacze tasmy aparatow, mikrofonu i czujnika swiatla;główna;ekranu;3,20;148,20;9,60;2,40;0,70;założony;
+J6;Tasma przyciskow i czytnika palca;główna;ekranu;34,40;135,00;2,80;3,00;0,15;założony;
+S1;Wylacznik mikrofonow i aparatow;główna;ekranu;-34,95;109,00;2,90;12,00;3,05;założony;
+J11;Gniazdo USB-C port A;dolna;tylna;-7,50;8,85;8,80;1,10;0,30;założony;
+J12;Gniazdo USB-C port B;dolna;tylna;7,50;8,85;8,80;1,10;0,30;założony;
+U60;Ochrona portu USB-C A;dolna;tylna;-17,10;7,10;2,60;2,60;0,60;założony;
+U61;Ochrona portu USB-C B;dolna;tylna;-13,90;10,20;2,60;2,60;0,60;założony;
+U62;Sterownik wibracji;dolna;tylna;-17,30;10,30;2,20;2,20;0,60;założony;
+MK1;Mikrofon dolny;dolna;tylna;-15,50;4,45;3,00;1,90;1,00;założony;
+M1;Styki silnika wibracji;dolna;tylna;-22,50;7,00;3,00;2,00;0,20;założony;
+LS1;Styki glosnika dolnego;dolna;tylna;21,50;7,00;3,00;2,00;0,20;założony;
+J7;Zlacze gornej anteny Wi-Fi;główna;ekranu;-8,00;110,90;4,00;2,00;0,90;założony;
+LS2;Styki glosnika gornego;główna;ekranu;9,70;153,00;3,00;2,00;0,20;założony;
+J8;Tasma prawa: port B;główna;ekranu;31,25;100,30;8,50;3,40;0,90;założony;
+J13;Tasma lewa: port A;dolna;ekranu;-24,50;11,30;9,00;3,20;0,90;założony;
+J14;Tasma prawa: port B;dolna;ekranu;24,50;11,30;9,00;3,20;0,90;założony;
+J9;Gniazdo M.2 klucz M, SSD 2230;główna;procesora;-24,00;100,70;22,40;4,40;2,90;założony;dysk SSD NVMe M.2 2230, jednostronny
+H10;Slupek mocowania SSD;główna;procesora;-24,00;133,80;4,00;4,00;0,60;założony;
+U14;Klucz zasilania SSD;główna;ekranu;-19,00;117,40;2,00;2,00;0,60;założony;
+U21;Sterownik USB-C PD dwoch portow (np. Infineon CYPD8225);główna;ekranu;15,70;135,60;6,00;6,00;1,00;założony;"BGA 6 x 6 mm, uklad aktywny u producenta, pamiec wbudowana; karta nie mowi o PPS, a bez PPS nie ma 60 W: potwierdzic w Infineonie"
+U22;Podwojny klucz wejsc USB-C A i B, 5 A;główna;procesora;31,70;113,00;3,00;3,00;0,80;założony;przy 60 W plynie ok. 4 A
+J10;Styki cewki i anteny NFC;główna;procesora;-8,90;100,50;7,00;3,00;3,47;założony;sprezynki dotykaja tasmy cewki przyklejonej do klapki
+U70;NU1675 odbiornik ladowania Qi2 15 W;główna;procesora;22,66;118,20;3,32;2,39;0,50;z dokumentacji;"karta podaje Qi2 z profilem MPP, do 30 W; wysokosc zalozona"
+C70;Kondensatory rezonansowe cewki;główna;procesora;28,50;118,00;5,00;2,00;0,60;założony;
+C71;Kondensatory prostownika;główna;procesora;28,50;120,80;5,00;1,60;0,80;założony;
+U71;PN7160A kontroler NFC;główna;procesora;24,00;126,50;6,00;6,00;1,00;z dokumentacji;"I2C, wersja A; w Windows potrzebny wlasny sterownik NFC CX"
+FL71;Filtr i dopasowanie anteny NFC;główna;procesora;30,50;125,50;5,00;4,00;0,80;założony;
+U15;RAA489301 zasilanie wstepne 3-poziomowe;główna;procesora;7,30;136,20;4,00;4,00;0,70;z dokumentacji;"wejscie 4,5-24 V, dziala z pakietem 2S-5S; daje ok. 3,8 V dla RAA225019 i reszty"
+Q15;Tranzystory gorne zasilania wstepnego;główna;procesora;3,15;135,85;3,30;3,30;0,80;założony;
+Q16;Tranzystory dolne zasilania wstepnego;główna;procesora;-0,55;135,85;3,30;3,30;0,80;założony;
+C15;Kondensatory zasilania wstepnego;główna;procesora;1,30;139,30;7,00;2,60;0,80;założony;
+L15;Cewka zasilania wstepnego 5,4 x 5,2;główna;procesora;-5,50;136,80;5,40;5,20;1,50;założony;wartosc i wymiar do dobrania
+U25;BQ25980 szybkie ladowanie 2S, pompa ladunku 8 A;główna;procesora;23,04;107,20;4,08;3,20;0,62;z dokumentacji;"dwa ogniwa szeregowo, 8 A, ok. 60 W; wymaga zasilacza PPS i nadzoru programu; DSBGA 80, wysokosc do 0,625 mm"
+C25;Kondensatory przelaczane, faza 1 (3 szt.);główna;procesora;26,90;106,75;2,60;4,30;1,25;założony;liczba i wielkosc zalozone
+C26;Kondensatory przelaczane, faza 2 (3 szt.);główna;procesora;29,90;106,75;2,60;4,30;1,25;założony;liczba i wielkosc zalozone
+C27;Kondensatory wejscia i wyjscia szybkiego ladowania;główna;procesora;33,10;106,75;3,00;4,30;1,25;założony;liczba i wielkosc zalozone
+J15;Zlacze pakietu ogniw 2, moc;główna;procesora;17,35;101,20;8,30;5,00;1,05;założony;"klasa 15 A, np. JAE WP12; bez obu zlaczy szybkie ladowanie jest zablokowane"
+U23;Przetwornica 5 V 6 A dla portow USB-C (np. TPS56637);główna;ekranu;26,90;133,80;3,00;3,00;1,00;założony;"wejscie 4,5-28 V, 6 A, 3 x 3 mm wedlug karty TI; zasila pendrive, klawiature i VCONN"
+L23;Cewka przetwornicy 5 V, 4 x 4;główna;ekranu;30,80;131,20;4,00;4,00;1,20;założony;wartosc i wymiar do dobrania
+C23;Kondensatory przetwornicy 5 V;główna;ekranu;26,90;130,65;3,00;2,50;0,80;założony;liczba i wielkosc zalozone
+U24;Podwojny klucz 5 V na porty A i B;główna;ekranu;26,90;137,15;3,00;2,90;0,80;założony;musi blokowac prad wsteczny, gdy na porcie jest do 21 V z zasilacza
+U16;Zasilacz dyzurny 3,3 V;główna;ekranu;15,10;142,40;2,00;1,80;0,60;założony;"dziala zawsze, gdy jest bateria albo zasilacz; maly pobor wlasny"
+Q2;Tranzystor odlaczajacy baterie;główna;procesora;22,65;110,15;3,30;2,10;0,80;założony;tranzystor wymagany przez BQ25798 do trybu wysylkowego i twardego resetu
+U19;Sterownik lampy LED;główna;procesora;6,30;155,90;1,80;1,80;0,60;założony;lampa nie miala sterownika do wersji J
+J16;Styki lampy LED;główna;procesora;9,00;157,50;1,20;1,00;0,05;założony;
+U57;Czujnik zblizenia dloni, SAR (np. SX9324);dolna;tylna;5,10;11,20;2,20;2,00;0,60;założony;"elektroda to antena 5G; zmniejsza moc modemu przy dloni"
+RT1;Czujnik temperatury procesora;główna;procesora;-10,90;119,75;1,00;0,50;0,50;założony;
+RT2;Czujnik temperatury ladowarki;główna;procesora;34,20;112,85;1,00;0,50;0,50;założony;
+RT3;Czujnik temperatury portow USB-C;dolna;tylna;0,00;9,75;1,00;0,50;0,50;założony;
+D60;Ochrona linii 40 Gb/s portu A;dolna;ekranu;-9,70;9,50;4,20;1,20;0,50;założony;pojemnosc ponizej ok. 0,2 pF na linie, sprawdzic w symulacji
+D61;Ochrona linii 40 Gb/s portu B;dolna;ekranu;9,70;9,50;4,20;1,20;0,50;założony;pojemnosc ponizej ok. 0,2 pF na linie, sprawdzic w symulacji
+J18;Zlacza koncentryczne modemu, dolne anteny 2x;główna;ekranu;-30,55;104,00;4,50;2,00;0,90;założony;gniazda klasy MHF4, krotkie przewody od karty modemu
+J19;Styki dolnych anten;dolna;tylna;-6,00;11,30;6,00;1,80;0,20;założony;sprezynki do dolnych anten
+J17;Pola serwisowe: UEFI i EC;główna;procesora;-30,00;140,25;8,00;3,50;0,05;założony;"dostepne od tylu po zdjeciu klapki; naprawa uszkodzonego UEFI"
+U58;TPM 2.0 Infineon SLB 9672, zapasowy;główna;ekranu;-6,50;140,00;5,00;5,00;0,60;z dokumentacji;"UQFN-32, 5 x 5 mm, wysokosc do 0,6 mm; SPI 1,8 V; osobny sygnal wyboru; domyslnie wylaczony w UEFI, bo dziala TPM w procesorze; brac wersje z programem FW15.23 lub nowszym"

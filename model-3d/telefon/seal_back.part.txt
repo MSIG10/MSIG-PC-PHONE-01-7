@@ -1,0 +1,24 @@
+partdown 3
+part "Uszczelka klapki" {
+  material "Foam tape" (density: 700 kg/m3)
+  color "#1b1f22"
+  bought
+  // rough: miękka, silikonowa, wielorazowa, 0,2 mm po ściśnięciu, 1 mm, przy bocznych śrubach 0,5 mm
+  sketch plan on xz(-5.65 mm) { outline = rect(77 mm, 164 mm, center: [0, 83.5 mm], corner: 6.5 mm) - rect(75.1 mm, 162.1 mm, center: [0, 83.5 mm], corner: 5.55 mm) }
+  tape = extrude(plan, 0.2 mm)
+  // Uszczelka omija boczne śruby od zewnątrz
+  sketch bypass_plan on tape.back {
+    p0 = rect(1.52 mm, 4.9 mm, center: [37.26 mm, 36 mm])
+    p1 = rect(1.52 mm, 4.9 mm, center: [37.26 mm, 62 mm])
+    p2 = rect(1.52 mm, 4.9 mm, center: [37.26 mm, 90 mm])
+    p3 = rect(1.52 mm, 4.9 mm, center: [37.26 mm, 120 mm])
+    p4 = rect(1.52 mm, 4.9 mm, center: [-37.26 mm, 36 mm])
+    p5 = rect(1.52 mm, 4.9 mm, center: [-37.26 mm, 62 mm])
+    p6 = rect(1.52 mm, 4.9 mm, center: [-37.26 mm, 90 mm])
+    p7 = rect(1.52 mm, 4.9 mm, center: [-37.26 mm, 120 mm])
+    nail = rect(12.4 mm, 1.5 mm, center: [17 mm, 1.25 mm])
+  }
+  bypass = cut(bypass_plan, depth: 1 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

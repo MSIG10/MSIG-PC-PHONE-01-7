@@ -1,0 +1,11 @@
+partdown 3
+part "Uszczelka czujnika" {
+  material "PU foam" (density: 300 kg/m3)
+  color "#3b3f42"
+  bought
+  // rough: czarna miękka pianka z klejem, nie wpuszcza światła z wnętrza i nie uciska panelu
+  sketch back_plan on xz(3.4 mm) { a = rect(7.6 mm, 4.8 mm, center: [7.5 mm, 156.4 mm], corner: 0.8 mm) - rect(5.4 mm, 2.6 mm, center: [7.5 mm, 156.4 mm], corner: 0.4 mm) }
+  back = extrude(back_plan, 0.35 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

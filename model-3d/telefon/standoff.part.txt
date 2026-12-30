@@ -1,0 +1,14 @@
+partdown 3
+part "Słupek dystansowy" {
+  material "304 stainless"
+  color "#d5d9db"
+  bought
+  // rough: gwint zewnętrzny M1,4, wewnętrzny M1,2, długość 3 mm
+  sketch plan on xz(-3 mm) { body = circle(d: 3 mm) }
+  body = extrude(plan, 3 mm)
+  sketch stud_plan on xz { stud = circle(d: 1.1 mm) }
+  stud = extrude(stud_plan, 2.5 mm)
+  tap = hole(body.back, at: [0, 0], d: 0.95 mm, depth: 2.4 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

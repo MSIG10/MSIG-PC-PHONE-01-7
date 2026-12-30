@@ -1,0 +1,15 @@
+partdown 3
+part "Zaczep lewej krawędzi płyty" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  // rough: osobna szyna wklejana lub zgrzewana z ramą, bo przy krawędzi nie ma miejsca na śrubę
+  sketch web_plan on xz(-2.350 mm) { a = rect(0.900 mm, 18.000 mm, center: [-37.050 mm, 132.000 mm]) }
+  web = extrude(web_plan, 1.850 mm)
+  sketch under_plan on xz(-1.000 mm) { a = rect(1.700 mm, 18.000 mm, center: [-36.650 mm, 132.000 mm]) }
+  under = extrude(under_plan, 0.500 mm)
+  sketch lip_plan on xz(-2.350 mm) { a = rect(1.400 mm, 18.000 mm, center: [-36.800 mm, 132.000 mm]) }
+  lip = extrude(lip_plan, 0.450 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

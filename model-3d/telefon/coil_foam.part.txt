@@ -1,0 +1,11 @@
+partdown 3
+part "Pianka pod cewką" {
+  material "PU foam" (density: 200 kg/m3)
+  color "#8d8f86"
+  bought
+  // rough: miękka pianka, podpiera klapkę i zostawia baterii miejsce na puchnięcie
+  sketch plan on xz(-4.950 mm) { outline = rect(59 mm, 59 mm, center: [0, 57 mm], corner: 3 mm) }
+  body = extrude(plan, 0.7 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

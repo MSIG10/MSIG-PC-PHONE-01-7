@@ -1,0 +1,10 @@
+partdown 3
+part "Uszczelka aparatów" {
+  material "Foam tape" (density: 700 kg/m3)
+  color "#1b1f22"
+  bought
+  sketch plan on xz(-6.35 mm) { outline = slot(from: [-24 mm, 153 mm], to: [-12.25 mm, 153 mm], width: 19 mm) - slot(from: [-24 mm, 153 mm], to: [-12.25 mm, 153 mm], width: 15.8 mm) }
+  tape = extrude(plan, 0.15 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

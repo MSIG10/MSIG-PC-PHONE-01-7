@@ -1,0 +1,11 @@
+partdown 3
+part "Magnesy Qi2" {
+  material "Neodymium" (density: 7500 kg/m3)
+  color "#c5ccd1"
+  bought
+  // rough: pierścień z segmentów 46-54 mm, wymiary do potwierdzenia ze specyfikacją Qi2
+  sketch plan on xz(-5.500 mm) { outline = circle(d: 54 mm, center: [0, 57 mm]) - circle(d: 46 mm, center: [0, 57 mm]) - rect(9 mm, 12 mm, center: [-8.9 mm, 82 mm]) }
+  body = extrude(plan, 0.55 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

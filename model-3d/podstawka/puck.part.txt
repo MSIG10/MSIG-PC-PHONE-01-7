@@ -1,0 +1,12 @@
+partdown 3
+part "Ładowarka Qi2 15 W" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#e6e2d8"
+  bought
+  // rough: gabaryt gotowego modułu 58,56 x 7,9 mm z magnesami
+  frame f = place(origin: [0 mm, -18.0000 mm, 26.0000 mm], z: [0, -0.906308, 0.422618], x: [1, 0, 0])
+  sketch plan on f { a = circle(d: 58.56 mm, center: [0, 57 mm]) }
+  puck = extrude(plan, 7.9 mm, down: true)
+  soft = fillet(edges(puck.start, puck.sides), 0.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

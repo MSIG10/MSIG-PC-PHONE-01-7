@@ -1,0 +1,45 @@
+partdown 3
+part "Układy zasilania i ładowania" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2b3033"
+  bought
+  // rough: gabaryty części założone, poza układami z kart producentów
+  sketch u10_plan on xz(-1.050 mm) { a = rect(5.040 mm, 3.740 mm, center: [-11.680 mm, 127.270 mm]) }
+  u10 = extrude(u10_plan, 0.530 mm)
+  sketch u13_plan on xz(-1.050 mm) { a = rect(4.500 mm, 4.500 mm, center: [-23.050 mm, 123.650 mm]) }
+  u13 = extrude(u13_plan, 0.900 mm)
+  sketch u18_plan on xz(-2.650 mm) { a = rect(3.000 mm, 3.000 mm, center: [3.000 mm, 147.500 mm]) }
+  u18 = extrude(u18_plan, 0.800 mm)
+  sketch u20_plan on xz(-2.650 mm) { a = rect(4.000 mm, 4.000 mm, center: [23.000 mm, 113.500 mm]) }
+  u20 = extrude(u20_plan, 0.800 mm)
+  sketch q1_plan on xz(-1.050 mm) { a = rect(6.000 mm, 4.000 mm, center: [29.000 mm, 105.900 mm]) }
+  q1 = extrude(q1_plan, 0.800 mm)
+  sketch u33_plan on xz(-1.050 mm) { a = rect(3.000 mm, 2.500 mm, center: [1.500 mm, 111.650 mm]) }
+  u33 = extrude(u33_plan, 0.800 mm)
+  sketch u42_plan on xz(-1.050 mm) { a = rect(3.000 mm, 3.000 mm, center: [14.500 mm, 111.300 mm]) }
+  u42 = extrude(u42_plan, 0.800 mm)
+  sketch u43_plan on xz(-1.050 mm) { a = rect(3.000 mm, 3.000 mm, center: [28.000 mm, 113.400 mm]) }
+  u43 = extrude(u43_plan, 0.800 mm)
+  sketch u14_plan on xz(-1.050 mm) { a = rect(2.000 mm, 2.000 mm, center: [-19.000 mm, 117.400 mm]) }
+  u14 = extrude(u14_plan, 0.600 mm)
+  sketch u21_plan on xz(-1.050 mm) { a = rect(6.000 mm, 6.000 mm, center: [15.700 mm, 135.600 mm]) }
+  u21 = extrude(u21_plan, 1.000 mm)
+  sketch u22_plan on xz(-2.650 mm) { a = rect(3.000 mm, 3.000 mm, center: [31.700 mm, 113.000 mm]) }
+  u22 = extrude(u22_plan, 0.800 mm)
+  sketch u15_plan on xz(-2.550 mm) { a = rect(4.000 mm, 4.000 mm, center: [7.300 mm, 136.200 mm]) }
+  u15 = extrude(u15_plan, 0.700 mm)
+  sketch q15_plan on xz(-2.650 mm) { a = rect(3.300 mm, 3.300 mm, center: [3.150 mm, 135.850 mm]) }
+  q15 = extrude(q15_plan, 0.800 mm)
+  sketch q16_plan on xz(-2.650 mm) { a = rect(3.300 mm, 3.300 mm, center: [-0.550 mm, 135.850 mm]) }
+  q16 = extrude(q16_plan, 0.800 mm)
+  sketch c15_plan on xz(-2.650 mm) { a = rect(7.000 mm, 2.600 mm, center: [1.300 mm, 139.300 mm]) }
+  c15 = extrude(c15_plan, 0.800 mm)
+  sketch u16_plan on xz(-1.050 mm) { a = rect(2.000 mm, 1.800 mm, center: [15.100 mm, 142.400 mm]) }
+  u16 = extrude(u16_plan, 0.600 mm)
+  sketch q2_plan on xz(-2.650 mm) { a = rect(3.300 mm, 2.100 mm, center: [22.650 mm, 110.150 mm]) }
+  q2 = extrude(q2_plan, 0.800 mm)
+  sketch u19_plan on xz(-2.450 mm) { a = rect(1.800 mm, 1.800 mm, center: [6.300 mm, 155.900 mm]) }
+  u19 = extrude(u19_plan, 0.600 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

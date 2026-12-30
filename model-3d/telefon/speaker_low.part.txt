@@ -1,0 +1,19 @@
+partdown 3
+part "Głośnik dolny" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#c3ccd1"
+  mass 3 g
+  bought
+  // rough: typowy gabaryt modułu
+  sketch plan on xz(-3.6 mm) { outline = rect(16 mm, 9.00 mm, center: [22.0 mm, 8.10 mm], corner: 1 mm) }
+  body = extrude(plan, 4.50 mm)
+  // Membrana i podpis widoczne po zdjęciu klapki
+  sketch cone_plan on body.back { a = slot(from: [-27.10 mm, 6.7 mm], to: [-16.90 mm, 6.7 mm], width: 3.4 mm) }
+  cone = cut(cone_plan, depth: 0.4 mm)
+  color cone.floor "#15191b"
+  sketch label_plan on body.back { words = text("GŁOŚNIK", height: 1.9 mm, font: bold, at: [-22.00 mm, 9.6 mm], align: center) }
+  words = cut(label_plan, depth: 0.05 mm)
+  color words.floor "#15191b"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

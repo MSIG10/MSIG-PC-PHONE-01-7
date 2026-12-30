@@ -1,0 +1,19 @@
+partdown 3
+part "Ramka do naklejania szkła" {
+  material "PLA"
+  color "#e0a43c"
+  made by print(process: "FDM")
+  // Zakładana na goły telefon, opiera się o krawędzie obudowy
+  sketch plate_plan on xz(6.3 mm) { a = rect(83.9 mm, 170.9 mm, center: [0, 83.5 mm], corner: 9.95 mm) - rect(76.3 mm, 163.3 mm, center: [0, 83.5 mm], corner: 6.15 mm) }
+  plate = extrude(plate_plan, 1.5 mm)
+  // Kołnierz obejmuje boki telefonu z luzem 0,15 mm, kończy się przed przyciskami
+  sketch skirt_plan on xz(3.3 mm) { a = rect(83.9 mm, 170.9 mm, center: [0, 83.5 mm], corner: 9.95 mm) - rect(80.3 mm, 167.3 mm, center: [0, 83.5 mm], corner: 8.15 mm) }
+  skirt = extrude(skirt_plan, 3 mm)
+  // Wcięcia na palce i na listek folii
+  sketch grip_plan on xz(7.8 mm) { left = rect(5 mm, 22 mm, center: [-37.6 mm, 83.5 mm], corner: 2 mm)
+    right = rect(5 mm, 22 mm, center: [37.6 mm, 83.5 mm], corner: 2 mm)
+    top = rect(22 mm, 5 mm, center: [0, 164.6 mm], corner: 2 mm)
+    bottom = rect(22 mm, 5 mm, center: [0, 2.4 mm], corner: 2 mm) }
+  grips = cut(grip_plan, depth: 1.5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

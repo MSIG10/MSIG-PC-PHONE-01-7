@@ -1,0 +1,25 @@
+partdown 3
+part "EC, pamięć UEFI, wzmacniacze i czujniki" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#3b4246"
+  bought
+  // rough: gabaryty typowe
+  sketch y1_plan on xz(-1.050 mm) { a = rect(2.000 mm, 1.600 mm, center: [10.000 mm, 138.000 mm]) }
+  y1 = extrude(y1_plan, 0.600 mm)
+  sketch u50_plan on xz(-1.050 mm) { a = rect(5.000 mm, 5.000 mm, center: [11.100 mm, 142.300 mm]) }
+  u50 = extrude(u50_plan, 0.800 mm)
+  sketch u51_plan on xz(-1.050 mm) { a = rect(6.000 mm, 5.000 mm, center: [4.800 mm, 142.300 mm]) }
+  u51 = extrude(u51_plan, 0.800 mm)
+  sketch u52_plan on xz(-1.050 mm) { a = rect(3.000 mm, 3.000 mm, center: [-1.500 mm, 141.500 mm]) }
+  u52 = extrude(u52_plan, 0.600 mm)
+  sketch u53_plan on xz(-2.450 mm) { a = rect(3.000 mm, 3.000 mm, center: [2.900 mm, 151.500 mm]) }
+  u53 = extrude(u53_plan, 0.600 mm)
+  sketch u54_plan on xz(-2.710 mm) { a = rect(3.000 mm, 2.500 mm, center: [2.900 mm, 154.750 mm]) }
+  u54 = extrude(u54_plan, 0.860 mm)
+  sketch u55_plan on xz(-2.450 mm) { a = rect(2.000 mm, 2.000 mm, center: [-3.600 mm, 158.000 mm]) }
+  u55 = extrude(u55_plan, 0.600 mm)
+  sketch j7_plan on xz(-1.050 mm) { a = rect(4.000 mm, 2.000 mm, center: [-8.000 mm, 110.900 mm]) }
+  j7 = extrude(j7_plan, 0.900 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

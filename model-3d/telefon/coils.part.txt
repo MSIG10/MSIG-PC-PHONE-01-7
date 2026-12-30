@@ -1,0 +1,43 @@
+partdown 3
+part "Cewki przetwornic" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#6d6a62"
+  bought
+  // rough: liczba i wielkość założone
+  sketch l101_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [-18.750 mm, 125.400 mm]) }
+  l101 = extrude(l101_plan, 1.000 mm)
+  sketch l102_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [-18.750 mm, 127.600 mm]) }
+  l102 = extrude(l102_plan, 1.000 mm)
+  sketch l103_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [-18.750 mm, 129.800 mm]) }
+  l103 = extrude(l103_plan, 1.000 mm)
+  sketch l104_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [-16.050 mm, 125.400 mm]) }
+  l104 = extrude(l104_plan, 1.000 mm)
+  sketch l105_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [-16.050 mm, 127.600 mm]) }
+  l105 = extrude(l105_plan, 1.000 mm)
+  sketch l106_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [-16.050 mm, 129.800 mm]) }
+  l106 = extrude(l106_plan, 1.000 mm)
+  sketch l131_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [-29.550 mm, 122.400 mm]) }
+  l131 = extrude(l131_plan, 1.000 mm)
+  sketch l132_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [-29.550 mm, 124.600 mm]) }
+  l132 = extrude(l132_plan, 1.000 mm)
+  sketch l133_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [-26.850 mm, 122.400 mm]) }
+  l133 = extrude(l133_plan, 1.000 mm)
+  sketch l134_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [-26.850 mm, 124.600 mm]) }
+  l134 = extrude(l134_plan, 1.000 mm)
+  sketch l20_plan on xz(-3.050 mm) { a = rect(4.000 mm, 4.000 mm, center: [27.600 mm, 113.500 mm]) }
+  l20 = extrude(l20_plan, 1.200 mm)
+  sketch l33_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [4.650 mm, 111.600 mm]) }
+  l33 = extrude(l33_plan, 1.000 mm)
+  sketch l42_plan on xz(-1.050 mm) { a = rect(4.000 mm, 4.000 mm, center: [18.400 mm, 111.800 mm]) }
+  l42 = extrude(l42_plan, 1.200 mm)
+  sketch l43_plan on xz(-1.050 mm) { a = rect(2.500 mm, 2.000 mm, center: [31.150 mm, 113.200 mm]) }
+  l43 = extrude(l43_plan, 1.000 mm)
+  sketch ls2_plan on xz(-1.050 mm) { a = rect(3.000 mm, 2.000 mm, center: [9.700 mm, 153.000 mm]) }
+  ls2 = extrude(ls2_plan, 0.200 mm)
+  sketch l15_plan on xz(-3.350 mm) { a = rect(5.400 mm, 5.200 mm, center: [-5.500 mm, 136.800 mm]) }
+  l15 = extrude(l15_plan, 1.500 mm)
+  sketch l23_plan on xz(-1.050 mm) { a = rect(4.000 mm, 4.000 mm, center: [30.800 mm, 131.200 mm]) }
+  l23 = extrude(l23_plan, 1.200 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

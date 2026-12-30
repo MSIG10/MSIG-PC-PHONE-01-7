@@ -1,0 +1,22 @@
+partdown 3
+part "Głośnik górny i do rozmów" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#c3ccd1"
+  mass 5.5 g
+  bought
+  // rough: typowy gabaryt modułu
+  sketch plan on xz(-3.6 mm) { outline = rect(18 mm, 15.00 mm, center: [21.0 mm, 154.50 mm], corner: 1 mm) }
+  body = extrude(plan, 6.60 mm)
+  // Styk do płyty głównej
+  sketch tab_plan on xz(-0.85 mm) { a = rect(4.3 mm, 2 mm, center: [10.35 mm, 153 mm]) }
+  tab = extrude(tab_plan, 0.25 mm)
+  // Membrana i podpis widoczne po zdjęciu klapki
+  sketch cone_plan on body.back { a = slot(from: [-25.30 mm, 156.4 mm], to: [-16.70 mm, 156.4 mm], width: 7 mm) }
+  cone = cut(cone_plan, depth: 0.4 mm)
+  color cone.floor "#15191b"
+  sketch label_plan on body.back { words = text("GŁOŚNIK", height: 2.2 mm, font: bold, at: [-21.00 mm, 149.2 mm], align: center) }
+  words = cut(label_plan, depth: 0.05 mm)
+  color words.floor "#15191b"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

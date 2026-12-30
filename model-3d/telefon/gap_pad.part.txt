@@ -1,0 +1,11 @@
+partdown 3
+part "Kit termiczny na dysku SSD" {
+  material "Silicone" (density: 2800 kg/m3)
+  color "#a9c4d6"
+  bought
+  // rough: kit nietwardniejący, co najmniej 6 W/mK
+  sketch pad_plan on xz(-4.900 mm) { a = rect(18.200 mm, 23.000 mm, center: [-23.900 mm, 116.000 mm]) }
+  pad = extrude(pad_plan, 0.300 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

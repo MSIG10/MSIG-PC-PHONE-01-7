@@ -1,0 +1,11 @@
+partdown 3
+part "Uszczelka ekranu" {
+  material "Foam tape" (density: 700 kg/m3)
+  color "#1b1f22"
+  bought
+  // rough: taśma piankowa 0,25 mm, szerokość 1,8 mm
+  sketch plan on xz(4.55 mm) { outline = rect(77 mm, 164 mm, center: [0, 83.5 mm], corner: 6.5 mm) - rect(73.4 mm, 160.4 mm, center: [0, 83.5 mm], corner: 4.7 mm) }
+  tape = extrude(plan, 0.25 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

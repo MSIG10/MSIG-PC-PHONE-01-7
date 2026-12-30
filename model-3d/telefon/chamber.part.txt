@@ -1,0 +1,15 @@
+partdown 3
+part "Komora parowa" {
+  material "C11000 copper" (density: 8900 kg/m3)
+  color "#c98a5e"
+  mass 14 g
+  made by stamp then braze
+  or made by laser, material "C11000 copper"
+  // Rozprowadza ciepło z procesora po całym tyle
+  sketch plan on xz(-5.3 mm) { outline = rect(71 mm, 124 mm, center: [0, 82 mm], corner: 4 mm) - rect(61 mm, 77.2 mm, center: [0, 48.6 mm]) - rect(9 mm, 4.6 mm, center: [-8.9 mm, 100.5 mm], corner: 1 mm) }
+  plate = extrude(plan, 0.4 mm)
+  // Przejścia dwóch śrub przy procesorze
+  passes = hole(plate.back, at: [[-27 mm, 141.3 mm], [-24.3 mm, 101.1 mm]], d: 4.6 mm, depth: 2 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Ekran ferrytowy cewki" {
+  material "Ferrite sheet" (density: 4600 kg/m3)
+  color "#4a4f55"
+  bought
+  // rough: elastyczny ferryt 0,25 mm, zatrzymuje pole cewki przed baterią
+  sketch plan on xz(-5.200 mm) { outline = circle(d: 45 mm, center: [0, 57 mm]) }
+  body = extrude(plan, 0.25 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

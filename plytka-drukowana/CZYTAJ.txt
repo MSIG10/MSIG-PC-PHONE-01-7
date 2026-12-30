@@ -1,0 +1,29 @@
+PC-PHONE 01, płytki drukowane, rev M
+
+To jest projekt wstępny: rozmieszczenie układów i połączenia blokowe.
+NIE WYSYŁAJ tych plików do produkcji. Nie ma w nich ścieżek ani prawdziwych pól lutowniczych.
+
+plyta-glowna.kicad_pcb   płyta główna 73 x 62,3 mm z ramieniem, kształt L, 0,8 mm, 12 warstw (KiCad 7 lub nowszy)
+plytka-dolna.kicad_pcb   płytka dolna z portami USB-C, 6 warstw
+schemat-1..3             schemat blokowy: zasilanie; procesor, dysk, łączność; USB i ekran
+lista-elementow.csv      96 elementów z położeniem i wymiarami
+rozmieszczenie-*.png     rysunki rozmieszczenia
+przeglad-funkcji.txt     przegląd 24 funkcji w rev M, ułożony przez Claude, nie zastępuje sprawdzenia przez elektronika
+
+Jedno pole lub jedna linia oznacza całą grupę sygnałów, a nie pojedynczą nóżkę.
+Dopisek "gabaryt zalozony" oznacza, że wymiar trzeba sprawdzić w dokumentacji producenta.
+
+Rev C: płyta główna w górnej części telefonu, kształt L, dwie taśmy USB4 po bokach baterii.
+Rev D: ramię płyty węższe (17 mm), żeby górny głośnik był pełnej grubości i widoczny obok płyty.
+Rev E: procesor Intel Core Ultra 5 226V z 16 GB RAM w obudowie, wymienny dysk SSD M.2 2230, puste miejsce na UFS,
+zasilanie RAA225019, ładowarka BQ25798, retimery JHL9040R, Wi-Fi 7 BE201. Oba tylne aparaty mają osobne wejścia.
+Rev F: bez UFS. Doszły NFC, ładowanie indukcyjne (odbiornik NU1675 z obsługą Qi2) i czytnik linii papilarnych w przycisku zasilania. Płyta krótsza o 12,4 mm na rzecz baterii 10 000 mAh.
+Rev G: dwa ogniwa baterii połączone szeregowo (6-9 V). Doszedł układ wstępny RAA489301 z tranzystorami, cewką i kondensatorami, który robi ok. 3,8 V dla RAA225019 i pozostałych układów. Zabezpieczenie i wyrównywanie ogniw (klasa BQ28Z610-R1) jest na płytce pakietu, poza tymi plikami. Obrys płyty bez zmian.
+Rev H: drugi, szybki układ ładowania BQ25980 (pompa ładunku, 8 A, ok. 60 W do baterii) z kondensatorami obok złącza pakietu. BQ25798 zostaje do początku i końca ładowania oraz do zwykłych zasilaczy. Pełne 60 W wymaga zasilacza USB-C PPS 100 W i telefonu w spoczynku. Obrys płyty bez zmian.
+Rev J (litera I pominięta, żeby nie mylić jej z jedynką): dwie taśmy i dwa złącza pakietu, J1 i J15, połączone równolegle. Każde niesie połowę prądu. Ogniwa dalej są połączone szeregowo na płytce pakietu. Kontroler EC sprawdza oba złącza i bez jednego z nich nie włącza szybkiego ładowania. Obrys płyty bez zmian.
+Rev K: poprawki po przeglądzie całej płyty przed wersją finalną. Doszły: przetwornica 5 V i podwójny klucz (pendrive i klawiatura na obu portach), stały zasilacz 3,3 V dla kontrolera EC i sterownika USB-C, tranzystor odłączający baterię (wymuszone wyłączenie), sygnały startu, kolejności zasilania i resetu, sterowanie układów USB4, mostka ekranu, modemu, aparatów i NFC, ochrona linii danych portów, trzy czujniki temperatury, czujnik zbliżenia dłoni SAR, sterownik lampy LED, złącza i styki dolnych anten, pola serwisowe do naprawy UEFI. Kompas przeniesiony na ramię płyty. Kandydat na sterownik USB-C: CYPD8225 zamiast TPS65994AD. Obrys płyty bez zmian.
+Do ustalenia przed wersją finalną: dokumentacja Intela (układ nóżek, wszystkie napięcia i kolejność włączania), UEFI i program EC od dostawcy firmware, PPS w sterowniku USB-C, program mostka ekranu, osobna pamięć dla JHL9040R, symulacja USB4 i torów antenowych w taśmach, strojenie anten i certyfikacja, sterowniki dźwięku, aparatów, NFC i czytnika.
+Rev L: osobny układ TPM 2.0 (Infineon SLB 9672, U58) obok pamięci UEFI, na szynie SPI0 procesora z własnym sygnałem wyboru, 1,8 V. Domyślnie działa TPM wbudowany w procesor, a U58 jest zapasem do włączenia w UEFI. Naraz może działać tylko jeden. Obrys płyty bez zmian.
+Wymagania dla dostawcy UEFI: start z NVMe i z pendrive'a na obu portach bez klawiatury; TPM w procesorze włączony domyślnie, U58 do wyboru; Secure Boot z certyfikatami Microsoftu z 2023 roku, w tym dla programów rozruchowych Linuksa; możliwość wyłączenia Secure Boot i wgrania własnych kluczy; zasilanie + ściszanie otwiera BIOS, zasilanie + pogłaśnianie uruchamia pendrive; aktualizacja z Windows i Linuksa; naprawa przez pola serwisowe J17.
+Rev M: czujnik światła i zbliżenia ams OSRAM TMD3721 (4,65 x 1,86 x 0,9 mm, 1,8 V, I2C) na taśmie aparatów, pod ekranem, obok przedniego aparatu. Na płycie zmieniły się tylko J5 (stałe 1,8 V, przerwanie i sygnał VSYNC ekranu dla czujnika) i J3 (wyjście VSYNC z ekranu). Czujnik ma zasilanie poza suwakiem prywatności, więc działa też przy wyłączonych aparatach. Liczba elementów na płytach i obrys bez zmian.
+Do ustalenia dla czujnika: karta katalogowa TMD3721 z układem nóżek (publiczna strona podaje tylko główne dane), dostępność, przepuszczalność panelu dla światła i podczerwieni 940 nm, okienko 5,4 x 2,6 mm bez folii i grafitu z tyłu panelu (środek 7,5 mm w prawo od osi i 10,6 mm od górnej krawędzi telefonu, patrząc na ekran), czy ekran podaje VSYNC, obsługa w programie koncentratora czujników procesora (standard HID). Zapas: TCS3720 z osobnym nadajnikiem.

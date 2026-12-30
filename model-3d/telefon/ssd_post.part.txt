@@ -1,0 +1,11 @@
+partdown 3
+part "Słupek dysku SSD" {
+  material "304 stainless"
+  color "#c9ced1"
+  bought
+  // rough: nakrętka lutowana pod dysk
+  sketch body_plan on xz(-2.450 mm) { a = rect(4.000 mm, 4.000 mm, center: [-24.000 mm, 133.800 mm]) }
+  body = extrude(body_plan, 0.600 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

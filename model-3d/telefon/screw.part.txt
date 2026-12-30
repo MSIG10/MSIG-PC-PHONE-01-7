@@ -1,0 +1,14 @@
+partdown 3
+part "Śruba M1,4 x 2,5" {
+  material "304 stainless"
+  color "#d5d9db"
+  bought
+  // Łeb i trzpień, gwint pominięty
+  sketch head_plan on xz(-0.6 mm) { head = circle(d: 2.5 mm) }
+  head = extrude(head_plan, 0.6 mm)
+  sketch shank_plan on xz { shank = circle(d: 1.1 mm) }
+  shank = extrude(shank_plan, 2.5 mm)
+  color shank.sides "#d5d9db"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

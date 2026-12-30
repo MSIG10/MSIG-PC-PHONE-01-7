@@ -1,0 +1,11 @@
+partdown 3
+part "Klej baterii, drugi pasek" {
+  material "Adhesive tape" (density: 1100 kg/m3)
+  color "#e8f0f0"
+  bought
+  // rough: taśma odklejana przez pociągnięcie
+  sketch right_plan on xz(3.600 mm) { a = rect(18.000 mm, 76.400 mm, center: [19.000 mm, 55.700 mm]) }
+  right = extrude(right_plan, 0.150 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

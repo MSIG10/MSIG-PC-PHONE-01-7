@@ -1,0 +1,18 @@
+partdown 3
+part "Aparat 50 MP" {
+  material "Camera module" (density: 2400 kg/m3)
+  color "#3b4246"
+  bought
+  // rough: typowy gabaryt modułu 50 MP
+  // Obudowa modułu
+  sketch plan on xz(-4.9 mm) { box = rect(14 mm, 14 mm, center: [-24 mm, 153 mm], corner: 1 mm) }
+  box = extrude(plan, 6.4 mm)
+  // Tubus obiektywu
+  sketch barrel_plan on xz(-7.6 mm) { barrel = circle(d: 11 mm, center: [-24 mm, 153 mm]) }
+  barrel = extrude(barrel_plan, 3 mm)
+  sketch lens_plan on barrel.back { lens = circle(d: 7 mm, center: [24 mm, 153 mm]) }
+  lens = cut(lens_plan, depth: 0.6 mm)
+  color lens.floor "#4d7fa8"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Dysk SSD M.2 2230" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2f6b4f"
+  mass 3 g
+  bought
+  // rough: jednostronny dysk NVMe 22 x 30 mm, bez zębatej krawędzi i wcięcia na śrubę
+  sketch card_plan on xz(-3.25 mm) { a = rect(22 mm, 30 mm, center: [-23.9 mm, 118 mm]) }
+  card = extrude(card_plan, 0.8 mm)
+  sketch chip_plan on xz(-4.6 mm) { a = rect(20 mm, 24.5 mm, center: [-23.9 mm, 116 mm], corner: 0.5 mm) }
+  chips = extrude(chip_plan, 1.35 mm)
+  color chips "#c96f3b"
+  sketch label_plan on chips.back { words = text("SSD", height: 5 mm, font: bold, at: [23.9 mm, 113.5 mm], align: center) }
+  words = cut(label_plan, depth: 0.05 mm)
+  color words.floor "#f0ebe0"
+  // Łeb śruby trzymającej dysk
+  sketch head_plan on xz(-3.75 mm) { a = circle(d: 3.6 mm, center: [-24 mm, 131.1 mm]) }
+  head = extrude(head_plan, 0.5 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Zasilanie 5 V dla urządzeń USB" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#c8553d"
+  bought
+  // rough: przetwornica 5 V 6 A i podwójny klucz, żeby pendrive i klawiatura działały na obu portach
+  sketch u23_plan on xz(-1.050 mm) { a = rect(3.000 mm, 3.000 mm, center: [26.900 mm, 133.800 mm]) }
+  u23 = extrude(u23_plan, 1.000 mm)
+  sketch c23_plan on xz(-1.050 mm) { a = rect(3.000 mm, 2.500 mm, center: [26.900 mm, 130.650 mm]) }
+  c23 = extrude(c23_plan, 0.800 mm)
+  sketch u24_plan on xz(-1.050 mm) { a = rect(3.000 mm, 2.900 mm, center: [26.900 mm, 137.150 mm]) }
+  u24 = extrude(u24_plan, 0.800 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

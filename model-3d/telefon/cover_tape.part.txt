@@ -1,0 +1,18 @@
+partdown 3
+part "Klej komory do klapki" {
+  material "Thermal adhesive" (density: 1800 kg/m3)
+  color "#a9c4d6"
+  bought
+  // rough: komora schodzi razem z klapką i odsłania baterię
+  sketch body_plan on xz(-5.650 mm) { a = rect(60.000 mm, 52.000 mm, center: [0.000 mm, 114.000 mm]) }
+  body = extrude(body_plan, 0.230 mm)
+  sketch leg_a_plan on xz(-5.650 mm) { a = rect(4.000 mm, 48.000 mm, center: [-33.000 mm, 64.000 mm]) }
+  leg_a = extrude(leg_a_plan, 0.230 mm)
+  sketch leg_b_plan on xz(-5.650 mm) { a = rect(4.000 mm, 48.000 mm, center: [33.000 mm, 64.000 mm]) }
+  leg_b = extrude(leg_b_plan, 0.230 mm)
+  sketch tail_plan on body.back { a = rect(9 mm, 15.3 mm, center: [8.9 mm, 95.35 mm]) }
+  tail = cut(tail_plan, depth: 0.23 mm)
+  passes = hole(body.back, at: [[-27 mm, 141.3 mm], [-24.3 mm, 101.1 mm]], d: 4.6 mm, depth: 2 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Osłona dwóch aparatów" {
+  material "7075-T6"
+  color "#c96f3b"
+  made by turn then coat
+  or made by print(process: "SLS"), material "PA12"
+  // Osłona obiektywu wystaje ponad szybę
+  sketch plan on xz(-8.4 mm) { outline = slot(from: [-24 mm, 153 mm], to: [-12.25 mm, 153 mm], width: 20 mm) - circle(d: 12 mm, center: [-24 mm, 153 mm]) - circle(d: 10 mm, center: [-11.25 mm, 153 mm]) }
+  ring = extrude(plan, 2.05 mm)
+  soft = fillet(edges(ring.back, ring.side(outline)), 0.7 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

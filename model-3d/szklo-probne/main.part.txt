@@ -1,0 +1,10 @@
+partdown 3
+part "Próbne szkło do druku" {
+  material "PETG"
+  color "#d3e6ea"
+  made by print(process: "FDM")
+  // Obrys szkła, grubość szkła z klejem zaokrąglona do trzech warstw 0,2 mm
+  sketch plan on xz(0 mm) { a = rect(76.0 mm, 163.0 mm, center: [0, 83.5 mm], corner: 6.0 mm) }
+  sheet = extrude(plan, 0.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

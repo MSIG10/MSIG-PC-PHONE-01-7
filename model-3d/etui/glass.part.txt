@@ -1,0 +1,17 @@
+partdown 3
+part "Szkło hartowane na ekran" {
+  material "Aluminosilicate glass" (density: 2450 kg/m3, modulus: 72 GPa)
+  color "#d3e6ea"
+  bought
+  // rough: szkło wycinane na zamówienie, hartowane chemicznie, twardość 9H w skali ołówkowej
+  param gw = 76.0 mm in 75..76.4 mm "Szerokość szkła"
+  param gh = 163.0 mm in 162..163.4 mm "Wysokość szkła"
+  param gc = 6.0 mm in 5..6.7 mm "Promień rogów"
+  param gt = 0.33 mm in 0.2..0.5 mm "Grubość szkła"
+  // Zakrywa cały obraz i 0,8 mm ramki, bez otworu i bez nadruku, więc aparat patrzy przez czyste szkło
+  sketch plan on xz(6.51 mm) { outline = rect(gw, gh, center: [0, 83.5 mm], corner: gc) }
+  glass = extrude(plan, gt)
+  // Szlif 2.5D, żeby palec nie zahaczał o krawędź
+  soft = fillet(edges(glass.end, glass.sides), 0.2 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Dwie taśmy i złącza baterii" {
+  material "Polyimide flex" (density: 1900 kg/m3)
+  color "#d08a2e"
+  bought
+  // rough: dwie taśmy równolegle, dostępne od tyłu po zdjęciu klapki, każde złącze klasy 15 A, dobór po stronie elektronika
+  sketch run_plan on xz(-3.100 mm) { a = rect(8.300 mm, 10.100 mm, center: [31.150 mm, 98.650 mm]) }
+  run = extrude(run_plan, 0.200 mm)
+  sketch socket_plan on xz(-2.900 mm) { a = rect(8.300 mm, 5.000 mm, center: [31.150 mm, 101.200 mm]) }
+  socket = extrude(socket_plan, 1.050 mm)
+  sketch run_b_plan on xz(-3.100 mm) { a = rect(8.300 mm, 10.100 mm, center: [17.350 mm, 98.650 mm]) }
+  run_b = extrude(run_b_plan, 0.200 mm)
+  sketch socket_b_plan on xz(-2.900 mm) { a = rect(8.300 mm, 5.000 mm, center: [17.350 mm, 101.200 mm]) }
+  socket_b = extrude(socket_b_plan, 1.050 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

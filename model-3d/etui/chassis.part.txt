@@ -1,0 +1,203 @@
+partdown 3
+part "Rama" {
+  material "7075-T6"
+  color "#b7a78f"
+  // Masa ramy razem z niewidocznym wnętrzem telefonu
+  mass 299 g
+  made by machine then coat
+  or made by print(process: "SLS"), material "PA12"
+  param w = 80 mm in 78..86 mm "Szerokość"
+  param h = 167 mm in 165..175 mm "Wysokość"
+  param t = 12.5 mm in 12.5..15 mm "Grubość"
+  param wall = 2.5 mm in 2..3 mm "Ścianka boczna"
+  // Zewnętrzny obrys telefonu
+  sketch plan on xz { outline = rect(w, h, center: [0, h / 2], corner: 8 mm) }
+  body = extrude(plan, t, both: true)
+  // Miękka krawędź dla dłoni
+  soft = fillet(edges(body.front + body.back, body.sides), 0.9 mm)
+  // Gniazdo na ekran od przodu
+  sketch screen_plan on body.front { outline = rect(w - 2.6 mm, h - 2.6 mm, center: [0, h / 2], corner: 6.7 mm) }
+  screen_seat = cut(screen_plan, depth: 1.7 mm)
+  // Półka na tylną szybę
+  sketch glass_plan on body.back { outline = rect(w - 2.6 mm, h - 2.6 mm, center: [0, h / 2], corner: 6.7 mm) }
+  glass_seat = cut(glass_plan, depth: 0.8 mm)
+  // Komora na elektronikę, zostaje półka 0,8 mm pod ekranem
+  sketch bay_plan on glass_seat.floor { outline = rect(w - 2 * wall, h - 2 * wall, center: [0, h / 2], corner: 5.5 mm) }
+  bay = cut(bay_plan, depth: t - 3.3 mm)
+  // Dwa porty USB-C obok siebie, odstęp mieści dwie wtyczki
+  param port_gap = 15 mm in 14..18 mm "Rozstaw portów USB-C"
+  sketch usb_plan on body.bottom {
+    left_port = slot(from: [-port_gap / 2 - 2.95 mm, 0 mm], to: [-port_gap / 2 + 2.95 mm, 0 mm], width: 3.5 mm)
+    right_port = slot(from: [port_gap / 2 - 2.95 mm, 0 mm], to: [port_gap / 2 + 2.95 mm, 0 mm], width: 3.5 mm)
+  }
+  usb_ports = cut(usb_plan, depth: 4 mm)
+  // Otwory głośników i mikrofonów
+  sound_low = hole(body.bottom, at: row(from: [15.5 mm, 0 mm], to: [28 mm, 0 mm], count: 6), d: 1.5 mm, depth: 4 mm)
+  mic_low = hole(body.bottom, at: row(from: [-16.5 mm, 0 mm], to: [-14.5 mm, 0 mm], count: 2), d: 1.2 mm, depth: 4 mm)
+  sound_top = hole(body.top, at: row(from: [13.5 mm, 0 mm], to: [26 mm, 0 mm], count: 6), d: 1.5 mm, depth: 4 mm)
+  mic_top = hole(body.top, at: [6.5 mm, 0 mm], d: 1.2 mm, depth: 4 mm)
+  // Otwory przycisków zasilania i głośności
+  sketch key_plan on body.right {
+    power = slot(from: [0 mm, 97 mm], to: [0 mm, 111 mm], width: 3.6 mm)
+    volume = slot(from: [0 mm, 118 mm], to: [0 mm, 138 mm], width: 3.6 mm)
+  }
+  keys = cut(key_plan, depth: 4 mm)
+  // Okno przedniego aparatu
+  eye = hole(screen_seat.floor, at: [0, 157 mm], d: 4.4 mm, depth: 2 mm)
+  // Okienko dla czujnika światła i zbliżenia pod ekranem
+  sketch sensor_plan on xz(4.6 mm) { a = rect(5.4 mm, 2.6 mm, center: [7.5 mm, 156.4 mm], corner: 0.4 mm) }
+  sensor_window = cut(sensor_plan, depth: 1 mm)
+  // Przerwy antenowe na wylot, wypełnia je osobna wstawka z tworzywa
+  sketch split_plan on xz {
+    top = (rect(75 mm, 162 mm, center: [0, 83.5 mm], corner: 5.5 mm) - rect(72 mm, 159 mm, center: [0, 83.5 mm], corner: 4 mm)) & rect(80 mm, 20 mm, center: [0, 158.25 mm])
+    low = (rect(75 mm, 162 mm, center: [0, 83.5 mm], corner: 5.5 mm) - rect(72 mm, 159 mm, center: [0, 83.5 mm], corner: 4 mm)) & rect(80 mm, 20 mm, center: [0, -0.25 mm])
+    r1 = rect(4 mm, 1.5 mm, center: [39.4 mm, 149 mm])
+    r2 = rect(4 mm, 1.5 mm, center: [39.4 mm, 9 mm])
+    l1 = rect(4 mm, 1.5 mm, center: [-39.4 mm, 149 mm])
+    l2 = rect(4 mm, 1.5 mm, center: [-39.4 mm, 9 mm])
+    // Otwory, przez które tworzywo zakotwicza się w półce
+    k1 = circle(d: 2 mm, center: [-20 mm, 5.2 mm])
+    k2 = circle(d: 2 mm, center: [-10 mm, 5.2 mm])
+    k3 = circle(d: 2 mm, center: [10 mm, 5.2 mm])
+    k4 = circle(d: 2 mm, center: [20 mm, 5.2 mm])
+    k5 = circle(d: 2 mm, center: [-20 mm, 161.8 mm])
+    k6 = circle(d: 2 mm, center: [-10 mm, 161.8 mm])
+    k7 = circle(d: 2 mm, center: [10 mm, 161.8 mm])
+    k8 = circle(d: 2 mm, center: [20 mm, 161.8 mm])
+  }
+  // Trzy odcinki ramy łączy wtryśnięte tworzywo; frezuj je jako jedną część, a przerwy wytnij po wtrysku
+  splits = cut(split_plan)
+  // Metalowe występy po obu stronach dolnych przerw odciążają tworzywo w rogach
+  sketch lug_low_plan on xz(-4.7 mm) {
+    a = rect(3.5 mm, 4.25 mm, center: [35.95 mm, 6.125 mm]) & rect(75.4 mm, 162.4 mm, center: [0, 83.5 mm], corner: 5.7 mm) - circle(d: 3.5 mm, center: [33.8 mm, 4.8 mm])
+    b = rect(3.5 mm, 4.25 mm, center: [-35.95 mm, 6.125 mm]) & rect(75.4 mm, 162.4 mm, center: [0, 83.5 mm], corner: 5.7 mm) - circle(d: 3.5 mm, center: [-33.8 mm, 4.8 mm])
+  }
+  lug_low = extrude(lug_low_plan, 6.95 mm)
+  sketch lug_high_plan on xz(-4.7 mm) { a = rect(3.5 mm, 4.45 mm, center: [35.95 mm, 11.975 mm])
+    b = rect(3.5 mm, 4.45 mm, center: [-35.95 mm, 11.975 mm]) }
+  lug_high = extrude(lug_high_plan, 1.9 mm)
+  // Grubsza ścianka nad przerwą, za taśmą USB4
+  sketch thick_plan on xz(-2.9 mm) { a = rect(0.75 mm, 23.25 mm, center: [37.325 mm, 21.375 mm])
+    b = rect(0.75 mm, 23.25 mm, center: [-37.325 mm, 21.375 mm]) }
+  thick_wall = extrude(thick_plan, 7.1 mm)
+  // Ścianka między baterią a płytką dolną trzyma boki ramy, gdy telefon upadnie na długi bok
+  sketch low_wall_plan on xz(-1.5 mm) { a = rect(68.4 mm, 0.85 mm, center: [0, 13.875 mm]) }
+  low_wall = extrude(low_wall_plan, 5.4 mm)
+  // Wyższe końce ścianki łączą półkę z bokiem ramy ponad taśmą USB4
+  sketch low_end_plan on xz(-4.7 mm) { a = rect(2 mm, 0.85 mm, center: [33.2 mm, 13.875 mm])
+    b = rect(2 mm, 0.85 mm, center: [-33.2 mm, 13.875 mm]) }
+  low_end = extrude(low_end_plan, 8.6 mm)
+  sketch low_column_plan on xz(-4.7 mm) { a = rect(2 mm, 2.1 mm, center: [33.2 mm, 13.25 mm])
+    b = rect(2 mm, 2.1 mm, center: [-33.2 mm, 13.25 mm]) }
+  low_column = extrude(low_column_plan, 6.9 mm)
+  sketch low_beam_plan on xz(-4.7 mm) { a = rect(5.5 mm, 2.1 mm, center: [34.95 mm, 13.25 mm])
+    b = rect(5.5 mm, 2.1 mm, center: [-34.95 mm, 13.25 mm]) }
+  low_beam = extrude(low_beam_plan, 1.9 mm)
+  // Skosy w narożach zmniejszają naprężenie w metalu
+  sketch low_haunch_plan on xy(12.2 mm) { a = polygon([[34.1 mm, 1.8 mm], [35.2 mm, 2.9 mm], [34.1 mm, 2.9 mm]])
+    b = polygon([[-34.1 mm, 1.8 mm], [-34.1 mm, 2.9 mm], [-35.2 mm, 2.9 mm]]) }
+  low_haunch = extrude(low_haunch_plan, 2.1 mm)
+  sketch low_gusset_plan on xy(13.45 mm) { a = polygon([[32.3 mm, 1.4 mm], [32.3 mm, 3.0 mm], [30.7 mm, 1.4 mm]])
+    b = polygon([[-32.3 mm, 1.4 mm], [-30.7 mm, 1.4 mm], [-32.3 mm, 3.0 mm]]) }
+  low_gusset = extrude(low_gusset_plan, 0.85 mm)
+  // Druga ścianka pod dolną krawędzią płyty głównej
+  sketch top_wall_plan on xz(-0.85 mm) { a = rect(75.4 mm, 1.75 mm, center: [0, 144.525 mm]) + rect(2.6 mm, 1.6 mm, center: [27 mm, 143.2 mm]) }
+  top_wall = extrude(top_wall_plan, 4.75 mm)
+  // Niższy odcinek pod dwoma układami na spodzie płyty
+  sketch top_dip_plan on xz(0.05 mm) { a = rect(12.4 mm, 1.9 mm, center: [7.7 mm, 144.525 mm]) }
+  top_dip = cut(top_dip_plan, depth: 0.95 mm)
+  // Metalowe występy po obu stronach górnych przerw
+  sketch top_lug_plan on xz(-4.7 mm) { a = rect(5.8 mm, 2.85 mm, center: [34.8 mm, 146.825 mm])
+    b = rect(5.8 mm, 2.85 mm, center: [-34.8 mm, 146.825 mm]) }
+  top_lug = extrude(top_lug_plan, 8.6 mm)
+  // Występy końca ramy nie dotykają półki, bo ten odcinek jest anteną
+  sketch top_end_plan on xz(-4.7 mm) { a = rect(3.5 mm, 5.05 mm, center: [35.95 mm, 152.275 mm]) - circle(d: 3.5 mm, center: [34.75 mm, 150.6 mm])
+    b = rect(3.5 mm, 5.05 mm, center: [-35.95 mm, 152.275 mm]) - circle(d: 3.5 mm, center: [-35.6 mm, 150.6 mm]) }
+  top_end = extrude(top_end_plan, 6.95 mm)
+  // Słupki pod śruby M1,4 płyty głównej i dolnej
+  sketch post_plan on xz(-1.05 mm) {
+    c0 = circle(d: 4.5 mm, center: [27 mm, 141.3 mm])
+    c1 = circle(d: 4.5 mm, center: [24.3 mm, 101.1 mm])
+    c2 = circle(d: 4.5 mm, center: [31.7 mm, 140.5 mm])
+  }
+  posts = extrude(post_plan, 5 mm)
+  sketch low_post_plan on xz(1.7 mm) { a = circle(d: 4 mm, center: [-31.5 mm, 8 mm])
+    b = circle(d: 4 mm, center: [31.5 mm, 8 mm]) }
+  low_posts = extrude(low_post_plan, 2.3 mm)
+  // Słupek ramienia płyty i uchwytu aparatów
+  sketch cam_post_plan on xz(-1.05 mm) { a = circle(d: 3.4 mm, center: [-3.6 mm, 151.9 mm]) }
+  cam_post = extrude(cam_post_plan, 5 mm)
+  cam_hole = hole(cam_post.back, at: [3.6 mm, 151.9 mm], d: 1.1 mm, depth: 2.6 mm)
+  post_holes = hole(posts.back, at: [[-27 mm, 141.3 mm], [-24.3 mm, 101.1 mm], [-31.7 mm, 140.5 mm]], d: 1.1 mm, depth: 2.6 mm)
+  low_post_holes = hole(low_posts.back, at: [[31.5 mm, 8 mm], [-31.5 mm, 8 mm]], d: 1.1 mm, depth: 2.2 mm)
+  // Boczne śruby klapki: gwint M1,2 prosto w aluminium
+  sketch pocket_plan on xz(-4.85 mm) {
+    p0 = rect(0.6 mm, 4.7 mm, center: [-37.7 mm, 36 mm])
+    p1 = rect(0.6 mm, 4.7 mm, center: [-37.7 mm, 62 mm])
+    p2 = rect(0.6 mm, 4.7 mm, center: [-37.7 mm, 90 mm])
+    p3 = rect(0.6 mm, 4.7 mm, center: [-37.7 mm, 120 mm])
+    p4 = rect(0.6 mm, 4.7 mm, center: [37.7 mm, 36 mm])
+    p5 = rect(0.6 mm, 4.7 mm, center: [37.7 mm, 62 mm])
+    p6 = rect(0.6 mm, 4.7 mm, center: [37.7 mm, 90 mm])
+    p7 = rect(0.6 mm, 4.7 mm, center: [37.7 mm, 120 mm])
+  }
+  pockets = cut(pocket_plan, depth: 0.8 mm)
+  sketch lobe_plan on xz(-4.85 mm) {
+    p0 = rect(1.4 mm, 4.7 mm, center: [-37.0 mm, 36 mm])
+    p1 = rect(1.4 mm, 4.7 mm, center: [-37.0 mm, 62 mm])
+    p2 = rect(1.4 mm, 4.7 mm, center: [-37.0 mm, 90 mm])
+    p3 = rect(1.4 mm, 4.7 mm, center: [-37.0 mm, 120 mm])
+    p4 = rect(1.4 mm, 4.7 mm, center: [37.0 mm, 36 mm])
+    p5 = rect(1.4 mm, 4.7 mm, center: [37.0 mm, 62 mm])
+    p6 = rect(1.4 mm, 4.7 mm, center: [37.0 mm, 90 mm])
+    p7 = rect(1.4 mm, 4.7 mm, center: [37.0 mm, 120 mm])
+  }
+  lobes = extrude(lobe_plan, 2.1 mm)
+  side_taps = hole(lobes.back, at: [[37.2 mm, 36 mm], [37.2 mm, 62 mm], [37.2 mm, 90 mm], [37.2 mm, 120 mm], [-37.2 mm, 36 mm], [-37.2 mm, 62 mm], [-37.2 mm, 90 mm], [-37.2 mm, 120 mm]], d: 0.95 mm, depth: 1.9 mm)
+  // Szczelina na taśmę ekranu
+  sketch ribbon_plan on bay.floor { slit = rect(15 mm, 1 mm, center: [-5 mm, 104.5 mm], corner: 0.49 mm) }
+  ribbon_slit = cut(ribbon_plan, depth: 1 mm)
+  // Wycięcie na paznokieć do podważenia klapki
+  sketch nail_plan on xz(-4.7 mm) { a = rect(12 mm, 2.95 mm, center: [-17 mm, 0.475 mm], corner: 0.8 mm) }
+  nail = cut(nail_plan, depth: 2 mm)
+  // Otwór suwaka mikrofonów i aparatów
+  sketch slider_plan on body.left { a = slot(from: [0 mm, 105.9 mm], to: [0 mm, 112.1 mm], width: 2.4 mm) }
+  slider_slot = cut(slider_plan, depth: 4 mm)
+  // Miejsca śrub
+  frame z1 = place(origin: [32.6 mm, 4.4 mm, 157.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame z2 = place(origin: [35.6 mm, 4.4 mm, 157.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c1 = place(origin: [34.75 mm, 5.7 mm, 150.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c2 = place(origin: [-35.6 mm, 5.7 mm, 150.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c3 = place(origin: [33.8 mm, 5.7 mm, 4.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c4 = place(origin: [-33.8 mm, 5.7 mm, 4.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c5 = place(origin: [1.5 mm, 5.7 mm, 162.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c6 = place(origin: [0 mm, 5.7 mm, 5.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c7 = place(origin: [-33.5 mm, 5.7 mm, 162 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c8 = place(origin: [33.5 mm, 5.7 mm, 162 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c9 = place(origin: [-37.2 mm, 5.7 mm, 36 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c10 = place(origin: [-37.2 mm, 5.7 mm, 62 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c11 = place(origin: [-37.2 mm, 5.7 mm, 90 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c12 = place(origin: [-37.2 mm, 5.7 mm, 120 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c13 = place(origin: [37.2 mm, 5.7 mm, 36 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c14 = place(origin: [37.2 mm, 5.7 mm, 62 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c15 = place(origin: [37.2 mm, 5.7 mm, 90 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c16 = place(origin: [37.2 mm, 5.7 mm, 120 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c17 = place(origin: [27 mm, 5.7 mm, 141.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame c18 = place(origin: [24.3 mm, 5.7 mm, 101.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame n1 = place(origin: [34.75 mm, 4.85 mm, 150.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame n2 = place(origin: [-35.6 mm, 4.85 mm, 150.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame n3 = place(origin: [33.8 mm, 4.85 mm, 4.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame n4 = place(origin: [-33.8 mm, 4.85 mm, 4.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame n5 = place(origin: [1.5 mm, 4.85 mm, 162.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame n6 = place(origin: [0 mm, 4.85 mm, 5.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame n7 = place(origin: [-33.5 mm, 4.85 mm, 162 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame n8 = place(origin: [33.5 mm, 4.85 mm, 162 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame d1 = place(origin: [27 mm, 1.85 mm, 141.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame d2 = place(origin: [24.3 mm, 1.85 mm, 101.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame s1 = place(origin: [31.7 mm, 1.85 mm, 140.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame s2 = place(origin: [-31.5 mm, -0.9 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame s3 = place(origin: [31.5 mm, -0.9 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame s4 = place(origin: [-3.6 mm, 2.15 mm, 151.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

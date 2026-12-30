@@ -1,0 +1,19 @@
+partdown 3
+part "Taśma przycisków" {
+  material "Polyimide flex" (density: 1900 kg/m3)
+  color "#d08a2e"
+  bought
+  // rough: przełączniki i czytnik palca jako proste bryły
+  sketch side_plan on xz(-1.250 mm) { a = rect(0.250 mm, 40.000 mm, center: [36.875 mm, 119.000 mm]) }
+  side = extrude(side_plan, 2.500 mm)
+  sketch tail_plan on xz(-1.050 mm) { a = rect(4.000 mm, 3.000 mm, center: [35.000 mm, 135.000 mm]) }
+  tail = extrude(tail_plan, 0.150 mm)
+  sketch power_plan on xz(-0.850 mm) { a = rect(0.950 mm, 6.000 mm, center: [37.475 mm, 104.000 mm]) }
+  power = extrude(power_plan, 1.700 mm)
+  sketch up_plan on xz(-0.850 mm) { a = rect(0.950 mm, 5.000 mm, center: [37.475 mm, 132.500 mm]) }
+  up = extrude(up_plan, 1.700 mm)
+  sketch down_plan on xz(-0.850 mm) { a = rect(0.950 mm, 5.000 mm, center: [37.475 mm, 123.500 mm]) }
+  down = extrude(down_plan, 1.700 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

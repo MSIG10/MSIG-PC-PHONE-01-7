@@ -1,0 +1,12 @@
+partdown 3
+part "Wyłącznik mikrofonów i aparatów" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2b3033"
+  mass 0.4 g
+  bought
+  // rough: dwutorowy przełącznik suwakowy pod płytą, odcina zasilanie mikrofonów i aparatów, dobór po stronie elektronika
+  sketch body_plan on xz(-0.950 mm) { a = rect(3.400 mm, 12.000 mm, center: [-35.200 mm, 109.000 mm]) }
+  body = extrude(body_plan, 3.050 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

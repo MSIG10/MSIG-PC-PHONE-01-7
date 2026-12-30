@@ -1,0 +1,59 @@
+pojemność cieplna 320.0 J/K
+== opór ogniwa 25 mΩ, otoczenie 25 °C
+  teraz: 40 W, BQ25798 na górze                  {0.5: 29, 0.8: 46, 'pelna': 63, 'szczyt': 44, 'pelna_moc_min': 9, 'bat_max': 42.7, 'uklad_max': 43.2, 'straty_max': 4.7}
+  teraz, ale układ na dole                       {0.5: 29, 0.8: 50, 'pelna': 69, 'szczyt': 39, 'pelna_moc_min': 0, 'bat_max': 43.5, 'uklad_max': 46.1, 'straty_max': 4.4}
+  szeregowo 60 W, BQ25980 na górze               {0.5: 19, 0.8: 31, 'pelna': 46, 'szczyt': 60, 'pelna_moc_min': 31, 'bat_max': 40.8, 'uklad_max': 41.0, 'straty_max': 5.4}
+  szeregowo 60 W, BQ25980 na dole                {0.5: 19, 0.8: 31, 'pelna': 47, 'szczyt': 60, 'pelna_moc_min': 21, 'bat_max': 43.2, 'uklad_max': 44.8, 'straty_max': 5.6}
+  równolegle 60 W, 2x układ 4:1 na górze         {0.5: 19, 0.8: 32, 'pelna': 48, 'szczyt': 60, 'pelna_moc_min': 22, 'bat_max': 43.3, 'uklad_max': 43.5, 'straty_max': 6.7}
+  równolegle 60 W, 2x układ 4:1 na dole          {0.5: 20, 0.8: 36, 'pelna': 53, 'szczyt': 60, 'pelna_moc_min': 9, 'bat_max': 43.5, 'uklad_max': 46.0, 'straty_max': 7.0}
+  zasilacz PPS 65 W (3,25 A): 50 W, na górze     {0.5: 22, 0.8: 37, 'pelna': 53, 'szczyt': 50, 'pelna_moc_min': 35, 'bat_max': 37.5, 'uklad_max': 37.6, 'straty_max': 3.8}
+  zasilacz PPS 45 W (3 A)                        {0.5: 25, 0.8: 42, 'pelna': 59, 'szczyt': 43, 'pelna_moc_min': 47, 'bat_max': 35.3, 'uklad_max': 35.4, 'straty_max': 3.2}
+== opór ogniwa 25 mΩ, otoczenie 30 °C
+  teraz: 40 W, BQ25798 na górze                  {0.5: 30, 0.8: 52, 'pelna': 73, 'szczyt': 39, 'pelna_moc_min': 0, 'bat_max': 43.6, 'uklad_max': 44.0, 'straty_max': 4.3}
+  teraz, ale układ na dole                       {0.5: 36, 0.8: 64, 'pelna': 88, 'szczyt': 38, 'pelna_moc_min': 0, 'bat_max': 43.8, 'uklad_max': 46.0, 'straty_max': 4.2}
+  szeregowo 60 W, BQ25980 na górze               {0.5: 19, 0.8: 33, 'pelna': 49, 'szczyt': 60, 'pelna_moc_min': 16, 'bat_max': 43.4, 'uklad_max': 43.5, 'straty_max': 5.4}
+  szeregowo 60 W, BQ25980 na dole                {0.5: 20, 0.8: 37, 'pelna': 54, 'szczyt': 60, 'pelna_moc_min': 8, 'bat_max': 43.5, 'uklad_max': 44.9, 'straty_max': 5.6}
+  równolegle 60 W, 2x układ 4:1 na górze         {0.5: 21, 0.8: 38, 'pelna': 56, 'szczyt': 60, 'pelna_moc_min': 10, 'bat_max': 43.7, 'uklad_max': 43.8, 'straty_max': 6.7}
+  równolegle 60 W, 2x układ 4:1 na dole          {0.5: 25, 0.8: 46, 'pelna': 65, 'szczyt': 60, 'pelna_moc_min': 3, 'bat_max': 43.9, 'uklad_max': 46.0, 'straty_max': 7.0}
+  zasilacz PPS 65 W (3,25 A): 50 W, na górze     {0.5: 22, 0.8: 37, 'pelna': 53, 'szczyt': 50, 'pelna_moc_min': 35, 'bat_max': 42.5, 'uklad_max': 42.6, 'straty_max': 3.8}
+  zasilacz PPS 45 W (3 A)                        {0.5: 25, 0.8: 42, 'pelna': 59, 'szczyt': 43, 'pelna_moc_min': 47, 'bat_max': 40.3, 'uklad_max': 40.4, 'straty_max': 3.2}
+== opór ogniwa 42 mΩ, otoczenie 25 °C
+  teraz: 40 W, BQ25798 na górze                  {0.5: 29, 0.8: 48, 'pelna': 74, 'szczyt': 42, 'pelna_moc_min': 0, 'bat_max': 43.3, 'uklad_max': 43.8, 'straty_max': 5.4}
+  teraz, ale układ na dole                       {0.5: 31, 0.8: 55, 'pelna': 82, 'szczyt': 39, 'pelna_moc_min': 0, 'bat_max': 43.6, 'uklad_max': 46.0, 'straty_max': 5.2}
+  szeregowo 60 W, BQ25980 na górze               {0.5: 19, 0.8: 33, 'pelna': 58, 'szczyt': 60, 'pelna_moc_min': 20, 'bat_max': 43.3, 'uklad_max': 43.3, 'straty_max': 7.6}
+  szeregowo 60 W, BQ25980 na dole                {0.5: 20, 0.8: 36, 'pelna': 61, 'szczyt': 60, 'pelna_moc_min': 12, 'bat_max': 43.4, 'uklad_max': 44.8, 'straty_max': 7.8}
+  równolegle 60 W, 2x układ 4:1 na górze         {0.5: 20, 0.8: 36, 'pelna': 62, 'szczyt': 60, 'pelna_moc_min': 14, 'bat_max': 43.5, 'uklad_max': 43.7, 'straty_max': 8.8}
+  równolegle 60 W, 2x układ 4:1 na dole          {0.5: 23, 0.8: 42, 'pelna': 68, 'szczyt': 60, 'pelna_moc_min': 7, 'bat_max': 43.7, 'uklad_max': 45.9, 'straty_max': 9.2}
+  zasilacz PPS 65 W (3,25 A): 50 W, na górze     {0.5: 23, 0.8: 38, 'pelna': 62, 'szczyt': 50, 'pelna_moc_min': 35, 'bat_max': 40.9, 'uklad_max': 41.0, 'straty_max': 5.2}
+  zasilacz PPS 45 W (3 A)                        {0.5: 26, 0.8: 43, 'pelna': 68, 'szczyt': 43, 'pelna_moc_min': 45, 'bat_max': 38.1, 'uklad_max': 38.1, 'straty_max': 4.4}
+== opór ogniwa 42 mΩ, otoczenie 30 °C
+  teraz: 40 W, BQ25798 na górze                  {0.5: 33, 0.8: 58, 'pelna': 87, 'szczyt': 39, 'pelna_moc_min': 0, 'bat_max': 43.7, 'uklad_max': 44.1, 'straty_max': 5.2}
+  teraz, ale układ na dole                       {0.5: 40, 0.8: 71, 'pelna': 101, 'szczyt': 38, 'pelna_moc_min': 0, 'bat_max': 43.9, 'uklad_max': 46.0, 'straty_max': 5.1}
+  szeregowo 60 W, BQ25980 na górze               {0.5: 22, 0.8: 39, 'pelna': 64, 'szczyt': 60, 'pelna_moc_min': 10, 'bat_max': 43.6, 'uklad_max': 43.7, 'straty_max': 7.6}
+  szeregowo 60 W, BQ25980 na dole                {0.5: 24, 0.8: 43, 'pelna': 69, 'szczyt': 60, 'pelna_moc_min': 6, 'bat_max': 43.7, 'uklad_max': 44.8, 'straty_max': 7.8}
+  równolegle 60 W, 2x układ 4:1 na górze         {0.5: 25, 0.8: 46, 'pelna': 72, 'szczyt': 60, 'pelna_moc_min': 8, 'bat_max': 43.8, 'uklad_max': 44.0, 'straty_max': 8.8}
+  równolegle 60 W, 2x układ 4:1 na dole          {0.5: 30, 0.8: 53, 'pelna': 80, 'szczyt': 60, 'pelna_moc_min': 3, 'bat_max': 44.0, 'uklad_max': 45.9, 'straty_max': 9.2}
+  zasilacz PPS 65 W (3,25 A): 50 W, na górze     {0.5: 23, 0.8: 41, 'pelna': 66, 'szczyt': 50, 'pelna_moc_min': 17, 'bat_max': 43.4, 'uklad_max': 43.4, 'straty_max': 5.2}
+  zasilacz PPS 45 W (3 A)                        {0.5: 26, 0.8: 43, 'pelna': 68, 'szczyt': 43, 'pelna_moc_min': 45, 'bat_max': 43.0, 'uklad_max': 43.1, 'straty_max': 4.4}
+== opór ogniwa 60 mΩ, otoczenie 25 °C
+  teraz: 40 W, BQ25798 na górze                  {0.5: 30, 0.8: 52, 'pelna': 87, 'szczyt': 41, 'pelna_moc_min': 0, 'bat_max': 43.5, 'uklad_max': 43.8, 'straty_max': 6.2}
+  teraz, ale układ na dole                       {0.5: 34, 0.8: 60, 'pelna': 96, 'szczyt': 40, 'pelna_moc_min': 0, 'bat_max': 43.7, 'uklad_max': 46.0, 'straty_max': 6.1}
+  szeregowo 60 W, BQ25980 na górze               {0.5: 21, 0.8: 38, 'pelna': 73, 'szczyt': 60, 'pelna_moc_min': 13, 'bat_max': 43.5, 'uklad_max': 43.3, 'straty_max': 9.9}
+  szeregowo 60 W, BQ25980 na dole                {0.5: 23, 0.8: 41, 'pelna': 76, 'szczyt': 60, 'pelna_moc_min': 9, 'bat_max': 43.6, 'uklad_max': 44.7, 'straty_max': 10.1}
+  równolegle 60 W, 2x układ 4:1 na górze         {0.5: 23, 0.8: 42, 'pelna': 77, 'szczyt': 60, 'pelna_moc_min': 11, 'bat_max': 43.7, 'uklad_max': 43.8, 'straty_max': 11.1}
+  równolegle 60 W, 2x układ 4:1 na dole          {0.5: 26, 0.8: 48, 'pelna': 83, 'szczyt': 60, 'pelna_moc_min': 6, 'bat_max': 43.8, 'uklad_max': 45.8, 'straty_max': 11.5}
+  zasilacz PPS 65 W (3,25 A): 50 W, na górze     {0.5: 23, 0.8: 40, 'pelna': 75, 'szczyt': 50, 'pelna_moc_min': 24, 'bat_max': 43.2, 'uklad_max': 43.0, 'straty_max': 6.7}
+  zasilacz PPS 45 W (3 A)                        {0.5: 26, 0.8: 44, 'pelna': 79, 'szczyt': 43, 'pelna_moc_min': 42, 'bat_max': 40.9, 'uklad_max': 40.8, 'straty_max': 5.7}
+== opór ogniwa 60 mΩ, otoczenie 30 °C
+  teraz: 40 W, BQ25798 na górze                  {0.5: 36, 0.8: 64, 'pelna': 102, 'szczyt': 40, 'pelna_moc_min': 0, 'bat_max': 43.8, 'uklad_max': 44.1, 'straty_max': 6.1}
+  teraz, ale układ na dole                       {0.5: 44, 0.8: 77, 'pelna': 116, 'szczyt': 38, 'pelna_moc_min': 0, 'bat_max': 44.0, 'uklad_max': 46.0, 'straty_max': 6.0}
+  szeregowo 60 W, BQ25980 na górze               {0.5: 26, 0.8: 46, 'pelna': 81, 'szczyt': 60, 'pelna_moc_min': 8, 'bat_max': 43.8, 'uklad_max': 43.7, 'straty_max': 9.9}
+  szeregowo 60 W, BQ25980 na dole                {0.5: 28, 0.8: 50, 'pelna': 85, 'szczyt': 60, 'pelna_moc_min': 4, 'bat_max': 43.8, 'uklad_max': 44.8, 'straty_max': 10.1}
+  równolegle 60 W, 2x układ 4:1 na górze         {0.5: 29, 0.8: 52, 'pelna': 88, 'szczyt': 60, 'pelna_moc_min': 7, 'bat_max': 43.9, 'uklad_max': 44.1, 'straty_max': 11.1}
+  równolegle 60 W, 2x układ 4:1 na dole          {0.5: 34, 0.8: 60, 'pelna': 96, 'szczyt': 60, 'pelna_moc_min': 3, 'bat_max': 44.0, 'uklad_max': 45.9, 'straty_max': 11.5}
+  zasilacz PPS 65 W (3,25 A): 50 W, na górze     {0.5: 26, 0.8: 46, 'pelna': 82, 'szczyt': 50, 'pelna_moc_min': 12, 'bat_max': 43.5, 'uklad_max': 43.5, 'straty_max': 6.7}
+  zasilacz PPS 45 W (3 A)                        {0.5: 27, 0.8: 48, 'pelna': 83, 'szczyt': 43, 'pelna_moc_min': 20, 'bat_max': 43.3, 'uklad_max': 43.3, 'straty_max': 5.7}
+== praca procesora 4 W, otoczenie 25 °C, 42 mΩ
+  teraz                                          {0.5: 123, 'pelna': 240, 'szczyt': 38, 'pelna_moc_min': 0, 'bat_max': 44.8, 'uklad_max': 45.1, 'straty_max': 5.1}
+  BQ25980 na górze                               {0.5: 42, 0.8: 92, 'pelna': 142, 'szczyt': 60, 'pelna_moc_min': 8, 'bat_max': 44.5, 'uklad_max': 44.7, 'straty_max': 7.6}
+  BQ25980 na dole                                {0.5: 40, 0.8: 86, 'pelna': 136, 'szczyt': 60, 'pelna_moc_min': 7, 'bat_max': 44.6, 'uklad_max': 44.7, 'straty_max': 7.6}

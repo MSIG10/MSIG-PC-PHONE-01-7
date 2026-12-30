@@ -1,0 +1,80 @@
+Akcesoria do telefonu-PC, wersja próbna do wydruku (30.12.2026, szkło hartowane na ekran)
+
+etui.stl               etui z osłoniętym dołem, 83,2 x 171,2 x 16,6 mm
+                       (83,8 mm na przyciskach głośności)
+korpus-podstawki.stl   podstawka do ładowania bezprzewodowego, 84 x 138 x 107 mm
+zaslepka-gniazda.stl   zaślepka nad płytką USB-C w podstawce
+wkladka-podstawki.stl  wkładka na haczyki, tylko do telefonu BEZ etui
+korpus-doku.stl        dok do monitora, 124 x 148 x 190 mm (z nóżkami 201 mm)
+dno-doku.stl           dno doku z kołnierzem i osłoną wentylatora, 4 śruby M3
+docisk-wtyczki.stl     mały uchwyt, trzyma wtyczkę USB-C doku od środka, 47 x 12 x 8 mm
+radiator-doku.step     radiator za procesorem, aluminium, do frezowania (nie do druku)
+wkladka-doku.stl       wkładka na półkę doku, tylko do telefonu BEZ etui
+szklo-hartowane.dxf    obrys szkła dla dostawcy, ciąć tylko warstwę CIECIE
+szklo-hartowane.step   szkło 0,33 mm ze szlifem krawędzi (nie do druku)
+szklo-probne.stl       atrapa szkła 0,6 mm z PETG, do sprawdzenia pasowania
+ramka-do-szkla.stl     ramka do równego naklejenia szkła, PETG lub PLA
+
+SZKŁO HARTOWANE NA EKRAN
+Szkło 76 x 163 mm, rogi 6 mm, grubość 0,33 mm, tolerancja +0 / -0,2 mm.
+Klej na całej powierzchni, do 0,25 mm. Bez otworu na aparat i bez czarnego
+nadruku. Szkło jest symetryczne, więc nie ma góry ani dołu.
+Od etui dzieli je 0,7 mm z każdej strony, a krawędź etui wystaje nad nie
+ok. 0,7 mm. Etui, dok i podstawka zostają bez zmian.
+Naklejanie: zdejmij etui, wyczyść ekran, załóż ramkę na telefon od przodu,
+odklej folię, opuść szkło w ramkę, dociśnij od środka i zdejmij ramkę.
+Najpierw wydrukuj ramkę i atrapę. Szkło zamów, gdy atrapa pasuje.
+Zamówienie: szkło glinokrzemianowe hartowane chemicznie, 9H w skali
+ołówkowej, warstwa przeciw odciskom palców, krawędź 2.5D.
+Szkło ma być zwykłe, przezroczyste. Nie zamawiaj szkła prywatyzującego,
+z filtrem światła ani z nadrukiem u góry, bo pod ekranem jest czujnik światła
+i zbliżenia. Po naklejeniu szkła czujnik trzeba skalibrować.
+Zrób zdjęcie przednim aparatem przed naklejeniem i po nim. Jeśli będzie
+wyraźnie gorsze, zamów wersję z otworem 7 mm, środek 8 mm od górnej krawędzi.
+
+CO SIĘ ZMIENIŁO
+Doszło szkło na ekran, atrapa do druku i ramka do naklejania (30.12.2026).
+Dok (30.12.2026): stary wylot dławił wentylator. Wentylator ma teraz 80 mm
+zamiast 60 mm i kręci się wolniej. Tunel za telefonem ma 73 x 18 mm, a wylot
+73 x 24 mm (było 60 x 8 mm). Starsze pliki korpusu i dna doku nie pasują do
+nowego wentylatora i ciężarków. Doszły gniazdo na radiator za procesorem
+i podpora pośrodku tunelu. Belka pod telefonem sięga do podstawy i zakrywa
+wtyczkę USB-C. Dno jest bez zmian. Etui, podstawka i wkładki są bez zmian.
+Etui ma cieńsze boki (1,5 mm zamiast 2,2 mm) i mniejsze rogi (ok. 3,5 mm
+zamiast 5,5 mm). Dół jest zasłonięty na całej długości ścianką 2,5 mm.
+Podstawka i dok są dopasowane do nowego etui, więc starsze pliki nie pasują.
+
+MATERIAŁ
+Etui: elastyczne TPU o twardości 90A lub 95A. Bardziej miękkie 85A gorzej
+chroni przy upadku na bok i na róg. Podstawka, dok i wkładki: PETG.
+Podpory są potrzebne pod oparciem i pod półką podstawki oraz doku.
+
+DO DOŁOŻENIA
+Etui: pierścień magnesów Qi2 46-54 mm, grubość 0,5 mm, wklejany od środka.
+Biegunowość magnesów sprawdź na ładowarce przed wklejeniem.
+Podstawka: ładowarka Qi2, mała płytka z gniazdem USB-C, stal 64 x 88 x 8 mm.
+Dok: wentylator 80 x 80 x 25 mm na 5 V z regulacją obrotów (np. Noctua NF-A8
+5V PWM), 4 śruby M4 x 40 z nakrętkami, płytka huba, 2 kawałki stali
+16 x 73 x 33 mm, 4 nóżki o średnicy 14 mm i wysokości 12 mm.
+Radiator: frezowany z pliku STEP albo gotowy do 68 x 50 x 15 mm przyklejony
+klejem termicznym do płytki aluminiowej 80,8 x 50 x 2,5 mm. Do tego 4 wkręty
+M2 x 6 z łbem stożkowym i podkładka termiczna 71 x 48 x 0,5 mm na wierzch.
+Podkładka ma wystawać ok. 0,2 mm nad boki tunelu, żeby dotykała plecków.
+Nóżki są konieczne, bo powietrze wchodzi od spodu.
+Wtyczkę USB-C włóż od środka i przykręć dociskiem na 2 wkręty M3 x 12.
+Pod dociskiem zaciśnij na przewodzie opaskę, żeby telefon nie wyciągał wtyczki.
+Przewód prowadź przed wentylatorem, nad prawym ciężarkiem i przez okno
+w ściance. Do wymiany wtyczki odkręć dno z wentylatorem, a potem docisk.
+W wycięciu z przodu zmieści się krótka albo kątowa wtyczka do drugiego portu. Kratka pod lejem ma zostać, chroni palce.
+Bez ciężarków podstawka i dok mogą się przewracać przy dotykaniu ekranu.
+
+UWAGI
+Otwory na USB-C w etui mają 13,2 x 7,4 mm. Powinny się w nich zmieścić
+wtyczki o obudowie do 12,8 x 6,9 mm, także dwie naraz. Grubsze nie wejdą.
+Telefon bez etui stawiaj w podstawce i w doku tylko z wkładką.
+Etui jest zrobione pod telefon z klapką 0,55 mm. Klapka z plików do druku
+próbnego jest grubsza o 0,45 mm, więc na próbnym wydruku etui będzie ciasne.
+Wtyczka w doku powinna mieć luz około 0,5 mm w obie strony.
+Wymiary ładowarki Qi2 i płytki huba są założone. Sprawdź je przed drukiem.
+Przed drukiem i użyciem projekt powinien sprawdzić konstruktor, a część
+z prądem elektronik. Odporność na upadki to szacunki, nic nie było testowane.

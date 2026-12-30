@@ -1,0 +1,11 @@
+partdown 3
+part "Złącze taśmy aparatów" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2b3033"
+  bought
+  // rough: gabaryt założony, około 50 styków co 0,35 mm
+  sketch body_plan on xz(-1.050 mm) { a = rect(9.600 mm, 2.400 mm, center: [3.200 mm, 148.200 mm]) }
+  body = extrude(body_plan, 0.700 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

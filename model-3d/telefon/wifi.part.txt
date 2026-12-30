@@ -1,0 +1,12 @@
+partdown 3
+part "Wi-Fi 7 i Bluetooth" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#4f7f9c"
+  mass 1 g
+  bought
+  // rough: moduł Intel BE201 do wlutowania, 12 x 16 x 1,7 mm
+  sketch body_plan on xz(-1.050 mm) { a = rect(16.000 mm, 12.000 mm, center: [-18.700 mm, 105.400 mm]) }
+  body = extrude(body_plan, 1.700 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

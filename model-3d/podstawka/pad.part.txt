@@ -1,0 +1,16 @@
+partdown 3
+part "Wkładka do telefonu bez etui" {
+  material "PETG"
+  color "#b7a78f"
+  made by print(process: "FDM")
+  // Nasuwana od przodu na oba haczyki, podnosi goły telefon o grubość dolnej ścianki etui
+  sketch cap_plan on xy(-6 mm) { a = rect(8.3 mm, 13.6 mm, center: [-29.7 mm, -0.8 mm], corner: 1 mm)
+    b = rect(8.3 mm, 13.6 mm, center: [29.7 mm, -0.8 mm], corner: 1 mm) }
+  caps = extrude(cap_plan, 5.85 mm)
+  sketch slot_plan on xy(-2.75 mm) { a = rect(5.1 mm, 14 mm, center: [-29.7 mm, 1 mm])
+    b = rect(5.1 mm, 14 mm, center: [29.7 mm, 1 mm]) }
+  slots = cut(slot_plan, depth: 4 mm)
+  sketch bridge_plan on xy(-2.9 mm) { a = rect(53 mm, 2 mm, center: [0, 5 mm]) }
+  bridge = extrude(bridge_plan, 2.75 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

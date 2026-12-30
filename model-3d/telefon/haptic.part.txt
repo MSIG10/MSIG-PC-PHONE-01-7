@@ -1,0 +1,13 @@
+partdown 3
+part "Silnik wibracji" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#9aa3a8"
+  mass 3 g
+  bought
+  // rough: typowy gabaryt modułu
+  // Bryła podzespołu
+  sketch plan on xz(-3.1 mm) { outline = rect(9.00 mm, 9.00 mm, center: [-23.50 mm, 8.10 mm], corner: 1 mm) }
+  body = extrude(plan, 4.00 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

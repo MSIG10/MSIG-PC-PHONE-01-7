@@ -1,0 +1,13 @@
+partdown 3
+part "Aparat przedni" {
+  material "Camera module" (density: 2400 kg/m3)
+  color "#3b4246"
+  bought
+  sketch plan on xz(1.05 mm) { box = rect(6 mm, 6 mm, center: [0, 157 mm]) }
+  box = extrude(plan, 2.6 mm)
+  sketch lens_plan on box.front { lens = circle(d: 3.6 mm, center: [0, 157 mm]) }
+  lens = extrude(lens_plan, 0.8 mm)
+  color lens.front "#4d7fa8"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

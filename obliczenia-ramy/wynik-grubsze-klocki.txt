@@ -1,0 +1,14 @@
+wz 0.6 178782 [70467 32390] V tworzywa 2620.0 V al 22300.0
+wz | zginanie 250 N, ugięcie 0.23 mm: aluminium: vM 67 (max 84), rozc. 48 @[39.  6. 96.] ; tworzywo: vM 6 (max 6), rozc. 3 @[-36.  -4. 148.]
+wz | róg dolny: sztywność 6470 N/mm, siła przy 1 m = 6590 N
+wz | róg dolny na 1 kN: aluminium: vM 62 (max 82), rozc. 45 @[-11.   5.   2.] ; tworzywo: vM 24 (max 30), rozc. 19 @[ 37.   4. 146.]
+wz | róg górny: sztywność 4301 N/mm, siła przy 1 m = 5373 N
+wz | róg górny na 1 kN: aluminium: vM 60 (max 75), rozc. 39 @[ 38.   5. 123.] ; tworzywo: vM 22 (max 27), rozc. 17 @[-37.   4.  14.]
+wz | krawędź boczna: sztywność 21101 N/mm, siła przy 1 m = 11901 N
+wz | krawędź boczna na 1 kN: aluminium: vM 75 (max 90), rozc. 15 @[32. -4. 84.] ; tworzywo: vM 5 (max 8), rozc. 5 @[ 37.   4. 146.]
+wz | lewa krawędź: sztywność 27387 N/mm, siła przy 1 m = 13558 N
+wz | lewa krawędź na 1 kN: aluminium: vM 73 (max 85), rozc. 13 @[-32.  -4. 108.] ; tworzywo: vM 2 (max 4), rozc. 2 @[-37.   2. 146.]
+wz | róg dolny lewy: sztywność 6310 N/mm, siła przy 1 m = 6508 N
+wz | róg dolny lewy na 1 kN: aluminium: vM 62 (max 88), rozc. 48 @[-12.   4.   0.] ; tworzywo: vM 26 (max 31), rozc. 18 @[ 37.   4. 146.]
+wz | krawędź dolna: sztywność 27140 N/mm, siła przy 1 m = 13497 N
+wz | krawędź dolna na 1 kN: aluminium: vM 70 (max 85), rozc. 11 @[-1. -4.  8.] ; tworzywo: vM 22 (max 28), rozc. 10 @[ 6. -4.  4.]

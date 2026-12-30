@@ -1,0 +1,15 @@
+partdown 3
+part "Taśma ekranu" {
+  material "Polyimide flex" (density: 1900 kg/m3)
+  color "#d08a2e"
+  bought
+  // rough: liczba żył i złącze zależą od panelu
+  sketch socket_plan on xz(-1.050 mm) { a = rect(14.000 mm, 3.000 mm, center: [5.000 mm, 107.900 mm]) }
+  socket = extrude(socket_plan, 1.000 mm)
+  sketch run_plan on xz(-0.050 mm) { a = rect(14.000 mm, 5.000 mm, center: [5.000 mm, 106.900 mm]) }
+  run = extrude(run_plan, 0.200 mm)
+  sketch drop_plan on xz(0.000 mm) { a = rect(14.000 mm, 0.200 mm, center: [5.000 mm, 104.500 mm]) }
+  drop = extrude(drop_plan, 4.790 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

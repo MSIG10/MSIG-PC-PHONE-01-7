@@ -1,0 +1,19 @@
+partdown 3
+part "Docisk wtyczki USB-C" {
+  material "PETG"
+  color "#b7a78f"
+  made by print(process: "FDM")
+  // Od środka, dwa wkręty M3 x 12. Przejmuje nacisk przy wkładaniu telefonu, po odkręceniu wtyczka wychodzi w dół
+  sketch plan on xy(36.6 mm) { a = rect(47 mm, 12 mm, center: [0, -37.5 mm], corner: 2 mm) }
+  bar = extrude(plan, 4.3 mm)
+  frame f = place(origin: [7.5 mm, -37.02 mm, 43.424 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  sketch pads_plan on f { a = rect(12 mm, 6 mm, corner: 1 mm) }
+  pads = extrude(pads_plan, 4 mm, down: true)
+  // Rowek na przewód, otwarty do przodu
+  sketch notch_plan on xy(48 mm) { a = rect(5 mm, 12 mm, center: [7.5 mm, -41 mm]) }
+  notch = cut(notch_plan, depth: 12 mm)
+  sketch holes_plan on xy(41 mm) { a = circle(d: 3.4 mm, center: [-19.5 mm, -37.5 mm])
+    b = circle(d: 3.4 mm, center: [19.5 mm, -37.5 mm]) }
+  holes = cut(holes_plan, depth: 5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

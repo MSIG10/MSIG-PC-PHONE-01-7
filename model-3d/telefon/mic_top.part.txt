@@ -1,0 +1,11 @@
+partdown 3
+part "Mikrofon górny" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2b3033"
+  bought
+  // rough: mikrofon MEMS z gumowym kanałem
+  sketch body_plan on xz(-1.050 mm) { a = rect(3.000 mm, 2.600 mm, center: [6.500 mm, 163.100 mm]) }
+  body = extrude(body_plan, 2.050 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

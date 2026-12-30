@@ -1,0 +1,11 @@
+partdown 3
+part "TPM 2.0 Infineon SLB 9672" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#8a3f5c"
+  bought
+  // rough: zapasowy układ zabezpieczeń dla Windows 11, 5 x 5 x 0,6 mm z karty producenta
+  sketch u58_plan on xz(-1.050 mm) { a = rect(5.000 mm, 5.000 mm, center: [-6.500 mm, 140.000 mm]) }
+  u58 = extrude(u58_plan, 0.600 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

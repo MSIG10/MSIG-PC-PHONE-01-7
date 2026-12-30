@@ -1,0 +1,11 @@
+partdown 3
+part "Kit termiczny szybkiego ładowania" {
+  material "Silicone" (density: 2800 kg/m3)
+  color "#a9c4d6"
+  bought
+  // rough: kit nietwardniejący, co najmniej 6 W/mK, bez nacisku na układ
+  sketch pad_plan on xz(-4.900 mm) { a = rect(4.080 mm, 3.200 mm, center: [23.040 mm, 107.200 mm]) }
+  pad = extrude(pad_plan, 0.300 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Lampa LED" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#f4e6b8"
+  mass 0.1 g
+  bought
+  // rough: typowy gabaryt modułu
+  // Bryła podzespołu
+  sketch plan on xz(-6.1 mm) { outline = rect(3.40 mm, 3.40 mm, center: [9.00 mm, 157.50 mm], corner: 1.6 mm) }
+  body = extrude(plan, 1.90 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

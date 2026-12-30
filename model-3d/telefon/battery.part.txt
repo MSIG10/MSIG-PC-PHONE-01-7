@@ -1,0 +1,27 @@
+partdown 3
+part "Bateria 2 x 4800 mAh" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#7d8a92"
+  mass 130 g
+  bought
+  // rough: dwa dobrane ogniwa krzemowo-węglowe połączone szeregowo w jednym pakiecie na zamówienie, gęstość energii założona jak wcześniej
+  // Dwa ogniwa obok siebie, 1 mm przerwy
+  sketch plan on xz(-4.25 mm) { a = rect(35.5 mm, 78.4 mm, center: [-18.25 mm, 53.7 mm], corner: 2 mm)
+    b = rect(35.5 mm, 78.4 mm, center: [18.25 mm, 53.7 mm], corner: 2 mm) }
+  body = extrude(plan, 7.85 mm)
+  // Końcówki ogniw w ramce pod płytką zabezpieczenia
+  sketch end_plan on xz(-1.9 mm) { a = rect(35 mm, 4 mm, center: [-18.25 mm, 94.9 mm])
+    b = rect(35 mm, 4 mm, center: [18.25 mm, 94.9 mm]) }
+  ends = extrude(end_plan, 5.4 mm)
+  // Opis widoczny po zdjęciu obudowy
+  sketch label_plan on body.back {
+    a = text("4800", height: 7 mm, font: bold, at: [-18.25 mm, 53.5 mm], align: center)
+    a_unit = text("mAh", height: 5 mm, font: bold, at: [-18.25 mm, 45.5 mm], align: center)
+    b = text("4800", height: 7 mm, font: bold, at: [18.25 mm, 53.5 mm], align: center)
+    b_unit = text("mAh", height: 5 mm, font: bold, at: [18.25 mm, 45.5 mm], align: center)
+  }
+  words = cut(label_plan, depth: 0.05 mm)
+  color words.floor "#f0ebe0"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

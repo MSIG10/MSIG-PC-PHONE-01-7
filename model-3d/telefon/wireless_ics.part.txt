@@ -1,0 +1,15 @@
+partdown 3
+part "Układy ładowania indukcyjnego" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#8a5a2b"
+  bought
+  // rough: odbiornik i kondensatory
+  sketch u70_plan on xz(-2.350 mm) { a = rect(3.323 mm, 2.393 mm, center: [22.662 mm, 118.197 mm]) }
+  u70 = extrude(u70_plan, 0.500 mm)
+  sketch c70_plan on xz(-2.450 mm) { a = rect(5.000 mm, 2.000 mm, center: [28.500 mm, 118.000 mm]) }
+  c70 = extrude(c70_plan, 0.600 mm)
+  sketch c71_plan on xz(-2.650 mm) { a = rect(5.000 mm, 1.600 mm, center: [28.500 mm, 120.800 mm]) }
+  c71 = extrude(c71_plan, 0.800 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

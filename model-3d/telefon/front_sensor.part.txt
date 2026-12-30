@@ -1,0 +1,19 @@
+partdown 3
+part "Czujnik światła i zbliżenia" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2b3033"
+  mass 0.02 g
+  bought
+  // rough: gabaryt TMD3721 z karty producenta 4,65 x 1,86 x 0,9 mm, patrzy przez ekran OLED, rozmieszczenie okienek umowne
+  sketch plan on xz(3.4 mm) { a = rect(4.65 mm, 1.86 mm, center: [7.5 mm, 156.4 mm], corner: 0.15 mm) }
+  body = extrude(plan, 0.88 mm)
+  // Nadajnik podczerwieni i odbiornik
+  sketch emitter_plan on xz(4.28 mm) { a = circle(d: 0.8 mm, center: [5.9 mm, 156.4 mm]) }
+  emitter = extrude(emitter_plan, 0.02 mm)
+  sketch detector_plan on xz(4.28 mm) { a = rect(1.4 mm, 1 mm, center: [8.7 mm, 156.4 mm], corner: 0.2 mm) }
+  detector = extrude(detector_plan, 0.02 mm)
+  color emitter.end "#7a3f8c"
+  color detector.end "#4d7fa8"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

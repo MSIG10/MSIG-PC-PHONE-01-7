@@ -1,0 +1,15 @@
+partdown 3
+part "Wkładka do telefonu bez etui" {
+  material "PETG"
+  color "#b7a78f"
+  made by print(process: "FDM")
+  // Leży na półce, zastępuje dolną ściankę i plecki etui, więc wtyk trafia tak samo
+  sketch plan on xy(-2.75 mm) { a = rect(76 mm, 14 mm, center: [0, 0.05 mm], corner: 1.5 mm) - rect(13.4 mm, 8.2 mm, center: [7.5 mm, 0.5 mm], corner: 2 mm) - rect(13.4 mm, 12 mm, center: [-7.5 mm, -1.4 mm]) - rect(13.8 mm, 3.6 mm, center: [22.3 mm, 0], corner: 1.5 mm) - rect(6 mm, 3 mm, center: [-15.5 mm, 0]) }
+  plate = extrude(plan, 2.6 mm)
+  sketch lip_plan on xy(-2.75 mm) { a = rect(76 mm, 0.8 mm, center: [0, 6.7 mm]) }
+  lip = extrude(lip_plan, 10 mm)
+  sketch pin_plan on xy(-6.5 mm) { a = circle(d: 3.8 mm, center: [-34 mm, 0])
+    b = circle(d: 3.8 mm, center: [34 mm, 0]) }
+  pins = extrude(pin_plan, 4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

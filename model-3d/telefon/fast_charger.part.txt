@@ -1,0 +1,17 @@
+partdown 3
+part "Szybkie ładowanie do ok. 60 W" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#b0492f"
+  bought
+  // rough: BQ25980 z karty TI, kondensatory założone
+  sketch u25_plan on xz(-2.475 mm) { a = rect(4.080 mm, 3.200 mm, center: [23.040 mm, 107.200 mm]) }
+  u25 = extrude(u25_plan, 0.625 mm)
+  sketch c25_plan on xz(-3.100 mm) { a = rect(2.600 mm, 4.300 mm, center: [26.900 mm, 106.750 mm]) }
+  c25 = extrude(c25_plan, 1.250 mm)
+  sketch c26_plan on xz(-3.100 mm) { a = rect(2.600 mm, 4.300 mm, center: [29.900 mm, 106.750 mm]) }
+  c26 = extrude(c26_plan, 1.250 mm)
+  sketch c27_plan on xz(-3.100 mm) { a = rect(3.000 mm, 4.300 mm, center: [33.100 mm, 106.750 mm]) }
+  c27 = extrude(c27_plan, 1.250 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

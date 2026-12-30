@@ -1,0 +1,15 @@
+partdown 3
+part "Płyta główna w kształcie L" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2b4fa3"
+  mass 20 g
+  bought
+  // rough: obrys płyty bez ścieżek i drobnych elementów
+  // Ramię wypełnia miejsce obok aparatów, wcięcia omijają boczne śruby klapki
+  sketch plan on xz(-1.85 mm) { outline = polygon([[-36.5 mm, 98.0 mm], [36.5 mm, 98.0 mm], [36.5 mm, 117.35 mm], [35.95 mm, 117.35 mm], [35.95 mm, 122.65 mm], [36.5 mm, 122.65 mm], [36.5 mm, 145.2 mm], [11.5 mm, 145.2 mm], [11.5 mm, 160.3 mm], [-5.3 mm, 160.3 mm], [-5.3 mm, 145.2 mm], [-36.5 mm, 145.2 mm], [-36.5 mm, 122.65 mm], [-35.95 mm, 122.65 mm], [-35.95 mm, 117.35 mm], [-36.5 mm, 117.35 mm]]) }
+  body = extrude(plan, 0.8 mm)
+  // Otwory na śruby M1,4
+  screw_holes = hole(body.back, at: [[-27 mm, 141.3 mm], [-24.3 mm, 101.1 mm], [-31.7 mm, 140.5 mm], [3.6 mm, 151.9 mm]], d: 1.6 mm, depth: 2 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

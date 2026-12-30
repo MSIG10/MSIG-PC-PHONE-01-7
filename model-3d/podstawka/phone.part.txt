@@ -1,0 +1,23 @@
+partdown 3
+part "Telefon (makieta)" {
+  material "Phone" (density: 2350 kg/m3)
+  color "#b7a78f"
+  mass 316 g
+  bought
+  // Tylko obrys telefonu, żeby sprawdzić dopasowanie, ekran jest osobną częścią
+  sketch plan on xz(-6.2 mm) { outline = rect(80 mm, 167 mm, center: [0, 83.5 mm], corner: 8 mm) }
+  body = extrude(plan, 12.45 mm)
+  sketch seat_plan on xz(6.25 mm) { a = rect(77.4 mm, 164.4 mm, center: [0, 83.5 mm], corner: 6.7 mm) }
+  seat = cut(seat_plan, depth: 1.7 mm)
+  sketch cam_plan on xz(-8.4 mm) { a = slot(from: [-24 mm, 153 mm], to: [-12.25 mm, 153 mm], width: 20 mm) }
+  cam = extrude(cam_plan, 2.3 mm)
+  color cam "#c96f3b"
+  sketch key_plan on yz(39.9 mm) { a = slot(from: [0 mm, 97 mm], to: [0 mm, 111 mm], width: 3.2 mm)
+    b = slot(from: [0 mm, 118 mm], to: [0 mm, 138 mm], width: 3.2 mm) }
+  keys = extrude(key_plan, 0.6 mm)
+  color keys "#c96f3b"
+  sketch usb_plan on xy(14 mm) { a = slot(from: [4.6 mm, 0 mm], to: [10.4 mm, 0 mm], width: 3 mm)
+    b = slot(from: [-10.4 mm, 0 mm], to: [-4.6 mm, 0 mm], width: 3 mm) }
+  usb = cut(usb_plan, depth: 15 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

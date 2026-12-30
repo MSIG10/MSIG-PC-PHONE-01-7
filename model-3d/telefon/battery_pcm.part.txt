@@ -1,0 +1,18 @@
+partdown 3
+part "Płytka zabezpieczenia ogniw" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2b4fa3"
+  mass 1.5 g
+  bought
+  // rough: układ klasy BQ28Z610-R1 pilnuje obu ogniw i wyrównuje je, gabaryty założone
+  sketch board_plan on xz(-2.900 mm) { a = rect(70.400 mm, 3.600 mm, center: [0.000 mm, 94.900 mm]) }
+  board = extrude(board_plan, 1.000 mm)
+  sketch gauge_plan on xz(-3.900 mm) { a = rect(4.000 mm, 2.500 mm, center: [-18.000 mm, 94.850 mm]) }
+  gauge = extrude(gauge_plan, 1.000 mm)
+  sketch fet_a_plan on xz(-3.700 mm) { a = rect(3.300 mm, 3.200 mm, center: [-12.850 mm, 94.900 mm]) }
+  fet_a = extrude(fet_a_plan, 0.800 mm)
+  sketch fet_b_plan on xz(-3.700 mm) { a = rect(3.300 mm, 3.200 mm, center: [-9.050 mm, 94.900 mm]) }
+  fet_b = extrude(fet_b_plan, 0.800 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

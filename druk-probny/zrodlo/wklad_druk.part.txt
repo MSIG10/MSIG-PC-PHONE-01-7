@@ -1,0 +1,13 @@
+partdown 3
+part "Atrapa baterii i procesora" {
+  material "PA12"
+  made by print(process: "SLS")
+  // Ma wysokość baterii, procesora i pamięci, żeby klapka układała się jak w telefonie
+  sketch battery_plan on xz(-4.25 mm) { a = rect(70.6 mm, 81.4 mm, center: [0, 55.6 mm], corner: 2 mm) }
+  battery = extrude(battery_plan, 7.85 mm)
+  sketch link_plan on xz(-1.8 mm) { a = rect(20 mm, 8 mm, center: [-7 mm, 97.5 mm]) }
+  link = extrude(link_plan, 5.4 mm)
+  sketch soc_plan on xz(-4.85 mm) { a = rect(56.2 mm, 39 mm, center: [-6.9 mm, 118.5 mm], corner: 1 mm) }
+  soc = extrude(soc_plan, 8.45 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

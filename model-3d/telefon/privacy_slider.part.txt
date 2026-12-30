@@ -1,0 +1,17 @@
+partdown 3
+part "Suwak mikrofonów i aparatów" {
+  material "7075-T6"
+  color "#b7a78f"
+  made by machine then coat
+  // Płytka zasłania otwór od środka i nie pozwala suwakowi wypaść
+  sketch plate_plan on yz(-37.4 mm) { a = rect(3.8 mm, 12.8 mm, center: [0 mm, 111 mm]) }
+  plate = extrude(plate_plan, 0.4 mm)
+  sketch knob_plan on yz(-40.4 mm) { a = slot(from: [0 mm, 109.9 mm], to: [0 mm, 112.1 mm], width: 2.2 mm) }
+  knob = extrude(knob_plan, 3 mm)
+  // Pomarańczowe pole widać tylko po wyłączeniu
+  sketch mark_plan on plate.left { a = rect(2.6 mm, 3.8 mm, center: [0 mm, 115.3 mm]) }
+  mark = cut(mark_plan, depth: 0.05 mm)
+  color mark.floor "#e0662f"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

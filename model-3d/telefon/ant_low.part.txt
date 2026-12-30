@@ -1,0 +1,17 @@
+partdown 3
+part "Antena 5G czwarta" {
+  material "Polyimide flex" (density: 1900 kg/m3)
+  color "#e2b93b"
+  bought
+  // rough: tylko rezerwacja miejsca w kształcie wąskiej pętli wokół głośnika, strojenie po stronie inżyniera RF
+  sketch left_plan on xz(-5.200 mm) { a = rect(0.800 mm, 9.000 mm, center: [14.400 mm, 8.100 mm]) }
+  left = extrude(left_plan, 0.300 mm)
+  sketch right_plan on xz(-5.200 mm) { a = rect(0.800 mm, 9.000 mm, center: [29.600 mm, 8.100 mm]) }
+  right = extrude(right_plan, 0.300 mm)
+  sketch low_plan on xz(-5.200 mm) { a = rect(16.000 mm, 0.800 mm, center: [22.000 mm, 4.000 mm]) }
+  low = extrude(low_plan, 0.300 mm)
+  sketch high_plan on xz(-5.200 mm) { a = rect(16.000 mm, 0.800 mm, center: [22.000 mm, 12.200 mm]) }
+  high = extrude(high_plan, 0.300 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

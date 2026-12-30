@@ -1,0 +1,16 @@
+partdown 3
+part "Płytka z gniazdem USB-C" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2b4fa3"
+  mass 2 g
+  bought
+  // rough: gotowa płytka z gniazdem, cztery przewody do ładowarki: zasilanie, masa, CC1 i CC2
+  sketch board_plan on xy(2.7 mm) { a = rect(20 mm, 19 mm, center: [0, 75.5 mm]) - circle(d: 2.2 mm, center: [-7.5 mm, 69 mm]) - circle(d: 2.2 mm, center: [7.5 mm, 69 mm]) }
+  board = extrude(board_plan, 1 mm)
+  sketch usb_plan on xz(-89.6 mm) { a = slot(from: [-2.87 mm, 5.3 mm], to: [2.87 mm, 5.3 mm], width: 3.2 mm) }
+  usb = extrude(usb_plan, 7.5 mm)
+  color usb "#d5d9db"
+  sketch mouth_plan on xz(-83 mm) { a = slot(from: [-2.87 mm, 5.3 mm], to: [2.87 mm, 5.3 mm], width: 2.6 mm) - rect(6.7 mm, 0.7 mm, center: [0, 5.3 mm]) }
+  mouth = cut(mouth_plan, depth: 7 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

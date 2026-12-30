@@ -1,0 +1,18 @@
+f17LW 0.6 ZL 9.0 tworzywo E 12000.0 wytrz 210.0 179001 [75437 27537] V tworzywa 2404.0 V al 22653.0
+f17LW | zginanie 250 N, ugięcie 0.23 mm: aluminium: vM 67 (max 84), rozc. 47 @[39.  6. 96.] ; tworzywo: vM 6 (max 7), rozc. 3 @[-36.  -4. 148.] ; tworzywo dół vM 2 @[29.8 -4.2  3.8] ; tworzywo góra vM 6 @[-36.1  -4.4 149.1]
+f17LW | róg dolny: sztywność 6930 N/mm, siła przy 1 m = 7065 N
+f17LW | róg dolny na 1 kN: aluminium: vM 60 (max 84), rozc. 44 @[-36.   4.   4.] ; tworzywo: vM 25 (max 33), rozc. 20 @[ 37.   4. 146.] ; tworzywo dół vM 25 @[-1.9 -2.1  2.8] ; tworzywo góra vM 24 @[-37.3   4.6 149.8]
+f17LW | róg górny: sztywność 4540 N/mm, siła przy 1 m = 5718 N
+f17LW | róg górny na 1 kN: aluminium: vM 60 (max 78), rozc. 39 @[-37.   4.  14.] ; tworzywo: vM 24 (max 28), rozc. 18 @[ 32.  -4. 146.] ; tworzywo dół vM 16 @[-34.3   0.8   6.4] ; tworzywo góra vM 25 @[ 39.8   5.6 149. ]
+f17LW | krawędź boczna: sztywność 21263 N/mm, siła przy 1 m = 12375 N
+f17LW | krawędź boczna na 1 kN: aluminium: vM 75 (max 90), rozc. 15 @[33. -4. 86.] ; tworzywo: vM 5 (max 9), rozc. 5 @[ 37.   4. 146.] ; tworzywo dół vM 5 @[34.4  2.5  9.1] ; tworzywo góra vM 5 @[ 36.9   4.3 146.5]
+f17LW | lewa krawędź: sztywność 28644 N/mm, siła przy 1 m = 14363 N
+f17LW | lewa krawędź na 1 kN: aluminium: vM 72 (max 83), rozc. 13 @[-32.  -4. 107.] ; tworzywo: vM 2 (max 4), rozc. 2 @[-37.   2. 146.] ; tworzywo dół vM 2 @[-34.3   2.    8.4] ; tworzywo góra vM 2 @[ 36.1  -4.5 148.6]
+f17LW | róg dolny lewy: sztywność 6756 N/mm, siła przy 1 m = 6975 N
+f17LW | róg dolny lewy na 1 kN: aluminium: vM 60 (max 85), rozc. 47 @[-12.   4.   0.] ; tworzywo: vM 26 (max 33), rozc. 20 @[ 37.   4. 146.] ; tworzywo dół vM 26 @[-13.3  -2.1   2.8] ; tworzywo góra vM 25 @[-37.4   4.6 147. ]
+f17LW | krawędź dolna: sztywność 28446 N/mm, siła przy 1 m = 14314 N
+f17LW | krawędź dolna na 1 kN: aluminium: vM 69 (max 83), rozc. 10 @[ 1. -4.  8.] ; tworzywo: vM 23 (max 31), rozc. 10 @[ 6. -4.  4.] ; tworzywo dół vM 26 @[-6.9 -4.4  3.8] ; tworzywo góra vM 2 @[-36.6  -4.1 148.4]
+f17LW | dolna krawędź przez etui: sztywność 32485 N/mm, siła przy 1 m = 15296 N
+f17LW | dolna krawędź przez etui na 1 kN: aluminium: vM 58 (max 170), rozc. 38 @[-36.   4.   4.] ; tworzywo: vM 21 (max 27), rozc. 20 @[-33.  -2.   6.] ; tworzywo dół vM 22 @[32.5 -1.9  6.1] ; tworzywo góra vM 3 @[-36.1  -4.4 149.7]
+f17LW | róg dolny przez etui: sztywność 6997 N/mm, siła przy 1 m = 7099 N
+f17LW | róg dolny przez etui na 1 kN: aluminium: vM 60 (max 88), rozc. 45 @[36.  4.  4.] ; tworzywo: vM 29 (max 35), rozc. 22 @[40. -6.  8.] ; tworzywo dół vM 30 @[39.9  4.6  8.5] ; tworzywo góra vM 24 @[ 32.2  -3.6 146.7]

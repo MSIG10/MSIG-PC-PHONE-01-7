@@ -1,0 +1,27 @@
+partdown 3
+part "Uchwyt aparatów" {
+  material "304 stainless"
+  color "#aeb6ba"
+  made by stamp then weld
+  or made by print(process: "SLS"), material "PA12"
+  // Podstawa oddziela aparaty od taśmy, która biegnie po dnie ramy
+  sketch base_plan on xz(1.6 mm) { a = rect(15.2 mm, 15.2 mm, center: [-24 mm, 153 mm], corner: 1.4 mm) }
+  base = extrude(base_plan, 0.4 mm)
+  // Gniazdo aparatu głównego
+  sketch main_plan on xz(-3 mm) { a = rect(15.2 mm, 15.2 mm, center: [-24 mm, 153 mm], corner: 1.4 mm) - rect(14.4 mm, 14.4 mm, center: [-24 mm, 153 mm], corner: 1.1 mm) }
+  main = extrude(main_plan, 5 mm)
+  // Wspornik i gniazdo aparatu szerokokątnego, wyżej niż aparat przedni
+  sketch leg_plan on xz(-2.15 mm) { a = rect(4 mm, 3.6 mm, center: [-3.9 mm, 151.9 mm], corner: 0.4 mm) }
+  leg = extrude(leg_plan, 0.3 mm)
+  sketch shelf_plan on xz(-1.7 mm) { a = rect(11.1 mm, 11.1 mm, center: [-11.25 mm, 153 mm], corner: 0.9 mm) }
+  shelf = extrude(shelf_plan, 0.4 mm)
+  sketch wide_plan on xz(-4.35 mm) { a = rect(11.1 mm, 11.1 mm, center: [-11.25 mm, 153 mm], corner: 0.9 mm) - rect(10.3 mm, 10.3 mm, center: [-11.25 mm, 153 mm], corner: 0.6 mm) }
+  wide = extrude(wide_plan, 3.05 mm)
+  // Przejścia złączy taśmy i śruby M1,4
+  sketch pass_plan on xz(-2 mm) { a = rect(8.8 mm, 3.8 mm, center: [-24 mm, 149.5 mm])
+    b = rect(6.6 mm, 4.2 mm, center: [-11.25 mm, 150.3 mm])
+    c = circle(d: 1.6 mm, center: [-3.6 mm, 151.9 mm]) }
+  passes = cut(pass_plan)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

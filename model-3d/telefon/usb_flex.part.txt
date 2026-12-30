@@ -1,0 +1,33 @@
+partdown 3
+part "Taśmy USB4 i zasilania" {
+  material "Polyimide flex" (density: 1900 kg/m3)
+  color "#d08a2e"
+  bought
+  // rough: dwie taśmy na sztorc po bokach baterii, każda z jednym portem, wymagają symulacji sygnału 40 Gb/s
+  sketch side_a_plan on xz(-2.550 mm) { a = rect(0.250 mm, 87.400 mm, center: [-36.575 mm, 54.000 mm]) }
+  side_a = extrude(side_a_plan, 5.950 mm)
+  sketch up_a_plan on xz(-0.900 mm) { a = rect(0.250 mm, 4.400 mm, center: [-36.575 mm, 99.900 mm]) }
+  up_a = extrude(up_a_plan, 4.300 mm)
+  sketch high_a_plan on xz(-0.150 mm) { a = rect(9.700 mm, 3.500 mm, center: [-31.850 mm, 100.350 mm]) }
+  high_a = extrude(high_a_plan, 0.150 mm)
+  sketch plug_high_a_plan on xz(-1.050 mm) { a = rect(8.500 mm, 3.400 mm, center: [-31.250 mm, 100.300 mm]) }
+  plug_high_a = extrude(plug_high_a_plan, 0.900 mm)
+  sketch low_a_plan on xz(2.600 mm) { a = rect(16.700 mm, 3.100 mm, center: [-28.350 mm, 11.850 mm]) }
+  low_a = extrude(low_a_plan, 0.150 mm)
+  sketch plug_low_a_plan on xz(1.700 mm) { a = rect(9.000 mm, 3.200 mm, center: [-24.500 mm, 11.300 mm]) }
+  plug_low_a = extrude(plug_low_a_plan, 0.900 mm)
+  sketch side_b_plan on xz(-2.550 mm) { a = rect(0.250 mm, 87.400 mm, center: [36.575 mm, 54.000 mm]) }
+  side_b = extrude(side_b_plan, 5.950 mm)
+  sketch up_b_plan on xz(-0.900 mm) { a = rect(0.250 mm, 4.400 mm, center: [36.575 mm, 99.900 mm]) }
+  up_b = extrude(up_b_plan, 4.300 mm)
+  sketch high_b_plan on xz(-0.150 mm) { a = rect(9.700 mm, 3.500 mm, center: [31.850 mm, 100.350 mm]) }
+  high_b = extrude(high_b_plan, 0.150 mm)
+  sketch plug_high_b_plan on xz(-1.050 mm) { a = rect(8.500 mm, 3.400 mm, center: [31.250 mm, 100.300 mm]) }
+  plug_high_b = extrude(plug_high_b_plan, 0.900 mm)
+  sketch low_b_plan on xz(2.600 mm) { a = rect(16.700 mm, 3.100 mm, center: [28.350 mm, 11.850 mm]) }
+  low_b = extrude(low_b_plan, 0.150 mm)
+  sketch plug_low_b_plan on xz(1.700 mm) { a = rect(9.000 mm, 3.200 mm, center: [24.500 mm, 11.300 mm]) }
+  plug_low_b = extrude(plug_low_b_plan, 0.900 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

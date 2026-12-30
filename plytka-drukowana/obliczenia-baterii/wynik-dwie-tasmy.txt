@@ -1,0 +1,19 @@
+pojemność cieplna 320.0 J/K
+taśma 1.23 mΩ na sztukę
+nowe styki, 5 mΩ na styk: 1 taśm(y): 4.6 mΩ, razem 0.29 W, na złącze 0.21 W, prąd 8 A
+nowe styki, 5 mΩ na styk: 2 taśm(y): 2.3 mΩ, razem 0.15 W, na złącze 0.05 W, prąd 4 A
+zużyte styki, 20 mΩ na styk: 1 taśm(y): 14.6 mΩ, razem 0.93 W, na złącze 0.85 W, prąd 8 A
+zużyte styki, 20 mΩ na styk: 2 taśm(y): 7.3 mΩ, razem 0.47 W, na złącze 0.21 W, prąd 4 A
+  60 W, styki nowe, taśm 1                     {0.5: 19, 0.8: 33, 'pelna': 58, 'szczyt': 60, 'pelna_moc_min': 20, 'bat_max': 43.3, 'uklad_max': 43.3, 'straty_max': 7.6}
+  60 W, styki nowe, taśm 2                     {0.5: 19, 0.8: 33, 'pelna': 57, 'szczyt': 60, 'pelna_moc_min': 21, 'bat_max': 43.3, 'uklad_max': 43.3, 'straty_max': 7.5}
+  60 W, styki zużyte, taśm 1                   {0.5: 19, 0.8: 34, 'pelna': 59, 'szczyt': 60, 'pelna_moc_min': 17, 'bat_max': 43.4, 'uklad_max': 43.4, 'straty_max': 8.2}
+  60 W, styki zużyte, taśm 2                   {0.5: 19, 0.8: 33, 'pelna': 58, 'szczyt': 60, 'pelna_moc_min': 19, 'bat_max': 43.3, 'uklad_max': 43.3, 'straty_max': 7.8}
+nierówny podział prądu: jedno złącze 5, drugie 20 mΩ na styk: 6.1 A na lepszym
+== 120 W, ogniwa na duży prąd
+  97 W, ogniwo 12 mΩ, 4100 mAh, 3.1C           {0.5: 10, 0.8: 16, 'pelna': 22, 'szczyt': 97, 'pelna_moc_min': 18, 'bat_max': 42.1, 'uklad_max': 42.3, 'straty_max': 9.9}
+  120 W, ogniwo 12 mΩ, 4100 mAh, 3.8C          {0.5: 8, 0.8: 14, 'pelna': 21, 'szczyt': 120, 'pelna_moc_min': 10, 'bat_max': 43.6, 'uklad_max': 43.8, 'straty_max': 12.4}
+  97 W, ogniwo 15 mΩ, 4300 mAh, 2.9C           {0.5: 10, 0.8: 17, 'pelna': 26, 'szczyt': 97, 'pelna_moc_min': 17, 'bat_max': 43.4, 'uklad_max': 43.5, 'straty_max': 11.1}
+  120 W, ogniwo 15 mΩ, 4300 mAh, 3.6C          {0.5: 8, 0.8: 16, 'pelna': 25, 'szczyt': 120, 'pelna_moc_min': 9, 'bat_max': 43.7, 'uklad_max': 43.9, 'straty_max': 14.1}
+  97 W, ogniwo 20 mΩ, 4500 mAh, 2.8C           {0.5: 11, 0.8: 20, 'pelna': 32, 'szczyt': 97, 'pelna_moc_min': 13, 'bat_max': 43.6, 'uklad_max': 43.7, 'straty_max': 12.8}
+  120 W, ogniwo 20 mΩ, 4500 mAh, 3.5C          {0.5: 10, 0.8: 19, 'pelna': 31, 'szczyt': 120, 'pelna_moc_min': 7, 'bat_max': 43.9, 'uklad_max': 44.0, 'straty_max': 17.0}
+  60 W, te same ogniwa 15 mΩ, 4300 mAh         {0.5: 16, 0.8: 27, 'pelna': 37, 'szczyt': 60, 'pelna_moc_min': 28, 'bat_max': 37.1, 'uklad_max': 37.3, 'straty_max': 4.0}

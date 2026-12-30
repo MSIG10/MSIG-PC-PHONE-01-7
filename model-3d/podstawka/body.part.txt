@@ -1,0 +1,51 @@
+partdown 3
+part "Korpus podstawki" {
+  material "PETG"
+  color "#d8cfbd"
+  made by print(process: "FDM")
+  or made by print(process: "SLS"), material "PA12"
+  // Stopa z miejscem na stalowy ciężarek od spodu
+  sketch foot_plan on xy { outline = rect(84 mm, 138 mm, center: [0, 21 mm], corner: 18 mm) }
+  foot = extrude(foot_plan, 13 mm)
+  foot_soft = fillet(edges(foot.top, foot.sides), 3 mm)
+  // Oparcie pochylone o 25 stopni
+  frame rest = place(origin: [0 mm, -16.7312 mm, 25.4083 mm], z: [0, -0.906308, 0.422618], x: [1, 0, 0])
+  sketch rest_plan on rest { outline = rect(68 mm, 112 mm, center: [0, 34 mm], corner: 20 mm) }
+  rest_plate = extrude(rest_plan, 12 mm, down: true)
+  // Żebro usztywnia oparcie od tyłu
+  sketch rib_plan on yz(-14 mm) { a = polygon([[-9.236 mm, 13.086 mm], [29.644 mm, 96.467 mm], [32.644 mm, 86.467 mm], [60 mm, 15 mm], [64 mm, 9 mm], [0 mm, 9 mm]]) }
+  rib = extrude(rib_plan, 28 mm)
+  // Dwa haczyki podpierają dolną ściankę etui poza portami i głośnikiem, telefon bez etui stoi na wkładce 2,6 mm
+  sketch hook_plan on rest { a = rect(4.6 mm, 8 mm, center: [-29.7 mm, -6.8 mm], corner: 1 mm)
+    b = rect(4.6 mm, 8 mm, center: [29.7 mm, -6.8 mm], corner: 1 mm) }
+  hooks = extrude(hook_plan, 14.4 mm)
+  // Gniazdo ładowarki Qi2, środek 57 mm nad dolną krawędzią telefonu
+  sketch puck_plan on rest { a = circle(d: 59.2 mm, center: [0, 57 mm]) }
+  puck_seat = cut(puck_plan, depth: 6.5 mm)
+  // Otwór oddaje ciepło i pozwala wypchnąć ładowarkę
+  sketch vent_plan on rest { a = circle(d: 20 mm, center: [0, 57 mm]) }
+  vent = cut(vent_plan, depth: 60 mm)
+  // Kanał na przewód w żebrze, od ładowarki do gniazda z tyłu
+  sketch cable_plan on yz(3 mm) { a = polygon([[3 mm, 64 mm], [3 mm, 58 mm], [44 mm, 9.7 mm], [55.4 mm, 9.7 mm], [55.4 mm, 4 mm], [66 mm, 4 mm], [66 mm, 9 mm], [55 mm, 11 mm], [50 mm, 14 mm], [11 mm, 64 mm]]) }
+  cable = cut(cable_plan, depth: 6 mm)
+  // Kieszeń na ciężarek
+  sketch weight_plan on foot.bottom { a = rect(64.6 mm, 88.6 mm, center: [0, -10 mm], corner: 2 mm) }
+  weight_seat = cut(weight_plan, depth: 8.3 mm)
+  // Kieszeń na płytkę z gniazdem USB-C na dole z tyłu
+  sketch port_plan on foot.bottom { a = rect(22 mm, 26 mm, center: [0, -75 mm], corner: 2 mm) }
+  port_seat = cut(port_plan, depth: 9 mm)
+  sketch lid_plan on foot.bottom { a = rect(26 mm, 29 mm, center: [0, -74 mm], corner: 3 mm) }
+  lid_seat = cut(lid_plan, depth: 1.4 mm)
+  sketch peg_plan on xy(3.7 mm) { a = circle(d: 5 mm, center: [-7.5 mm, 69 mm])
+    b = circle(d: 5 mm, center: [7.5 mm, 69 mm]) }
+  pegs = extrude(peg_plan, 6 mm)
+  sketch peg_hole_plan on xy(8.7 mm) { a = circle(d: 1.6 mm, center: [-7.5 mm, 69 mm])
+    b = circle(d: 1.6 mm, center: [7.5 mm, 69 mm]) }
+  peg_holes = cut(peg_hole_plan, depth: 5 mm)
+  sketch usb_plan on foot.back { a = slot(from: [-3 mm, 5.3 mm], to: [3 mm, 5.3 mm], width: 3.8 mm) }
+  usb = cut(usb_plan, depth: 4 mm)
+  feet_seats = hole(foot.bottom, at: [[-31 mm, 40 mm], [31 mm, 40 mm], [-31 mm, -82 mm], [31 mm, -82 mm]], d: 10.4 mm, depth: 1 mm)
+  // Miejsce telefonu w etui, plecki etui leżą na oparciu
+  frame seat = place(origin: [0 mm, -24.571 mm, 29.064 mm], z: [0, 0.422618, 0.906308], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

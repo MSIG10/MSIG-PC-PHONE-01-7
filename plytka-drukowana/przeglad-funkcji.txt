@@ -1,0 +1,25 @@
+w porządku Przyciski zasilania i głośności do EC
+w porządku EC ma zasilanie przed włączeniem płyty
+w porządku EC włącza procesor i zasilacze po kolei
+w porządku Twardy reset bez udziału EC
+w porządku Reset dociera do dysku, modemu i Wi-Fi
+w porządku UEFI i pola serwisowe
+w porządku TPM 2.0 dla Windows 11
+w porządku USB 2.0 portu A i B do procesora
+w porządku 5 V na oba porty
+w porządku USB4: procesor, retimer, gniazdo
+w porządku Dysk NVMe
+w porządku Ekran i dotyk
+w porządku Głośniki
+w porządku Mikrofony przez suwak
+w porządku Trzy aparaty
+w porządku Lampa LED
+w porządku Modem 5G i eSIM
+w porządku Anteny: dolne 5G, dwie Wi-Fi
+w porządku NFC i ładowanie bezprzewodowe
+w porządku Czytnik palca
+w porządku Czujniki ruchu i kompas
+w porządku Czujnik światła i zbliżenia przez złącze J5
+w porządku Temperatura
+w porządku Bateria i ładowanie
+24 funkcji, 107 połączeń jest, 0 brakuje

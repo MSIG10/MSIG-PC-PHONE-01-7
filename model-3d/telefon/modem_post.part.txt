@@ -1,0 +1,11 @@
+partdown 3
+part "Słupek mocowania modemu" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#c9ced1"
+  bought
+  // rough: nakrętka lutowana pod kartę M.2
+  sketch h9_plan on xz(-1.050 mm) { a = rect(3.800 mm, 4.000 mm, center: [-33.300 mm, 128.400 mm]) }
+  h9 = extrude(h9_plan, 1.750 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

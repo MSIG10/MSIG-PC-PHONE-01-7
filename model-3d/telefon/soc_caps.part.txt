@@ -1,0 +1,79 @@
+partdown 3
+part "Kondensatory procesora" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#c9b48a"
+  bought
+  // rough: pole pod procesorem, liczba i układ umowne
+  sketch c00_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [-3.900 mm, 114.700 mm]) }
+  c00 = extrude(c00_plan, 0.600 mm)
+  sketch c01_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [-3.900 mm, 118.100 mm]) }
+  c01 = extrude(c01_plan, 0.600 mm)
+  sketch c02_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [-3.900 mm, 121.500 mm]) }
+  c02 = extrude(c02_plan, 0.600 mm)
+  sketch c03_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [-3.900 mm, 124.900 mm]) }
+  c03 = extrude(c03_plan, 0.600 mm)
+  sketch c04_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [-3.900 mm, 128.300 mm]) }
+  c04 = extrude(c04_plan, 0.600 mm)
+  sketch c10_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [-0.600 mm, 114.700 mm]) }
+  c10 = extrude(c10_plan, 0.600 mm)
+  sketch c11_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [-0.600 mm, 118.100 mm]) }
+  c11 = extrude(c11_plan, 0.600 mm)
+  sketch c12_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [-0.600 mm, 121.500 mm]) }
+  c12 = extrude(c12_plan, 0.600 mm)
+  sketch c13_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [-0.600 mm, 124.900 mm]) }
+  c13 = extrude(c13_plan, 0.600 mm)
+  sketch c14_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [-0.600 mm, 128.300 mm]) }
+  c14 = extrude(c14_plan, 0.600 mm)
+  sketch c20_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [2.700 mm, 114.700 mm]) }
+  c20 = extrude(c20_plan, 0.600 mm)
+  sketch c21_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [2.700 mm, 118.100 mm]) }
+  c21 = extrude(c21_plan, 0.600 mm)
+  sketch c22_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [2.700 mm, 121.500 mm]) }
+  c22 = extrude(c22_plan, 0.600 mm)
+  sketch c23_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [2.700 mm, 124.900 mm]) }
+  c23 = extrude(c23_plan, 0.600 mm)
+  sketch c24_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [2.700 mm, 128.300 mm]) }
+  c24 = extrude(c24_plan, 0.600 mm)
+  sketch c30_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [6.000 mm, 114.700 mm]) }
+  c30 = extrude(c30_plan, 0.600 mm)
+  sketch c31_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [6.000 mm, 118.100 mm]) }
+  c31 = extrude(c31_plan, 0.600 mm)
+  sketch c32_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [6.000 mm, 121.500 mm]) }
+  c32 = extrude(c32_plan, 0.600 mm)
+  sketch c33_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [6.000 mm, 124.900 mm]) }
+  c33 = extrude(c33_plan, 0.600 mm)
+  sketch c34_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [6.000 mm, 128.300 mm]) }
+  c34 = extrude(c34_plan, 0.600 mm)
+  sketch c40_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [9.300 mm, 114.700 mm]) }
+  c40 = extrude(c40_plan, 0.600 mm)
+  sketch c41_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [9.300 mm, 118.100 mm]) }
+  c41 = extrude(c41_plan, 0.600 mm)
+  sketch c42_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [9.300 mm, 121.500 mm]) }
+  c42 = extrude(c42_plan, 0.600 mm)
+  sketch c43_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [9.300 mm, 124.900 mm]) }
+  c43 = extrude(c43_plan, 0.600 mm)
+  sketch c44_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [9.300 mm, 128.300 mm]) }
+  c44 = extrude(c44_plan, 0.600 mm)
+  sketch c50_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [12.600 mm, 114.700 mm]) }
+  c50 = extrude(c50_plan, 0.600 mm)
+  sketch c51_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [12.600 mm, 118.100 mm]) }
+  c51 = extrude(c51_plan, 0.600 mm)
+  sketch c52_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [12.600 mm, 121.500 mm]) }
+  c52 = extrude(c52_plan, 0.600 mm)
+  sketch c53_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [12.600 mm, 124.900 mm]) }
+  c53 = extrude(c53_plan, 0.600 mm)
+  sketch c54_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [12.600 mm, 128.300 mm]) }
+  c54 = extrude(c54_plan, 0.600 mm)
+  sketch c60_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [15.900 mm, 114.700 mm]) }
+  c60 = extrude(c60_plan, 0.600 mm)
+  sketch c61_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [15.900 mm, 118.100 mm]) }
+  c61 = extrude(c61_plan, 0.600 mm)
+  sketch c62_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [15.900 mm, 121.500 mm]) }
+  c62 = extrude(c62_plan, 0.600 mm)
+  sketch c63_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [15.900 mm, 124.900 mm]) }
+  c63 = extrude(c63_plan, 0.600 mm)
+  sketch c64_plan on xz(-1.050 mm) { a = rect(1.200 mm, 0.600 mm, center: [15.900 mm, 128.300 mm]) }
+  c64 = extrude(c64_plan, 0.600 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

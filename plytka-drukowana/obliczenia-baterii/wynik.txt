@@ -1,0 +1,26 @@
+opor x 1
+ 1S 10,0 Ah 5 A ({0.5: 60, 0.8: 96, 0.95: 114}, 'koniec', 132, 'min przy', 100, '% szczyt', np.float64(22.2), 'W', np.float64(39.7), 'Wh')
+ 2S 4,8 Ah 5 A  ({0.5: 29, 0.8: 46, 0.95: 58}, 'koniec', 76, 'min przy', 100, '% szczyt', np.float64(44.5), 'W', np.float64(39.0), 'Wh')
+ 2S 4,8 Ah, 27 W do baterii ({0.5: 41, 0.8: 68, 0.95: 83}, 'koniec', 101, 'min przy', 100, '% szczyt', np.float64(27.0), 'W', np.float64(38.4), 'Wh')
+opor x 2.0
+ 1S 10,0 Ah 5 A ({0.5: 60, 0.8: 96, 0.95: 120}, 'koniec', 143, 'min przy', 99, '% szczyt', np.float64(22.2), 'W', np.float64(40.2), 'Wh')
+ 2S 4,8 Ah 5 A  ({0.5: 29, 0.8: 48, 0.95: 70}, 'koniec', 94, 'min przy', 99, '% szczyt', np.float64(44.5), 'W', np.float64(40.3), 'Wh')
+ 2S 4,8 Ah, 27 W do baterii ({0.5: 43, 0.8: 71, 0.95: 94}, 'koniec', 118, 'min przy', 99, '% szczyt', np.float64(27.0), 'W', np.float64(39.2), 'Wh')
+
+3000 1S 20 W maks 12.9 bateria sr 10.4 maks 12.3
+3000 2S 40 W maks 19.4 bateria sr 16.9 maks 18.7
+3000 2S 40 W + praca 4 W maks 37.2 bateria sr 31.2 maks 36.1
+3000 2S 28 W + praca 4 W maks 29.4 bateria sr 24.1 maks 28.6
+3000 praca 6 W maks 27.0 bateria sr 21.2 maks 26.1
+8000 1S 20 W maks 12.0 bateria sr 10.6 maks 11.7
+8000 2S 40 W maks 18.4 bateria sr 17.1 maks 18.2
+8000 2S 40 W + praca 4 W maks 35.3 bateria sr 31.8 maks 34.9
+8000 2S 28 W + praca 4 W maks 27.8 bateria sr 24.7 maks 27.5
+8000 praca 6 W maks 25.4 bateria sr 21.9 maks 25.0
+--- ile ladowania przy pracy 4 W, bateria maks +20
+0 W 14.5 17.1
+5 W 16.9 19.8
+10 W 18.4 21.5
+15 W 20.1 23.4
+20 W 22.0 25.5
+28 W 25.6 29.2

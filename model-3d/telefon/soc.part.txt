@@ -1,0 +1,17 @@
+partdown 3
+part "Intel Core Ultra 5 226V z 16 GB RAM" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#8e979c"
+  mass 3 g
+  bought
+  // rough: obudowa 27,5 x 27 mm z karty Intela, RAM w środku
+  // Bryła podzespołu
+  sketch plan on xz(-3.2 mm) { outline = rect(27.50 mm, 27.00 mm, center: [5.75 mm, 119.50 mm], corner: 0.3 mm) }
+  body = extrude(plan, 1.35 mm)
+  // Opis widoczny po zdjęciu obudowy
+  sketch label_plan on body.back { words = text("Core Ultra 5", height: 2.8 mm, font: bold, at: [-5.75 mm, 118.10 mm], align: center) }
+  words = cut(label_plan, depth: 0.05 mm)
+  color words.floor "#f0ebe0"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+assembly "Próba" {
+  use rama = part("rama_druk.part")
+  use klapka = part("klapka_druk.part")
+  use wklad = part("wklad_druk.part")
+  joint base = fixed(world, rama.home, same_way: true)
+  joint a = fixed(rama.home, klapka.home, same_way: true)
+  joint b = fixed(rama.home, wklad.home, same_way: true)
+  check no_collisions(sweep: [])
+}

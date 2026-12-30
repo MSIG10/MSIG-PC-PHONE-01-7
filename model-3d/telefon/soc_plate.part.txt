@@ -1,0 +1,15 @@
+partdown 3
+part "Miedziana płytka na procesorze" {
+  material "C11000 copper" (density: 8900 kg/m3)
+  color "#c98a5e"
+  made by laser
+  // Wypełnia miejsce między cienkim procesorem a komorą parową
+  sketch plan on xz(-4.85 mm) { outline = rect(26.5 mm, 26 mm, center: [5.75 mm, 119.5 mm], corner: 1 mm) }
+  plate = extrude(plan, 1.6 mm)
+  sketch label_plan on plate.back { a = text("Core Ultra 5", height: 2.7 mm, font: bold, at: [-5.75 mm, 120 mm], align: center)
+    b = text("+ 16 GB RAM", height: 2.2 mm, font: bold, at: [-5.75 mm, 115.5 mm], align: center) }
+  words = cut(label_plan, depth: 0.05 mm)
+  color words.floor "#1b1f22"
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

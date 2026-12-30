@@ -1,0 +1,10 @@
+partdown 3
+part "Dwa stalowe ciężarki 16 x 73 x 33" {
+  material "1018 steel"
+  color "#9aa3a8"
+  bought
+  sketch plan on xy(3 mm) { a = rect(16 mm, 73 mm, center: [-50 mm, -1 mm], corner: 2 mm)
+    b = rect(16 mm, 73 mm, center: [50 mm, -1 mm], corner: 2 mm) }
+  plate = extrude(plan, 33 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

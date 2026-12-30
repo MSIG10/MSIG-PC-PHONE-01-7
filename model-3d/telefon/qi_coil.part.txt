@@ -1,0 +1,11 @@
+partdown 3
+part "Cewka ładowania indukcyjnego" {
+  material "C11000 copper" (density: 5000 kg/m3)
+  color "#d9772b"
+  bought
+  // rough: cewka 15 W, liczba zwojów i indukcyjność do dobrania
+  sketch plan on xz(-5.500 mm) { outline = circle(d: 44 mm, center: [0, 57 mm]) - circle(d: 22 mm, center: [0, 57 mm]) }
+  body = extrude(plan, 0.3 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
