@@ -1,5 +1,9 @@
 # MSIG PC-PHONE 01 7"
 
+![The full set: phone in its case on the Qi2 stand, case, phone and tempered glass shown apart, and phone in the monitor dock](obrazy/zestaw-en.jpg)
+
+*Rendered from the 3D models in this repository. The screen content is an example and the device has not been built.*
+
 A phone that is a PC.
 
 [Polski opis](README.md)

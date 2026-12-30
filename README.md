@@ -1,5 +1,9 @@
 # MSIG PC-PHONE 01 7"
 
+![Cały zestaw: telefon w etui na podstawce Qi2, rozsunięte etui, telefon i szkło hartowane oraz telefon w doku do monitora](obrazy/zestaw.jpg)
+
+*Wizualizacja z modeli 3D z tego repozytorium. Obraz na ekranie jest przykładowy, a urządzenie jeszcze nie powstało.*
+
 Telefon, który jest komputerem PC.
 
 [English summary](README.en.md)
