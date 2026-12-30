@@ -10,6 +10,15 @@ A phone that is a PC.
 
 A concept design for a 7-inch phone built around a regular x86-64 processor (Intel Core Ultra 5 226V, 16 GB RAM) and two USB-C ports. The goal is to install ordinary Windows 11 or Linux from a USB drive.
 
+## The phone as a desktop PC
+
+![Top: the phone connected straight to a monitor with a USB-C cable. Bottom: the phone in the dock, connected to the monitor over HDMI. Both monitors show Fedora Linux 45 with KDE Plasma](obrazy/monitor-en.jpg)
+
+*Rendering of the intended use, not yet tested on real hardware. The desktop was drawn for this picture and is not a screenshot.*
+
+- **Directly over USB-C:** the monitor needs a USB-C video input. The second phone port stays free.
+- **Through the dock:** video goes over HDMI, and the dock is powered by its own USB-C cable.
+
 > **This is an early concept. Nothing has been built or tested.** The boards have no routing and no real footprints, so do not send them to manufacturing. Lithium batteries can catch fire: an engineer experienced with lithium battery packs must review the pack, charging and protection before anyone builds this. The 3D models and the STEP, STL and DXF files also need review by a qualified mechanical engineer before use. See [BEZPIECZENSTWO.md](BEZPIECZENSTWO.md) (safety, in Polish and English).
 
 The full documentation is in Polish: [dokumentacja/projekt.md](dokumentacja/projekt.md). Capacity, charging, thermal and strength figures are calculations, not measurements.
