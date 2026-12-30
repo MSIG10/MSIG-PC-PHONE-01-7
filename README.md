@@ -10,6 +10,12 @@ Telefon, który jest komputerem PC.
 
 Projekt telefonu z ekranem 7 cali, zwykłym procesorem x86-64 i dwoma portami USB-C. Ma działać na nim zwykły Windows 11 i zwykły Linux, instalowane z pendrive'a.
 
+## Tył telefonu
+
+![Tył telefonu bez etui: dwa aparaty pod wspólną osłoną, lampa, 18 śrub klapki, napis MSIG PC-PHONE 01 i kod QR, obok zbliżenie aparatów, śrub i przycisków](obrazy/tyl-telefonu.jpg)
+
+*Wizualizacja z modelu 3D. Klapkę trzyma 18 śrub, żeby dało się wymienić baterię i dysk, a kod QR zawiera krótką instrukcję otwierania.*
+
 ## Telefon jako komputer przy biurku
 
 ![U góry telefon podłączony kablem USB-C prosto do monitora, na dole telefon w doku połączonym z monitorem przez HDMI. Na obu monitorach jest pulpit Fedora Linux 45 z KDE Plasma](obrazy/monitor.jpg)
