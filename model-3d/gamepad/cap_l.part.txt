@@ -1,0 +1,14 @@
+partdown 3
+part "Grzybek drążka, lewy" {
+  material "TPU 90A" (density: 1200 kg/m3)
+  color "#2f3a40"
+  made by mold
+  or made by print(process: "SLS"), material "TPU"
+  // Kołnierz zasłania otwór, na górze płytki kielich pod kciuk
+  sketch half_plan on xy(14 mm) { a = polygon([[-114 mm, -16.6 mm], [-108 mm, -17 mm], [-106.4 mm, -17.9 mm], [-105.4 mm, -17.4 mm], [-105.4 mm, -15.6 mm], [-109 mm, -13.8 mm], [-109.8 mm, -11.4 mm], [-106.6 mm, -8.9 mm], [-106.6 mm, -7.9 mm], [-114 mm, -7.9 mm]], corner: [0 mm, 0 mm, 0.5 mm, 0.6 mm, 0.8 mm, 1.5 mm, 1.5 mm, 0.5 mm, 0.3 mm, 0 mm]) }
+  cap = revolve(half_plan, axis: y, at: -114 mm)
+  // Wcisk na trzpień modułu
+  sketch bore_plan on xz(14 mm) { a0 = circle(d: 4.1 mm, center: [-114 mm, 14 mm]) }
+  bore = cut(bore_plan, depth: 8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

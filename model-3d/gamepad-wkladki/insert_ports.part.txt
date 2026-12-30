@@ -1,0 +1,25 @@
+partdown 3
+part "Wkładka od strony portów" {
+  material "TPU 90A" (density: 1200 kg/m3, modulus: 30 MPa, yield: 30 MPa)
+  color "#3f6f8c"
+  made by mold
+  or made by print(process: "FDM"), material "TPU"
+  sketch plan on xz(-7.25 mm) { outline = rect(83.2 mm, 171.2 mm, center: [0, 83 mm], corner: 6.5 mm) }
+  body = extrude(plan, 14.75 mm)
+  soft = fillet(edges(body.start + body.end, body.sides), 1 mm)
+  sketch inner_plan on xz(6.35 mm) { a = rect(80.2 mm, 167.2 mm, center: [0, 83.5 mm], corner: 8.1 mm) }
+  inner = cut(inner_plan, depth: 12.6 mm)
+  sketch screen_plan on xz(8 mm) { a = rect(77.4 mm, 164.4 mm, center: [0, 83.5 mm], corner: 6.7 mm) }
+  screen = cut(screen_plan, depth: 2 mm)
+  sketch bottom_plan on xy(0 mm) { right = rect(13.2 mm, 7.4 mm, center: [7.5 mm, 0], corner: 2 mm)
+    left = rect(13.2 mm, 7.4 mm, center: [-7.5 mm, 0], corner: 2 mm) + slot(from: [-16.6 mm, 0 mm], to: [-13 mm, 0 mm], width: 2.6 mm)
+    sound = slot(from: [17 mm, 0 mm], to: [27.1 mm, 0 mm], width: 3.2 mm) }
+  bottom = cut(bottom_plan, depth: 6 mm)
+  sketch camera_plan on xz(0 mm) { a = slot(from: [-24 mm, 153 mm], to: [-12.25 mm, 153 mm], width: 20.8 mm)
+    b = circle(d: 7 mm, center: [9 mm, 157.5 mm]) }
+  camera = cut(camera_plan, depth: 12 mm)
+  // Zostaje sam koniec długości 10 mm, wsuwa się w uchwyt i trzyma goły telefon
+  sketch keep_plan on xz(20 mm) { a = rect(120 mm, 200 mm, center: [0, 108.2 mm]) }
+  keep = cut(keep_plan, depth: 40 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

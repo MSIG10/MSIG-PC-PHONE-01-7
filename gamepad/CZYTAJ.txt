@@ -1,0 +1,57 @@
+Rozsuwany gamepad do telefonu-PC, pliki do druku próbnego (30.12.2026)
+Pierwsza wersja, do obejrzenia i przymiarki. Nic nie było testowane.
+
+CZĘŚCI DO DRUKU
+tyl-prawy.stl               tył prawego uchwytu z prowadnicą, 137 x 115 x 30 mm
+tyl-lewy.stl                tył lewego uchwytu z ramieniem, 100 x 115 x 30 mm
+przod-prawy.stl             przód prawego uchwytu
+przod-lewy.stl              przód lewego uchwytu
+spust-prawy.stl, spust-lewy.stl
+gorny-przycisk-prawy.stl, gorny-przycisk-lewy.stl
+przyciski-abxy.stl          cztery osobne przyciski
+krzyzak.stl
+male-przyciski-prawe.stl, male-przyciski-lewe.stl   po dwa osobne przyciski
+grzybek-drazka-prawy.stl, grzybek-drazka-lewy.stl   TPU
+bebenek-sprezyny.stl
+wkladka-od-portow-tpu.stl       tylko do telefonu BEZ etui, TPU
+wkladka-od-aparatow-tpu.stl     tylko do telefonu BEZ etui, TPU
+szyna-probna.stl            zamiennik szyny tylko do przymiarki
+
+SZYNA (nie do druku)
+szyna-aluminiowa.dxf / .step   płaskownik 106 x 20 x 4 mm, aluminium 6061-T6.
+Warstwa CIECIE: obrys i szczelina 3,4 mm. Warstwa GWINT_M3: trzy otwory
+2,5 mm pod gwint M3. Krawędzie sfazuj o 0,7 mm.
+
+DRUK
+Do przymiarki: PETG, 4 ścianki, wypełnienie 40%. Pliki leżą już płasko.
+Podpory są potrzebne pod prowadnicą, pod ramieniem i w otworach z przodu.
+Obliczenia wytrzymałości są dla nylonu PA12 drukowanego z proszku (SLS).
+Wydruk z PETG będzie słabszy, zwłaszcza między warstwami.
+
+DO DOŁOŻENIA
+8 wkrętów do plastiku M2,5 x 10, łeb do 4,6 mm (po 4 na uchwyt)
+2 śruby M3 x 12 (prowadnica) i 2 śruby M3 x 6 (ramię), łeb do 5,6 mm
+2 kołki stalowe 2,5 x 28 mm (osie spustów), kołek 3 x 12 mm (bębenek)
+Sprężyna o stałej sile ok. 10 N, taśma 8 mm, zwój do 12 mm, wysuw 60 mm
+2 sprężynki zwrotne do spustów, 2 gotowe moduły drążków 17,8 x 21,3 x 11,2 mm
+z czujnikami magnetycznymi, 2 magnesy i 2 czujniki Halla do spustów.
+Elektronika: na próbę płytka z układem RP2040 i darmowy program GP2040-CE.
+Płytek pada, wtyków USB-C i ich połączeń jeszcze nie zaprojektowano.
+
+SKŁADANIE
+1. Szynę przykręć do lewego ramienia dwiema śrubami M3 x 6.
+2. Taśmę sprężyny przeciągnij przez prowadnicę i zaczep w otworze na końcu szyny.
+3. Wsuń szynę w prowadnicę i wkręć dwie śruby M3 x 12 przez szczelinę.
+   Te śruby zatrzymują szynę na obu końcach ruchu.
+4. Włóż elektronikę i przyciski, skręć przód z tyłem.
+
+ZAKŁADANIE TELEFONU
+Rozsuń uchwyty. Wsuń telefon górą (aparatami) w lewy uchwyt, dosuń dół do
+wtyków w prawym i puść lewy uchwyt. Wtyki dociśnij ręką, sama sprężyna może
+nie wystarczyć. Telefon bez etui zakładaj tylko z wkładkami. Wkładki przyklej
+w uchwytach cienką taśmą dwustronną.
+
+SPRAWDŹ PRZED UŻYCIEM
+Najpierw przymierz wydruk do atrapy telefonu, nie do prawdziwego.
+Konstruktor powinien sprawdzić części, a elektronik wtyki i ładowanie.
+Upadków nie liczono.

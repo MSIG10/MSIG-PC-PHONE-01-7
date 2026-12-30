@@ -1,0 +1,12 @@
+partdown 3
+part "Sprężyna o stałej sile" {
+  material "301 stainless" (density: 7900 kg/m3)
+  color "#9aa5ab"
+  bought
+  // rough: zwinięta taśma 8 mm, siła około 10 N, grubość taśmy pokazana z zapasem
+  sketch reel_plan on xy(22 mm) { a = circle(d: 12 mm, center: [98.6 mm, 6.6 mm]) - circle(d: 7 mm, center: [98.6 mm, 6.6 mm]) }
+  reel = extrude(reel_plan, 8 mm)
+  sketch tape_plan on xz(-12.6 mm) { a0 = rect(62 mm, 8 mm, center: [67.6 mm, 26 mm]) }
+  tape = extrude(tape_plan, 0.25 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

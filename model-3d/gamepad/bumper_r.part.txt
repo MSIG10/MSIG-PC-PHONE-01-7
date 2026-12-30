@@ -1,0 +1,16 @@
+partdown 3
+part "Górny przycisk, prawy" {
+  material "PA12"
+  color "#2f3a40"
+  made by print(process: "SLS")
+  or made by mold, material "ABS"
+  or made by print(process: "FDM"), material "PETG"
+  // Krótki przycisk nad spustem
+  sketch bar_plan on xz(-2.6 mm) { a0 = rect(24 mm, 6.6 mm, center: [120 mm, 44.3 mm]) }
+  bar = extrude(bar_plan, 8.6 mm)
+  soft = fillet(edges(bar.end + bar.start, bar.sides), 1 mm)
+  // Kołnierz nie pozwala mu wypaść
+  sketch flange_plan on xz(-2.4 mm) { a0 = rect(27.9 mm, 1.3 mm, center: [119.25 mm, 41.05 mm]) }
+  flange = extrude(flange_plan, 8.2 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

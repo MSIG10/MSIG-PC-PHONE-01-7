@@ -1,0 +1,52 @@
+partdown 3
+part "Obraz widoczny przez szkło" {
+  material "Glass and OLED" (density: 2500 kg/m3)
+  color "#22292d"
+  mass 0.01 g
+  bought
+  // rough: tylko rysunek przykładowej biblioteki gier, w rzeczywistości obraz świeci spod przezroczystego szkła
+  sketch back_plan on xz(6.84 mm) { a0 = rect(161.4 mm, 74.4 mm, center: [0, 0], corner: 5.2 mm) - circle(d: 4.2 mm, center: [-73.5 mm, 0]) }
+  back = extrude(back_plan, 0.03 mm)
+  color back.end "#16222b"
+  sketch sky_plan on xz(6.84 mm) { a0 = rect(96 mm, 40 mm, center: [-22 mm, 9 mm], corner: 3 mm) }
+  sky = extrude(sky_plan, 0.04 mm)
+  color sky.end "#e9a766"
+  sketch sun_plan on xz(6.84 mm) { a0 = circle(d: 15 mm, center: [-4 mm, 13 mm]) }
+  sun = extrude(sun_plan, 0.05 mm)
+  color sun.end "#f7dfa8"
+  sketch far_plan on xz(6.84 mm) { a0 = rect(96 mm, 40 mm, center: [-22 mm, 9 mm], corner: 3 mm) & polygon([[-80 mm, -20 mm], [-80 mm, 2 mm], [-58 mm, 14 mm], [-44 mm, 4 mm], [-28 mm, 17 mm], [-10 mm, 3 mm], [4 mm, 10 mm], [18 mm, 1 mm], [40 mm, 9 mm], [40 mm, -20 mm]]) }
+  far = extrude(far_plan, 0.06 mm)
+  color far.end "#a8573f"
+  sketch near_plan on xz(6.84 mm) { a0 = rect(96 mm, 40 mm, center: [-22 mm, 9 mm], corner: 3 mm) & polygon([[-80 mm, -20 mm], [-80 mm, -4 mm], [-52 mm, 2 mm], [-30 mm, -5 mm], [-6 mm, 0 mm], [14 mm, -6 mm], [40 mm, -1 mm], [40 mm, -20 mm]]) }
+  near = extrude(near_plan, 0.07 mm)
+  color near.end "#4b3340"
+  sketch tiles_a_plan on xz(6.84 mm) { a0 = rect(36 mm, 18.5 mm, center: [50 mm, 19.75 mm], corner: 2.5 mm) }
+  tiles_a = extrude(tiles_a_plan, 0.04 mm)
+  color tiles_a.end "#2f6f9f"
+  sketch tiles_b_plan on xz(6.84 mm) { a0 = rect(36 mm, 18.5 mm, center: [50 mm, -1.75 mm], corner: 2.5 mm) }
+  tiles_b = extrude(tiles_b_plan, 0.04 mm)
+  color tiles_b.end "#3f8a73"
+  sketch tiles_c_plan on xz(6.84 mm) { a0 = rect(30 mm, 13 mm, center: [-55 mm, -20.5 mm], corner: 2 mm) }
+  tiles_c = extrude(tiles_c_plan, 0.04 mm)
+  color tiles_c.end "#7a5a9a"
+  sketch tiles_d_plan on xz(6.84 mm) { a0 = rect(30 mm, 13 mm, center: [-22 mm, -20.5 mm], corner: 2 mm) }
+  tiles_d = extrude(tiles_d_plan, 0.04 mm)
+  color tiles_d.end "#b85a4a"
+  sketch tiles_e_plan on xz(6.84 mm) { a0 = rect(30 mm, 13 mm, center: [11 mm, -20.5 mm], corner: 2 mm) }
+  tiles_e = extrude(tiles_e_plan, 0.04 mm)
+  color tiles_e.end "#b88a3a"
+  sketch shapes_plan on xz(6.84 mm) { a0 = circle(d: 7 mm, center: [50 mm, 19.75 mm]) - circle(d: 3.6 mm, center: [50 mm, 19.75 mm])
+    a1 = polygon([[46.6 mm, -5 mm], [53.4 mm, -5 mm], [50 mm, 1.4 mm]])
+    a2 = rect(5 mm, 5 mm, center: [-55 mm, -20.5 mm], turn: 45 deg)
+    a3 = circle(d: 5.4 mm, center: [-22 mm, -20.5 mm])
+    a4 = rect(7 mm, 1.8 mm, center: [11 mm, -20.5 mm]) + rect(1.8 mm, 7 mm, center: [11 mm, -20.5 mm]) }
+  shapes = extrude(shapes_plan, 0.06 mm)
+  color shapes.end "#f4ead8"
+  sketch words_plan on xz(6.84 mm) { a0 = text("Biblioteka gier", height: 3.2 mm, font: bold, at: [-68 mm, 31.2 mm])
+    a1 = text("08:05", height: 3.2 mm, font: bold, at: [56 mm, 31.2 mm])
+    a2 = text("Kanion", height: 4.4 mm, font: bold, at: [-65 mm, -6.5 mm])
+    a3 = text("A  Graj    B  Wstecz", height: 3 mm, font: bold, at: [27 mm, -34 mm]) }
+  words = extrude(words_plan, 0.08 mm)
+  color words.end "#f4ead8"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

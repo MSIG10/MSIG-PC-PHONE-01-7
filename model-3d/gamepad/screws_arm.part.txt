@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby M3 szyny" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  sketch heads_plan on xz(-20.8 mm) { a0 = circle(d: 5.6 mm, center: [-48.5 mm, 26 mm])
+    a1 = circle(d: 5.6 mm, center: [-57 mm, 26 mm]) }
+  heads = extrude(heads_plan, 1.65 mm)
+  sketch rods_plan on xz(-19.2 mm) { a0 = circle(d: 2.5 mm, center: [-48.5 mm, 26 mm])
+    a1 = circle(d: 2.5 mm, center: [-57 mm, 26 mm]) }
+  rods = extrude(rods_plan, 6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,79 @@
+partdown 3
+part "Przód, prawy uchwyt" {
+  material "PA12"
+  color "#dcd3c2"
+  made by print(process: "SLS")
+  or made by mold, material "ABS"
+  or made by print(process: "FDM"), material "PETG"
+  // Obrys uchwytu widziany od przodu
+  sketch body_plan on xz(-3 mm) { a0 = polygon([[76.2 mm, 44.5 mm], [134 mm, 46.5 mm], [143 mm, 30 mm], [142 mm, -46 mm], [131 mm, -66 mm], [112 mm, -64 mm], [103 mm, -45.5 mm], [76.2 mm, -44.5 mm]], corner: [2.5 mm, 9 mm, 14 mm, 22 mm, 11 mm, 8 mm, 7 mm, 2.5 mm]) }
+  body = extrude(body_plan, 12.3 mm)
+  // Miękka krawędź pod kciuk
+  soft = fillet(edges(body.end, body.sides), 2.5 mm)
+  // Miejsce na koniec telefonu w etui, z luzem 0,3 mm
+  sketch pocket_plan on xz(7.8 mm) { a0 = rect(26.2 mm, 83.8 mm, center: [73.1 mm, 0 mm]) }
+  pocket = cut(pocket_plan, depth: 12.8 mm)
+  // Warga trzyma brzeg etui i nie zasłania obrazu
+  sketch window_plan on xz(12 mm) { a0 = rect(23.6 mm, 78.4 mm, center: [71.8 mm, 0 mm], corner: 4 mm) }
+  window = cut(window_plan, depth: 5 mm)
+  // Wnętrze na płytkę i drążek
+  sketch hollow_plan on xz(7.1 mm) { a0 = offset(polygon([[76.2 mm, 44.5 mm], [134 mm, 46.5 mm], [143 mm, 30 mm], [142 mm, -46 mm], [131 mm, -66 mm], [112 mm, -64 mm], [103 mm, -45.5 mm], [76.2 mm, -44.5 mm]], corner: [2.5 mm, 9 mm, 14 mm, 22 mm, 11 mm, 8 mm, 7 mm, 2.5 mm]), -2.4 mm) & rect(68.3 mm, 160 mm, center: [125.85 mm, 0 mm]) }
+  hollow = cut(hollow_plan, depth: 12.1 mm)
+  // Słupki na wkręty M2,5
+  sketch posts_plan on xz(-3 mm) { a0 = circle(d: 6.4 mm, center: [101.5 mm, 40 mm])
+    a1 = circle(d: 6.4 mm, center: [136 mm, 3 mm])
+    a2 = circle(d: 6.4 mm, center: [122 mm, -50 mm])
+    a3 = circle(d: 6.4 mm, center: [97 mm, -30 mm]) }
+  posts = extrude(posts_plan, 10.3 mm)
+  sketch taps_plan on xz(6 mm) { a0 = circle(d: 2.1 mm, center: [101.5 mm, 40 mm])
+    a1 = circle(d: 2.1 mm, center: [136 mm, 3 mm])
+    a2 = circle(d: 2.1 mm, center: [122 mm, -50 mm])
+    a3 = circle(d: 2.1 mm, center: [97 mm, -30 mm]) }
+  taps = cut(taps_plan, depth: 10 mm)
+  // Dwa słupki pod płytkę drążka
+  sketch stick_posts_plan on xz(-7.75 mm) { a0 = circle(d: 4.8 mm, center: [113 mm, -29 mm])
+    a1 = circle(d: 4.8 mm, center: [113 mm, -1 mm]) }
+  stick_posts = extrude(stick_posts_plan, 15.05 mm)
+  sketch stick_taps_plan on xz(0 mm) { a0 = circle(d: 1.7 mm, center: [113 mm, -29 mm])
+    a1 = circle(d: 1.7 mm, center: [113 mm, -1 mm]) }
+  stick_taps = cut(stick_taps_plan, depth: 9 mm)
+  // Komora kieruje dźwięk głośnika telefonu do przodu, w stronę gracza
+  sketch sound_plan on xz(7.8 mm) { a0 = rect(3.2 mm, 14.1 mm, center: [87.6 mm, 22.45 mm]) }
+  sound = cut(sound_plan, depth: 12.8 mm)
+  sketch slits_plan on xz(12 mm) { a0 = slot(from: [88 mm, 16.6 mm], to: [88 mm, 18.6 mm], width: 1.7 mm)
+    a1 = slot(from: [88 mm, 21.2 mm], to: [88 mm, 23.2 mm], width: 1.7 mm)
+    a2 = slot(from: [88 mm, 25.8 mm], to: [88 mm, 27.8 mm], width: 1.7 mm)
+    a3 = circle(d: 1.7 mm, center: [87.9 mm, -17.5 mm]) }
+  slits = cut(slits_plan, depth: 5 mm)
+  // Kanał mikrofonu na dole telefonu
+  sketch mic_room_plan on xz(7.8 mm) { a0 = rect(3.2 mm, 3.8 mm, center: [87.6 mm, -17.5 mm]) }
+  mic_room = cut(mic_room_plan, depth: 12.8 mm)
+  // Dwa okna na wtyki USB-C z luzem, żeby wtyki same trafiały w porty
+  sketch plug_plan on yz(95 mm) { a = rect(7.6 mm, 13.2 mm, center: [0 mm, 7.5 mm], corner: 1.6 mm)
+    b = rect(7.6 mm, 13.2 mm, center: [0 mm, -7.5 mm], corner: 1.6 mm) }
+  plug_windows = cut(plug_plan, depth: 12 mm)
+  // Miejsce na płytkę z wtykami
+  sketch plug_seat_plan on xz(6.8 mm) { a0 = rect(4 mm, 28.8 mm, center: [90.7 mm, 0 mm]) }
+  plug_seat = cut(plug_seat_plan, depth: 11.8 mm)
+  // Port ładowania na dolnej krawędzi, przewód schodzi w dół
+  sketch port_plan on xy(-30 mm) { a = slot(from: [90.7 mm, -1.57 mm], to: [96.3 mm, -1.57 mm], width: 3.7 mm) }
+  port = cut(port_plan, depth: 30 mm)
+  // Otwór drążka
+  sketch stick_hole_plan on xz(12 mm) { a0 = circle(d: 20.6 mm, center: [113 mm, -15 mm]) }
+  stick_hole = cut(stick_hole_plan, depth: 5.5 mm)
+  color stick_hole.wall(a0.rim) "#2f3a40"
+  // Cztery przyciski, A na dole, B po prawej, X po lewej, Y na górze
+  sketch face_holes_plan on xz(12 mm) { a0 = circle(d: 9.8 mm, center: [115 mm, 9.4 mm])
+    a1 = circle(d: 9.8 mm, center: [124.6 mm, 19 mm])
+    a2 = circle(d: 9.8 mm, center: [105.4 mm, 19 mm])
+    a3 = circle(d: 9.8 mm, center: [115 mm, 28.6 mm]) }
+  face_holes = cut(face_holes_plan, depth: 5.5 mm)
+  // Dwa małe przyciski
+  sketch small_holes_plan on xz(12 mm) { a0 = rect(7.5 mm, 4.1 mm, center: [96.5 mm, 31 mm], corner: 1.9 mm)
+    a1 = circle(d: 6.9 mm, center: [96 mm, -19 mm]) }
+  small_holes = cut(small_holes_plan, depth: 5.5 mm)
+  // Wycięcie na górny przycisk
+  sketch bumper_seat_plan on xz(6.3 mm) { a0 = rect(24.8 mm, 18 mm, center: [120 mm, 51 mm]) }
+  bumper_seat = cut(bumper_seat_plan, depth: 11.3 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

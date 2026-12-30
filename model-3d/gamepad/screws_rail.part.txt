@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby M3 prowadnicy" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  sketch heads_plan on xz(-23 mm) { a0 = circle(d: 5.6 mm, center: [10 mm, 26 mm])
+    a1 = circle(d: 5.6 mm, center: [22 mm, 26 mm]) }
+  heads = extrude(heads_plan, 1.15 mm)
+  sketch rods_plan on xz(-21.9 mm) { a0 = circle(d: 2.6 mm, center: [10 mm, 26 mm])
+    a1 = circle(d: 2.6 mm, center: [22 mm, 26 mm]) }
+  rods = extrude(rods_plan, 12.9 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

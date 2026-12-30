@@ -1,0 +1,18 @@
+partdown 3
+part "Krzyżak" {
+  material "PA12"
+  color "#2f3a40"
+  made by print(process: "SLS")
+  or made by mold, material "ABS"
+  or made by print(process: "FDM"), material "PETG"
+  // Cztery kierunki
+  sketch cross_plan on xz(7 mm) { a0 = rect(22 mm, 7.2 mm, center: [-111 mm, -16 mm], corner: 0.8 mm) + rect(7.2 mm, 22 mm, center: [-111 mm, -16 mm], corner: 0.8 mm) }
+  cross = extrude(cross_plan, 4 mm)
+  // Zagłębienie pośrodku prowadzi kciuk
+  sketch dish_plan on xy(-16 mm) { a = polygon([[-111 mm, -10.2 mm], [-106 mm, -11.3 mm], [-111 mm, -11.3 mm]]) }
+  dish = cut(dish_plan, axis: y, at: -111 mm)
+  // Stopka zatrzymuje krzyżak pod obudową
+  sketch foot_plan on xz(5.1 mm) { a0 = circle(d: 17 mm, center: [-111 mm, -16 mm]) }
+  foot = extrude(foot_plan, 1.92 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

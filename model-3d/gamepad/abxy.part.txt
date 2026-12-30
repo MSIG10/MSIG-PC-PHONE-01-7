@@ -1,0 +1,29 @@
+partdown 3
+part "Przyciski A B X Y" {
+  material "PA12"
+  color "#2f3a40"
+  made by print(process: "SLS")
+  or made by mold, material "ABS"
+  or made by print(process: "FDM"), material "PETG"
+  // Wystają 1,7 mm ponad obudowę
+  sketch caps_plan on xz(7 mm) { a0 = circle(d: 9.3 mm, center: [115 mm, 9.4 mm])
+    a1 = circle(d: 9.3 mm, center: [124.6 mm, 19 mm])
+    a2 = circle(d: 9.3 mm, center: [105.4 mm, 19 mm])
+    a3 = circle(d: 9.3 mm, center: [115 mm, 28.6 mm]) }
+  caps = extrude(caps_plan, 4 mm)
+  soft = fillet(edges(caps.end, caps.sides), 0.8 mm)
+  // Skrzydełka zatrzymują przycisk pod obudową
+  sketch flanges_plan on xz(5.1 mm) { a0 = circle(d: 9.2 mm, center: [115 mm, 9.4 mm]) + rect(2.4 mm, 11.2 mm, center: [115 mm, 9.4 mm])
+    a1 = circle(d: 9.2 mm, center: [124.6 mm, 19 mm]) + rect(2.4 mm, 11.2 mm, center: [124.6 mm, 19 mm])
+    a2 = circle(d: 9.2 mm, center: [105.4 mm, 19 mm]) + rect(2.4 mm, 11.2 mm, center: [105.4 mm, 19 mm])
+    a3 = circle(d: 9.2 mm, center: [115 mm, 28.6 mm]) + rect(2.4 mm, 11.2 mm, center: [115 mm, 28.6 mm]) }
+  flanges = extrude(flanges_plan, 1.92 mm)
+  // Neutralne litery bez znaków towarowych
+  sketch letters_plan on xz(12 mm) { la = text("A", height: 4 mm, font: bold, at: [115 mm, 7.4 mm], align: center)
+    lb = text("B", height: 4 mm, font: bold, at: [124.6 mm, 17 mm], align: center)
+    lx = text("X", height: 4 mm, font: bold, at: [105.4 mm, 17 mm], align: center)
+    ly = text("Y", height: 4 mm, font: bold, at: [115 mm, 26.6 mm], align: center) }
+  letters = cut(letters_plan, depth: 1.35 mm)
+  color letters.floor "#f4ead8"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

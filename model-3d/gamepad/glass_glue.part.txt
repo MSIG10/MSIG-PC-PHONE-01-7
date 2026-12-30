@@ -1,0 +1,10 @@
+partdown 3
+part "Klej szkła" {
+  material "Silicone adhesive" (density: 1000 kg/m3)
+  color "#e9f1f2"
+  bought
+  // rough: klej na całej powierzchni, 0,25 mm według karty dostawcy szkieł z klejem AB, bez pustki nad ekranem
+  sketch plan on xz(6.26 mm) { outline = rect(75.4 mm, 162.4 mm, center: [0, 83.5 mm], corner: 5.7 mm) }
+  glue = extrude(plan, 0.25 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

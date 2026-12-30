@@ -1,0 +1,17 @@
+partdown 3
+part "Dwa wtyki USB-C" {
+  material "USB connectors" (density: 2500 kg/m3)
+  color "#2b3033"
+  bought
+  // rough: dwa wtyki na jednej małej płytce, płytka pływa 0,6 mm w każdą stronę
+  sketch base_plan on yz(88.9 mm) { a = rect(12.4 mm, 27.6 mm, center: [0 mm, 0 mm], corner: 1 mm) }
+  base = extrude(base_plan, 3 mm)
+  sketch grip_plan on yz(83.8 mm) { a = rect(6.4 mm, 12 mm, center: [0 mm, 7.5 mm], corner: 1.4 mm)
+    b = rect(6.4 mm, 12 mm, center: [0 mm, -7.5 mm], corner: 1.4 mm) }
+  grips = extrude(grip_plan, 5.2 mm)
+  sketch shell_plan on yz(77.2 mm) { a = slot(from: [0 mm, 4.61 mm], to: [0 mm, 10.39 mm], width: 2.56 mm)
+    b = slot(from: [0 mm, -10.39 mm], to: [0 mm, -4.61 mm], width: 2.56 mm) }
+  shells = extrude(shell_plan, 6.65 mm)
+  color shells "#d5d9db"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
