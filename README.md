@@ -8,7 +8,7 @@ Telefon, który jest komputerem PC.
 
 [English summary](README.en.md)
 
-Projekt telefonu z ekranem 7 cali, zwykłym procesorem x86-64 i dwoma portami USB-C. Ma działać na nim zwykły Windows 11 i zwykły Linux, instalowane z pendrive'a.
+Projekt telefonu z ekranem 7 cali o proporcjach 19,5:9, zwykłym procesorem x86-64 i dwoma portami USB-C. Ma działać na nim zwykły Windows 11 i zwykły Linux, instalowane z pendrive'a.
 
 ## Tył telefonu
 
@@ -95,7 +95,7 @@ To są założenia projektu, niesprawdzone na prototypie.
 | --- | --- |
 | Procesor | Intel Core Ultra 5 226V, 16 GB RAM w obudowie ([pełna specyfikacja](dokumentacja/procesor.md)) |
 | Dysk | wymienny SSD NVMe M.2 2230 |
-| Ekran | OLED 7 cali, ok. 1280 x 2772 |
+| Ekran | OLED 7 cali, proporcje 19,5:9, ok. 1280 x 2772 |
 | Porty | 2x USB-C (USB4), bez Jacka i tacki SIM |
 | Łączność | 5G z eSIM, Wi-Fi 7, Bluetooth, NFC |
 | Czujniki z przodu | światło i zbliżenie, pod ekranem |
