@@ -35,11 +35,51 @@ The sliding pad grips the phone in its case from both sides and connects over US
 
 **The pad has no electronics yet:** its boards and plugs still have to be designed. Strength is an estimate and nobody has tested the prints.
 
-## System and games
+## Updates like on a regular PC
+
+**You decide how long you use the phone, not its maker.** You update the system as on any PC: from Fedora 45 to 46, 47 and later, and Windows 11 to its next versions. You can also install a different system from a USB drive at any time.
+
+On many Android phones the maker decides when new versions stop. Today they promise [from about 2 to 7 years](https://heise.de/-11163863), depending on the model. Here there is no such date: when one system drops this processor, you can move to another.
+
+In short, keep in mind:
+
+- You have to move to each new version yourself. One Fedora release gets [about 13 months](https://endoflife.date/fedora) of support.
+- A future Windows may have higher requirements. Microsoft has not announced a successor to Windows 11 yet.
+- UEFI and some drivers depend on separate suppliers.
+
+## Choice of systems
+
+The phone has a regular x86-64 processor, the Intel Core Ultra 5 226V from the Lunar Lake family. Linux has had stable support for its graphics [since kernel 6.12](https://phoronix.com/news/Linux-6.12-Released). **No system has been tested on this phone yet, because there is no prototype.** As of 30 December 2026.
+
+### Main
+
+| System | x86-64 version | This processor |
+| --- | --- | --- |
+| Windows 11 | yes | [Microsoft's list](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-25h2-supported-intel-processors) includes Core Ultra Series 2, and laptops with the 226V ship with Windows 11 |
+| [Fedora KDE Plasma Desktop](https://fedoraproject.org/kde/download/) | yes | kernel newer than 6.12 |
+| Ubuntu | yes | a Dell laptop with the 226V is [certified for Ubuntu 24.04 LTS](https://ubuntu.com/certified/202410-35905) |
+| [Debian 13](https://www.gamingonlinux.com/2025/08/debian-13-trixie-released-with-linux-kernel-6-12/) | yes | kernel 6.12 |
+| [openSUSE Leap 16](https://itsfoss.com/news/opensuse-leap-16-release/) | yes | kernel 6.12 |
+| [Arch Linux](https://www.archlinux.org/download/) | yes | always a recent kernel |
+| [Bazzite](https://docs.bazzite.gg/General/FAQ/), for gaming | yes | supports Intel Arc graphics, but handhelds with it still lack some features |
+
+### Experimental
+
+| System | x86-64 version | What is known |
+| --- | --- | --- |
+| [Fedora KDE Plasma Mobile](https://fedoraproject.org/spins/kde-mobile/download/) | yes | touch interface on the same Fedora |
+| [Nura](https://computingforgeeks.com/install-nura-postmarketos/), formerly postmarketOS | yes, one image for PCs | Plasma Mobile or Phosh; needs Secure Boot turned off |
+| SteamOS, for gaming | yes | a beta version [ran on the MSI Claw 8](https://www.club386.com/look-out-steam-deck-steamos-now-runs-on-intel-handhelds/) with a processor from the same family |
+| [Bliss OS](https://sourceforge.net/projects/blissos-x86/), Android for PCs | yes | runs without a virtual machine; support for this processor is unconfirmed |
+| LineageOS | officially only for a [virtual machine](https://wiki.lineageos.org/libvirt-qemu) | would need separate porting to run on the phone itself |
+| Ubuntu Touch | [only the old 16.04 version](https://devices.ubuntu-touch.io/device/x86/) | no current release for PCs, so it would need porting |
+
+Touch, cameras, modem, sound and sleep will have to be checked separately in every system. For example, users report [the display freezing after sleep](https://discussion.fedoraproject.org/t/lunar-lake-arc-130v-140v-graphic-freezing-on-resume-from-suspend/199710) on laptops with this processor family.
+
+## Games
 
 These are design goals, not yet tested on a prototype.
 
-- **Updates straight from the system makers.** Windows 11 updates should come from Microsoft and Fedora updates from the Fedora Project, as on any PC, without waiting for a phone maker. There is no preset date when the phone stops getting them, but nobody can promise them forever. You need to move to newer versions: a [Fedora](https://endoflife.date/fedora) release usually gets about 13 months of support, and a [Windows 11 Home and Pro](https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro) version about 24 months. UEFI and some drivers depend on separate suppliers.
 - **PC games without processor emulation.** The phone has a regular x86-64 processor, so Windows games should run in Windows 11 as on other computers with this chip.
 - **Steam** runs on Windows and Linux. On Linux, [Proton](https://partner.steamgames.com/doc/steamhardware/proton?language=english) runs many Windows games, but not all. Games with kernel-level anti-cheat, for example, do not work.
 - **Epic Games Launcher** runs on Windows. Linux has an official Preview version, [including Fedora 43 and newer](https://www.gamingonlinux.com/2026/11/epic-games-launcher-preview-now-supported-across-fedora-ubuntu-and-debian/). Many games need a compatibility layer there.

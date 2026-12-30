@@ -35,11 +35,51 @@ Rozsuwany pad obejmuje telefon w etui z obu stron i łączy się przez USB-C, be
 
 **Elektroniki pada jeszcze nie ma:** płytki i wtyki trzeba dopiero zaprojektować. Wytrzymałość jest oszacowana, a wydruków nikt jeszcze nie sprawdził.
 
-## System i gry
+## Aktualizacje jak w zwykłym komputerze
+
+**To Ty decydujesz, jak długo używasz telefonu, a nie jego producent.** System aktualizujesz tak jak na zwykłym PC: z Fedory 45 przechodzisz na 46, 47 i kolejne, a w Windows 11 na następne wersje. Możesz też w każdej chwili zainstalować inny system z pendrive'a.
+
+W wielu telefonach z Androidem o końcu nowych wersji decyduje producent. Dziś obiecuje on [od około 2 do 7 lat](https://heise.de/-11163863), zależnie od modelu. Tutaj takiej daty nie ma: gdy jeden system przestanie wspierać ten procesor, możesz przejść na inny.
+
+W skrócie, o czym pamiętać:
+
+- Na nową wersję trzeba przejść samemu. Jedno wydanie Fedory ma [około 13 miesięcy](https://endoflife.date/fedora) wsparcia.
+- Przyszły Windows może mieć wyższe wymagania. Następcy Windows 11 Microsoft jeszcze nie zapowiedział.
+- UEFI i część sterowników zależą od osobnych dostawców.
+
+## Systemy do wyboru
+
+Telefon ma zwykły procesor x86-64, Intel Core Ultra 5 226V z rodziny Lunar Lake. Linux ma stabilną obsługę jego grafiki [od jądra 6.12](https://phoronix.com/news/Linux-6.12-Released). **Żadnego systemu nie sprawdzono jeszcze na tym telefonie, bo nie ma prototypu.** Stan na 30 grudnia 2026.
+
+### Główne
+
+| System | Wersja x86-64 | Ten procesor |
+| --- | --- | --- |
+| Windows 11 | tak | [lista Microsoftu](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-25h2-supported-intel-processors) obejmuje Core Ultra Series 2, a laptopy z 226V mają fabryczny Windows 11 |
+| [Fedora KDE Plasma Desktop](https://fedoraproject.org/kde/download/) | tak | jądro nowsze niż 6.12 |
+| Ubuntu | tak | laptop Dell z 226V ma [certyfikat Ubuntu 24.04 LTS](https://ubuntu.com/certified/202410-35905) |
+| [Debian 13](https://www.gamingonlinux.com/2025/08/debian-13-trixie-released-with-linux-kernel-6-12/) | tak | jądro 6.12 |
+| [openSUSE Leap 16](https://itsfoss.com/news/opensuse-leap-16-release/) | tak | jądro 6.12 |
+| [Arch Linux](https://www.archlinux.org/download/) | tak | zawsze nowe jądro |
+| [Bazzite](https://docs.bazzite.gg/General/FAQ/), do gier | tak | obsługuje grafikę Intel Arc, ale w handheldach z nią brakuje jeszcze części funkcji |
+
+### Eksperymentalne
+
+| System | Wersja x86-64 | Co wiadomo |
+| --- | --- | --- |
+| [Fedora KDE Plasma Mobile](https://fedoraproject.org/spins/kde-mobile/download/) | tak | interfejs dotykowy na tej samej Fedorze |
+| [Nura](https://computingforgeeks.com/install-nura-postmarketos/), dawniej postmarketOS | tak, wspólny obraz dla PC | Plasma Mobile lub Phosh; wymaga wyłączenia Secure Boot |
+| SteamOS, do gier | tak | wersja beta [działała na MSI Claw 8](https://www.club386.com/look-out-steam-deck-steamos-now-runs-on-intel-handhelds/) z procesorem z tej samej rodziny |
+| [Bliss OS](https://sourceforge.net/projects/blissos-x86/), Android na PC | tak | działa bez maszyny wirtualnej; obsługa tego procesora niepotwierdzona |
+| LineageOS | oficjalnie tylko do [maszyny wirtualnej](https://wiki.lineageos.org/libvirt-qemu) | na samym telefonie wymagałby osobnego przystosowania |
+| Ubuntu Touch | [tylko stara wersja 16.04](https://devices.ubuntu-touch.io/device/x86/) | nie ma aktualnego wydania dla PC, więc wymagałby przystosowania |
+
+W każdym systemie trzeba będzie osobno sprawdzić dotyk, aparaty, modem, dźwięk i usypianie. Przykład: użytkownicy zgłaszają [zawieszanie się obrazu po uśpieniu](https://discussion.fedoraproject.org/t/lunar-lake-arc-130v-140v-graphic-freezing-on-resume-from-suspend/199710) na laptopach z tą rodziną procesorów.
+
+## Gry
 
 To są założenia projektu, niesprawdzone na prototypie.
 
-- **Aktualizacje prosto od twórców systemu.** Aktualizacje Windows 11 mają przychodzić od Microsoftu, a Fedory od projektu Fedora, tak jak na zwykłym komputerze, bez czekania na producenta telefonu. Nie ma z góry ustalonej daty, po której telefon przestaje je dostawać, ale nikt nie może obiecać ich na zawsze. Trzeba przechodzić na kolejne wersje: wydanie [Fedory](https://endoflife.date/fedora) ma zwykle ok. 13 miesięcy wsparcia, a wersja [Windows 11 Home i Pro](https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro) ok. 24 miesięcy. UEFI i część sterowników zależą od osobnych dostawców.
 - **Gry na PC bez emulacji procesora.** Telefon ma zwykły procesor x86-64, więc gry dla Windows mają działać w Windows 11 tak jak na innych komputerach z tym układem.
 - **Steam** działa w Windows i w Linuksie. W Linuksie wiele gier dla Windows uruchamia [Proton](https://partner.steamgames.com/doc/steamhardware/proton?language=english), ale nie wszystkie. Nie działają na przykład gry z zabezpieczeniem przed oszustwami w jądrze systemu.
 - **Epic Games Launcher** działa w Windows. Dla Linuksa jest oficjalna wersja Preview, [także dla Fedory 43 i nowszych](https://www.gamingonlinux.com/2026/11/epic-games-launcher-preview-now-supported-across-fedora-ubuntu-and-debian/). Wiele gier potrzebuje tam warstwy zgodności.
