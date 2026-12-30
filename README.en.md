@@ -6,7 +6,7 @@ A phone that is a PC.
 
 A concept design for a 7-inch phone built around a regular x86-64 processor (Intel Core Ultra 5 226V, 16 GB RAM) and two USB-C ports. The goal is to install ordinary Windows 11 or Linux from a USB drive.
 
-> **This is an early concept. Nothing has been built or tested.** The boards have no routing and no real footprints, so do not send them to manufacturing. Lithium batteries can catch fire: an engineer experienced with lithium battery packs must review the pack, charging and protection before anyone builds this. See [BEZPIECZENSTWO.md](BEZPIECZENSTWO.md) (safety, in Polish and English).
+> **This is an early concept. Nothing has been built or tested.** The boards have no routing and no real footprints, so do not send them to manufacturing. Lithium batteries can catch fire: an engineer experienced with lithium battery packs must review the pack, charging and protection before anyone builds this. The 3D models and the STEP, STL and DXF files also need review by a qualified mechanical engineer before use. See [BEZPIECZENSTWO.md](BEZPIECZENSTWO.md) (safety, in Polish and English).
 
 The full documentation is in Polish: [dokumentacja/projekt.md](dokumentacja/projekt.md). Capacity, charging, thermal and strength figures are calculations, not measurements.
 

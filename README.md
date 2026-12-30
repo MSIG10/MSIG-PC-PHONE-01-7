@@ -6,7 +6,7 @@ Telefon, który jest komputerem PC.
 
 Projekt telefonu z ekranem 7 cali, zwykłym procesorem x86-64 i dwoma portami USB-C. Ma działać na nim zwykły Windows 11 i zwykły Linux, instalowane z pendrive'a.
 
-> **To projekt wstępny. Nic nie zostało jeszcze zbudowane ani przetestowane.** Płytki nie mają ścieżek ani prawdziwych pól lutowniczych, więc nie wysyłaj ich do produkcji. Bateria litowa może się zapalić, dlatego pakiet, ładowanie i zabezpieczenia musi najpierw sprawdzić elektronik z doświadczeniem w bateriach litowych. Przeczytaj [BEZPIECZENSTWO.md](BEZPIECZENSTWO.md).
+> **To projekt wstępny. Nic nie zostało jeszcze zbudowane ani przetestowane.** Płytki nie mają ścieżek ani prawdziwych pól lutowniczych, więc nie wysyłaj ich do produkcji. Bateria litowa może się zapalić, dlatego pakiet, ładowanie i zabezpieczenia musi najpierw sprawdzić elektronik z doświadczeniem w bateriach litowych. Modele 3D i pliki STEP, STL i DXF też musi przed użyciem sprawdzić osoba z doświadczeniem w konstrukcji. Przeczytaj [BEZPIECZENSTWO.md](BEZPIECZENSTWO.md).
 
 ![Wnętrze telefonu od tyłu: płyta główna, dwa ogniwa i płytka z portami](obrazy/wnetrze-dwie-tasmy.png)
 
