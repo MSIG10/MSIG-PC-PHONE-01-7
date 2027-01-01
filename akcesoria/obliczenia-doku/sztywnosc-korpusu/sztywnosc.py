@@ -1,7 +1,7 @@
 # Sztywność korpusu doku: gmsh + CalculiX. Materiał jednolity, celowo osłabiony (PETG z druku): E 900 MPa, wytrzymałość 15 MPa
 import gmsh,numpy as np,subprocess,math,sys,os
 S,C=math.sin(math.radians(20)),math.cos(math.radians(20))
-TU=os.path.dirname(os.path.abspath(__file__)); os.makedirs('ccx',exist_ok=True); os.chdir('ccx')   # użycie: sztywnosc.py stary nowy
+TU=os.path.dirname(os.path.abspath(__file__)); os.makedirs('ccx',exist_ok=True); os.chdir('ccx')   # użycie: sztywnosc.py nowy
 def pt(v,n): return np.array([0,-22+v*S-n*C,25+v*C+n*S])
 def loc(p): d=p-np.array([0,-22,25]); return d[:,1]*S+d[:,2]*C, -d[:,1]*C+d[:,2]*S   # v, n
 def go(k,h=3.):

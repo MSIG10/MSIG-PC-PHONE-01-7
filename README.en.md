@@ -74,7 +74,9 @@ Print files and notes in Polish are in [podstawka-podrozna](podstawka-podrozna/)
 
 Both are shown in the first picture. The phone sits low in them so it is harder to tip over.
 
-![The dock without the phone before and after the fix, with the fan now open, a section with the air path, and the charging stand from the side with and without the wedge; captions in Polish](obrazy/przelot-i-ladowarka.png)
+![The Qi2 charging stand with and without the phone, in section and from below; captions in Polish](obrazy/podstawka-qi2.png)
+
+![The dock with the phone, from the back and in section with the air path; captions in Polish](obrazy/dok-do-monitora.png)
 
 > **Have an older dock body file?** Until about 2:00 UTC on 1 January 2027, `korpus-doku.stl` had a fault: a thin membrane covered the fan opening. Download the new body together with the new base (`dno-doku.stl`), because they only fit each other.
 

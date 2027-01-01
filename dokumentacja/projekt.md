@@ -165,10 +165,6 @@ Wszystkie główne podzespoły, taśmy i śruby mieszczą się w obudowie 80 x 1
 
 Płyta główna leży teraz nad baterią i ma kształt litery L. Jej ramię wypełnia miejsce między aparatami a górnym głośnikiem. Obudowa zostaje bez zmian.
 
-![Wnętrze telefonu od tyłu: aparaty, dwa głośniki, komora parowa, cewka z magnesami Qi2 i antena NFC nad baterią](../obrazy/wnetrze-nfc-qi2.png)
-
-*Wnętrze telefonu od tyłu: aparaty, dwa głośniki, komora parowa, cewka z magnesami Qi2 i antena NFC nad baterią*
-
 Po sześć otworów głośnika jest na górnej i na dolnej krawędzi. Dodałem po jednym na każdej, a wytrzymałości ramy z tą zmianą nie liczyłem ponownie.
 
 Taki układ skraca taśmę aparatów z ponad 10 cm do około 1 cm, ale ma też koszty:
@@ -588,25 +584,21 @@ Każde akcesorium ma nazwę. Z przodu jest tylko małe logo w lewym dolnym rogu,
 
 - **Kod na akcesoriach** otwiera stronę projektu na GitHubie. Jest na naklejce w płytkim zagłębieniu, a na etui jako nadruk.
 - **Kod na telefonie** nadal zawiera krótką instrukcję naprawy i działa bez internetu.
-- **Telefon i etui** mają z tyłu małe pionowe logo przy krawędzi, w odcieniu zbliżonym do tła. Litery mają 2,6 mm wysokości, a kod QR pod nimi 12 x 12 mm (wcześniej 22 mm na telefonie i 20 mm na etui). Z przodu jest sam ekran, a szkło ochronne zostaje bez napisu. Kody odczytał program ze zbliżeń modeli, a nie telefon z gotowej części.
+- **Telefon i etui** mają z tyłu małe pionowe logo przy krawędzi, w odcieniu zbliżonym do tła. Litery mają 2,6 mm wysokości, a kod QR pod nimi 12 x 12 mm. Z przodu jest sam ekran, a szkło ochronne zostaje bez napisu. Kody odczytał program ze zbliżeń modeli, a nie telefon z gotowej części.
 - **Naklejki w skali 1:1** są w pliku [naklejki-qr.pdf](../akcesoria/naklejki-qr.pdf).
 
-### Telefon stoi niżej
+### Stabilność ładowarki i doku
 
-Podstawka trzyma teraz telefon 12 mm nad stołem zamiast 28 mm, a dok 28 mm zamiast 69 mm. Oba zestawy można przechylić o ponad 40 stopni, zanim się przewrócą. Wcześniej wystarczyło około 30.
+Ładowarka trzyma telefon 12 mm nad stołem, a dok 28 mm. Oba zestawy można według obliczeń przechylić o ponad 40 stopni, zanim się przewrócą.
 
-![Dok i podstawka z boku przed zmianą i po zmianie, w tej samej skali](../obrazy/akcesoria-nizej.png)
+| Siła, przy której zestaw zaczyna się przewracać | Dok | Ładowarka |
+| --- | --- | --- |
+| Do przodu | 3,8 N | 3,4 N |
+| Do tyłu | 5,1 N | 4,3 N |
+| W bok | 4,1 N | 2,6 N |
+| Na skos do tyłu | 5,8 N | 3,7 N |
 
-*Dok i podstawka z boku przed zmianą i po zmianie, w tej samej skali*
-
-| Siła, przy której zestaw zaczyna się przewracać | Dok wcześniej | Dok teraz | Podstawka wcześniej | Podstawka teraz |
-| --- | --- | --- | --- | --- |
-| Do przodu | 2,7 N | 3,8 N | 2,9 N | 3,4 N |
-| Do tyłu | 5,5 N | 5,1 N | 3,9 N | 4,3 N |
-| W bok | 3,5 N | 4,1 N | 1,9 N | 2,6 N |
-| Na skos do tyłu | 4,5 N | 5,8 N | 2,6 N | 3,7 N |
-
-Siłę liczono w górnej części ekranu, 150 mm od dołu telefonu. Dok jest teraz lżejszy i krótszy, dlatego przy pchaniu prosto do tyłu wypada minimalnie słabiej. We wszystkich innych kierunkach jest lepiej.
+Siłę liczono w górnej części ekranu, 150 mm od dołu telefonu.
 
 ### Etui
 
@@ -679,28 +671,22 @@ Dok skręca 20 śrub na klucz imbusowy: 4 x M3 x 12 łączą dno z korpusem, 4 x
 
 *Wszystkie śruby doku: od spodu, z tyłu, z przodu, na dnie, w korpusie i w przekroju*
 
-![Dok na wprost bez telefonu przed poprawką i po niej, przekrój z drogą powietrza między podpórkami oraz ładowarka z boku z klinem i bez klina](../obrazy/przelot-i-ladowarka.png)
-
-*Dok na wprost bez telefonu przed poprawką i po niej, przekrój z drogą powietrza między podpórkami oraz ładowarka z boku z klinem i bez klina*
-
 Telefon w etui wsuwa się na dwa wtyki USB-C obok siebie. Pierwszy daje porty i ładowanie, tak jak dotąd. Drugi prowadzi do portu eGPU z tyłu doku, do którego podłącza się osobną skrzynkę z kartą graficzną. Telefon bez etui stoi na wkładce, dzięki której trafia na wtyki na tej samej wysokości. Z tyłu są po kolei Ethernet, USB-A, USB-C, HDMI, zasilanie USB-C (DC IN) i eGPU. Drugi port USB-C na dane i Jack 3,5 są z prawej strony, żeby łatwo było po nie sięgnąć.
 
 Wentylator 80 mm jest teraz z tyłu, na wysokości od portów USB do procesora. Dmucha prosto na plecki telefonu, a potem powietrze się dzieli. Większa część idzie w górę przez radiator przy procesorze i wychodzi górą. Reszta schodzi do podstawy, chłodzi elektronikę portów i wychodzi szczelinami po bokach.
 
-| Szacunek przy 8 W, telefon w etui | Poprzedni dok | Obecny dok |
-| --- | --- | --- |
-| Plecki przy procesorze, pełne obroty (2200 obr/min) | ok. 19 °C ponad pokój | ok. 19 °C ponad pokój |
-| Cicho, ok. 1550 obr/min | ok. 21 °C | ok. 20 °C |
-| Słaby styk etui z radiatorem | ok. 22 °C | ok. 21 °C |
-| Powietrze przez radiator | ok. 22 m³/h | ok. 17 m³/h |
-| Powietrze przez elektronikę portów | niepoliczone | ok. 4 m³/h |
+| Szacunek przy 8 W, telefon w etui | Wartość |
+| --- | --- |
+| Plecki przy procesorze, pełne obroty (2200 obr/min) | ok. 19 °C ponad pokój |
+| Cicho, ok. 1550 obr/min | ok. 20 °C ponad pokój |
+| Słaby styk etui z radiatorem | ok. 21 °C ponad pokój |
+| Powietrze przez radiator | ok. 17 m³/h |
+| Powietrze przez elektronikę portów | ok. 4 m³/h |
 
-Temperatura procesora wychodzi więc praktycznie taka sama, a elektronika portów dostaje własny strumień powietrza.
-
-- **Lżejszy korpus:** ma ok. 24% mniej plastiku. Nad wentylatorem został cienki komin, a pod wentylatorem jest pusta komora. Wymiary tunelu powietrza są bez zmian, więc szacunki temperatury też. Tylna stopa jest wzmocniona i według obliczeń przy nacisku 30 N ma zapas 3,1 (poprzedni korpus miał 2,0). Nie było prób na wydruku.
+- **Korpus:** nad wentylatorem jest cienki komin, a pod wentylatorem pusta komora. Tylna stopa jest wzmocniona i według obliczeń przy nacisku 30 N ma zapas 3,1. Nie było prób na wydruku.
 - **Radiator:** aluminiowa płytka 80,8 x 50 x 2,5 mm z 11 żeberkami 1 x 14 mm, około 47 g, 4 wkręty M2. Między nim a etui jest miękka podkładka termiczna 71 x 48 x 0,5 mm. Bez radiatora plecki byłyby cieplejsze o około 4 °C.
 - **Otwór wentylatora:** do 1 stycznia 2027 w modelu i w pliku do druku zasłaniała go błona o zerowej grubości. To był błąd modelu, zauważony przez MSIG. Teraz otwór jest wolny, a kratka ma 3 pręty zamiast 8. Zmierzony na gotowej bryle wolny przekrój to ok. 3790 mm² za kratką i 1396 mm² w najwęższym miejscu przed radiatorem, przy belce. Symulacja na tej samej bryle daje chłodzenie takie jak wcześniejsze szacunki, z różnicą do ok. 3%. Starszych plików korpusu nie drukuj.
-- **Podpórki:** dwie podpórki po 3,2 mm sprawiają, że telefon odłożony krzywo nie wpada do środka. Stoją na skrzynce, trzymają się ścianek pod i nad wentylatorem, a u góry łączy je belka. Zastąpiły jedno żebro, które wisiało bez oparcia. Według obliczeń wytrzymują razem 30 N z zapasem ok. 3. Słabsze są na nacisk z boku w sam środek: przy 5 N zapas wynosi 1,3. Powietrze przechodzi przez okna i po obu stronach.
+- **Podpórki:** dwie podpórki po 3,2 mm sprawiają, że telefon odłożony krzywo nie wpada do środka. Stoją na skrzynce, trzymają się ścianek pod i nad wentylatorem, a u góry łączy je belka. Według obliczeń wytrzymują razem 30 N z zapasem ok. 3. Słabsze są na nacisk z boku w sam środek: przy 5 N zapas wynosi 1,3. Powietrze przechodzi przez okna i po obu stronach.
 - **Element przy wylocie:** zwężenie ani łopatka nie pomagają. W symulacji poprzedniego doku zwężenie podnosiło temperaturę nawet o 0,4 °C, a najlepsza łopatka obniżała ją tylko o 0,3 °C.
 - **Wtyki USB-C:** oba są na jednej małej płytce schowanej pod telefonem. Trzyma ją od środka drukowany docisk na czterech wkrętach M2,5 x 10, po dwa z każdej strony, a do elektroniki idą krótkie taśmy.
 - **Zdejmowanie telefonu:** dwa wtyki trzymają mocniej niż jeden, więc dok trzeba przytrzymać drugą ręką.
@@ -721,7 +707,7 @@ Telefon leży poziomo między dwoma uchwytami. Bez telefonu uchwyty zsuwają si�
 | Cecha | Wartość |
 | --- | --- |
 | Wymiary z telefonem | 285 x 116 x 51 mm |
-| Szerokość po złożeniu | 159 mm, w poprzedniej wersji 237 mm. Zwykły pad Xbox ma 153 mm, a pad PS5 160 mm |
+| Szerokość po złożeniu | 159 mm. Zwykły pad Xbox ma 153 mm, a pad PS5 160 mm |
 | Masa | pad ok. 300 g, z telefonem w etui i szkłem ok. 720 g |
 | Dla porównania | [Switch 2 ok. 535 g](https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/), [Steam Deck OLED ok. 640 g](https://www.phonearena.com/reviews/nintendo-switch-2-vs-steam-deck-oled_id7193), sam pad [Razer Kishi V3 Pro 268 g](https://www.techradar.com/uk/gaming/razer-kishi-v3-pro-review) |
 | Przyciski | dwa drążki, krzyżak, A B X Y, dwa górne przyciski, dwa spusty i cztery małe przyciski |
@@ -764,10 +750,6 @@ Podstawka do grania samym padem, na przykład w pociągu. Telefon stoi na niej p
 
 *Telefon na podstawce obok złożonego gamepada, trzy ustawienia podstawki i podstawka złożona na płasko*
 
-![Podstawka podróżna w przekroju: wcześniej z progiem, teraz bez progu, z wyższym ukosem. Pod spodem podstawka złożona i jej spód z kodem QR](../obrazy/podstawka-podrozna.png)
-
-*Podstawka podróżna w przekroju: wcześniej z progiem, teraz bez progu, z wyższym ukosem. Pod spodem podstawka złożona i jej spód z kodem QR*
-
 | Cecha | Wartość |
 | --- | --- |
 | Złożona | 90 x 89 mm, grubość 11,3 mm, a przy przednim brzegu 15,9 mm |
@@ -787,11 +769,7 @@ Karta graficzna i zasilacz są w osobnej skrzynce, którą z małym dokiem łąc
 
 *Skrzynka eGPU z gniazdami w skali 1:1: USB-C, wyjścia karty i gniazdo 230 V z wyłącznikiem, połączona jednym przewodem z dokiem telefonu albo ze stacją mini PC*
 
-Zasilacz stoi 12 mm wyżej na drukowanej listwie, a pod nim leży płytka eGPU z gniazdem USB-C. Dzięki temu skrzynka jest o 14 mm węższa i o 6 mm krótsza niż w pierwszej wersji. Wysokość została, bo wyznacza ją karta z przewodami zasilania. Z tyłu są gniazda w skali 1:1: USB-C w płytkim zagłębieniu na obudowę wtyczki, 3 x DisplayPort i HDMI karty oraz gniazdo 230 V z wyłącznikiem zasilacza. Układ wyjść karty jest założony.
-
-![Skrzynka eGPU z tyłu i dok w przekroju, przed zmianą i po zmianie, w tej samej skali](../obrazy/zmiany-egpu-i-dok.png)
-
-*Skrzynka eGPU z tyłu i dok w przekroju, przed zmianą i po zmianie, w tej samej skali*
+Zasilacz stoi 12 mm wyżej na drukowanej listwie, a pod nim leży płytka eGPU z gniazdem USB-C. Wysokość skrzynki wyznacza karta z przewodami zasilania. Z tyłu są gniazda w skali 1:1: USB-C w płytkim zagłębieniu na obudowę wtyczki, 3 x DisplayPort i HDMI karty oraz gniazdo 230 V z wyłącznikiem zasilacza. Układ wyjść karty jest założony.
 
 | Cecha | Wartość |
 | --- | --- |

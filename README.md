@@ -74,7 +74,9 @@ Pliki do druku i opis są w katalogu [podstawka-podrozna](podstawka-podrozna/). 
 
 Obie podstawki widać na pierwszym obrazie. Telefon stoi w nich nisko, żeby trudniej go było przewrócić.
 
-![Dok bez telefonu przed poprawką i po niej, z odsłoniętym wentylatorem, przekrój z drogą powietrza oraz ładowarka z boku z klinem i bez klina](obrazy/przelot-i-ladowarka.png)
+![Ładowarka Qi2 z telefonem i bez niego, w przekroju i od spodu](obrazy/podstawka-qi2.png)
+
+![Dok z telefonem, od tyłu i w przekroju z drogą powietrza](obrazy/dok-do-monitora.png)
 
 > **Masz starszy plik korpusu doku?** Do 1 stycznia 2027, ok. 2:00 UTC, `korpus-doku.stl` miał błąd: cienka błona zasłaniała otwór wentylatora. Pobierz nowy korpus razem z nowym dnem, bo pasują tylko do siebie.
 
