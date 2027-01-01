@@ -98,7 +98,7 @@ part "Obraz widoczny przez szkło" {
     s10 = text("Zegar", height: 1.6 mm, font: sans, at: [8.30 mm, 52.00 mm], align: center)
     s11 = text("Kalkulator", height: 1.6 mm, font: sans, at: [24.90 mm, 52.00 mm], align: center)
     s12 = text("18:40", height: 13 mm, font: sans, at: [0, 128 mm], align: center)
-    s13 = text("wtorek, 29 grudnia", height: 2.8 mm, font: sans, at: [0, 121 mm], align: center)
+    s13 = text("sobota, 2 stycznia 2027", height: 2.8 mm, font: sans, at: [0, 121 mm], align: center)
     s14 = text("Fedora Linux  |  KDE Plasma Mobile", height: 1.9 mm, font: sans, at: [0, 44.5 mm], align: center)
     s15 = text("18:40", height: 2.3 mm, font: bold, at: [-26 mm, 156 mm], align: center)
     s16 = text("5G", height: 2.1 mm, font: bold, at: [17.5 mm, 156 mm], align: center)

@@ -5,12 +5,13 @@ part "Korpus podstawki" {
   made by print(process: "FDM")
   or made by print(process: "SLS"), material "PA12"
   // Szeroka, niska stopa z miejscem na stalowy ciężarek od spodu
-  sketch foot_plan on xy { outline = rect(100 mm, 138 mm, center: [0, 21 mm], corner: 18 mm) }
+  sketch foot_plan on xy { outline = rect(100 mm, 142 mm, center: [0, 19 mm], corner: 18 mm) }
   foot = extrude(foot_plan, 13 mm)
   foot_soft = fillet(edges(foot.top, foot.sides), 3 mm)
-  // Telefon schodzi w obniżenie z przodu, dolna krawędź jest 10 mm nad spodem stopy
-  sketch valley_plan on yz(60 mm) { a = polygon([[-60 mm, 5 mm], [-32 mm, 5 mm], [-26.399 mm, 6.889 mm], [-21.666 mm, 17.039 mm], [-60 mm, 17 mm]]) }
-  valley = cut(valley_plan, depth: 120 mm)
+  // Przód ma tę samą wysokość co reszta podstawy. Telefon stoi w samym wgłębieniu, pochylonym tak jak on
+  frame pocket_top = place(origin: [0 mm, -14.9350 mm, 32.6580 mm], z: [0, 0.422618, 0.906308], x: [1, 0, 0])
+  sketch pocket_plan on pocket_top { a = rect(86.4 mm, 16.70 mm, center: [0, -6.95 mm], corner: 5 mm) }
+  pocket = cut(pocket_plan, depth: 30.4 mm)
   // Oparcie pochylone o 25 stopni
   frame rest = place(origin: [0 mm, -24.2312 mm, 9.4083 mm], z: [0, -0.906308, 0.422618], x: [1, 0, 0])
   sketch rest_plan on rest { outline = rect(68 mm, 94.5 mm, center: [0, 42.75 mm], corner: 20 mm) + rect(68 mm, 40 mm, center: [0, 15.5 mm]) }
@@ -18,7 +19,7 @@ part "Korpus podstawki" {
   // Żebro usztywnia oparcie od tyłu
   sketch rib_plan on yz(-14 mm) { a = polygon([[-12.933 mm, 5.243 mm], [22.144 mm, 80.467 mm], [25.144 mm, 70.467 mm], [60 mm, 15 mm], [64 mm, 9 mm], [0 mm, 9 mm]]) }
   rib = extrude(rib_plan, 28 mm)
-  // Dwa haczyki podpierają dolną ściankę etui poza portami i głośnikiem, telefon bez etui stoi na wkładce 2,6 mm
+  // Dwie listwy na dnie wgłębienia podpierają dolną ściankę etui poza portami i głośnikiem, telefon bez etui stoi na wkładce 2,6 mm
   sketch hook0_plan on yz(-32.0 mm) { a = polygon([[-38.465 mm, 12.956 mm], [-25.233 mm, 6.786 mm], [-24 mm, 2 mm], [-37.465 mm, 2 mm]]) }
   hook0 = extrude(hook0_plan, 4.6 mm)
   sketch hook1_plan on yz(27.4 mm) { a = polygon([[-38.465 mm, 12.956 mm], [-25.233 mm, 6.786 mm], [-24 mm, 2 mm], [-37.465 mm, 2 mm]]) }
@@ -48,9 +49,9 @@ part "Korpus podstawki" {
   peg_holes = cut(peg_hole_plan, depth: 5 mm)
   sketch usb_plan on foot.back { a = slot(from: [-3 mm, 5.3 mm], to: [3 mm, 5.3 mm], width: 3.8 mm) }
   usb = cut(usb_plan, depth: 4 mm)
-  feet_seats = hole(foot.bottom, at: [[-39 mm, 37 mm], [39 mm, 37 mm], [-39 mm, -80 mm], [39 mm, -80 mm]], d: 10.4 mm, depth: 1 mm)
-  // Sam napis z przodu
-  sketch front_name_plan on xy(5 mm) { a = text("MSIG Wireless Charging", height: 3.8 mm, font: bold, at: [0 mm, -44.3 mm], align: center) }
+  feet_seats = hole(foot.bottom, at: [[-39 mm, 41 mm], [39 mm, 41 mm], [-39 mm, -80 mm], [39 mm, -80 mm]], d: 10.4 mm, depth: 1 mm)
+  // Logo jak na ramce MSIG PC-TV: małe, w lewym dolnym rogu
+  sketch front_name_plan on xy(13 mm) { a = text("MSIG Wireless Charging", height: 3 mm, font: bold, at: [-36 mm, -46.6 mm], align: left) }
   front_name = cut(front_name_plan, depth: 0.4 mm)
   color front_name.floor "#22292d"
   // Nazwa i kod QR, jak na wzorze MSIG

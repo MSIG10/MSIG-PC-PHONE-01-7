@@ -1,0 +1,49 @@
+partdown 3
+part "Płytka eGPU, klasa ADT-Link UT3G" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2f6f9f"
+  mass 120 g
+  bought
+  // rough: 220 x 65 mm, ASM2464PD, wejście USB4 40 Gb/s, gniazdo x16 pracuje jako PCIe 4.0 x4. Położenie złączy i otworów założone, do sprawdzenia na prawdziwej płytce
+  sketch board_plan on xy(8 mm) { a0 = rect(65 mm, 220 mm, center: [-47.5 mm, 123.5 mm]) - circle(d: 3.2 mm, center: [-75.5 mm, 20 mm]) - circle(d: 3.2 mm, center: [-19.5 mm, 20 mm]) - circle(d: 3.2 mm, center: [-75.5 mm, 228 mm]) - circle(d: 3.2 mm, center: [-19.5 mm, 228 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch slot_plan on xy(9.5 mm) { a0 = rect(7.4 mm, 89 mm, center: [-75.3 mm, 132.5 mm]) - rect(2.4 mm, 83 mm, center: [-75 mm, 132.5 mm]) }
+  slot = extrude(slot_plan, 11 mm)
+  color slot "#22292d"
+  // Gniazdo USB-C
+  sketch usb_plan on xz(-234.6 mm) { a0 = slot(from: [-38.62 mm, 11.2 mm], to: [-32.88 mm, 11.2 mm], width: 3.2 mm) }
+  usb = extrude(usb_plan, 9.5 mm)
+  color usb "#c9ced1"
+  sketch usb_in_plan on xz(-228.4 mm) { a0 = slot(from: [-38.64 mm, 11.2 mm], to: [-32.86 mm, 11.2 mm], width: 2.56 mm) }
+  usb_in = cut(usb_in_plan, depth: 7.2 mm)
+  color usb_in.start "#1d2226"
+  color usb_in.walls "#c9ced1"
+  sketch usb_tongue_plan on xz(-233.6 mm) { a0 = rect(6.69 mm, 0.7 mm, center: [-35.75 mm, 11.2 mm]) }
+  usb_tongue = extrude(usb_tongue_plan, 5.3 mm)
+  color usb_tongue "#1d2226"
+  sketch usb_pins_plan on xz(-233.2 mm) { a0 = rect(0.28 mm, 0.8 mm, center: [-38.5 mm, 11.2 mm])
+    a1 = rect(0.28 mm, 0.8 mm, center: [-38 mm, 11.2 mm])
+    a2 = rect(0.28 mm, 0.8 mm, center: [-37.5 mm, 11.2 mm])
+    a3 = rect(0.28 mm, 0.8 mm, center: [-37 mm, 11.2 mm])
+    a4 = rect(0.28 mm, 0.8 mm, center: [-36.5 mm, 11.2 mm])
+    a5 = rect(0.28 mm, 0.8 mm, center: [-36 mm, 11.2 mm])
+    a6 = rect(0.28 mm, 0.8 mm, center: [-35.5 mm, 11.2 mm])
+    a7 = rect(0.28 mm, 0.8 mm, center: [-35 mm, 11.2 mm])
+    a8 = rect(0.28 mm, 0.8 mm, center: [-34.5 mm, 11.2 mm])
+    a9 = rect(0.28 mm, 0.8 mm, center: [-34 mm, 11.2 mm])
+    a10 = rect(0.28 mm, 0.8 mm, center: [-33.5 mm, 11.2 mm])
+    a11 = rect(0.28 mm, 0.8 mm, center: [-33 mm, 11.2 mm]) }
+  usb_pins = extrude(usb_pins_plan, 3.6 mm)
+  color usb_pins "#e8cf7a"
+  sketch chip_plan on xy(9.5 mm) { a0 = rect(12 mm, 12 mm, center: [-35.75 mm, 202 mm]) }
+  chip = extrude(chip_plan, 1.2 mm)
+  sketch sink_plan on xy(10.7 mm) { a0 = rect(20 mm, 20 mm, center: [-35.75 mm, 202 mm]) }
+  sink = extrude(sink_plan, 2.8 mm)
+  // Gniazdo ATX 24 pin w wolnym miejscu przed zasilaczem
+  sketch power_plan on xy(9.5 mm) { a0 = rect(10 mm, 52 mm, center: [-26 mm, 66 mm]) }
+  power = extrude(power_plan, 12 mm)
+  color power "#f4ead8"
+  color chip "#22292d"
+  color sink "#8a949a"
+  frame home = place(origin: [-65 mm, 90.5 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

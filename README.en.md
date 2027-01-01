@@ -12,9 +12,9 @@ A concept design for a phone with a 7-inch 19.5:9 OLED screen (about 1280 x 2772
 
 ## Back of the phone
 
-![Back of the phone without the case: two cameras under one cover, flash, 18 screws in the cream cover, the MSIG PC-PHØNE 01 name and a QR code, next to a close-up of the cameras, screws and buttons](obrazy/tyl-telefonu-en.jpg)
+![Back of the phone without the case: two cameras under one cover, flash, 18 screws in the cream cover, a small vertical MSIG PC-PHØNE 01 logo and a small QR code near the edge, next to a close-up of the cameras, screws and buttons](obrazy/tyl-telefonu-en.jpg)
 
-*Rendered from the 3D model. The cover is held by 18 screws so the battery and SSD can be replaced, and the QR code holds short opening instructions in Polish and works offline.*
+*Rendered from the 3D model. The cover is held by 18 screws so the battery and SSD can be replaced, and the QR code holds short opening instructions in Polish and works offline. The logo is close in tone to the background.*
 
 ## The phone as a desktop PC
 
@@ -57,29 +57,38 @@ Print files and notes in Polish are in [podstawka-podrozna](podstawka-podrozna/)
 
 Both are shown in the first picture. The phone sits low in them so it is harder to tip over.
 
-- **Qi2 stand:** the bottom of the phone is 12 mm above the desk. At this height you cannot plug a cable in from below.
-- **Monitor dock:** the bottom of the phone is 28 mm above the desk. An 80 mm fan at the back cools the processor area through a heatsink and sends some air to the port electronics. It has HDMI, three data ports, Ethernet and a 3.5 mm jack.
+![The dock and charging stand before and after the change: two supports with windows instead of one rib, and a level front with a recess for the phone; captions in Polish](obrazy/podporki-i-ladowarka.png)
+
+- **Qi2 charging stand:** the front has one height and the phone stands in a recess, 12 mm above the desk. At this height you cannot plug a cable in from below.
+- **Monitor dock:** the bottom of the phone is 28 mm above the desk. It has HDMI, two USB-C and one USB-A data ports, Ethernet, a 3.5 mm jack, a USB-C power input and a separate eGPU port.
+- **Cooling in the dock:** an 80 mm fan at the back cools the processor area through a heatsink and sends some air to the port electronics.
+- **Supports in the dock:** two supports keep the phone from falling inside. They have windows, so air still passes through.
 
 By calculation, both can be tilted by more than 40 degrees before they fall over.
 
-## eGPU dock (concept)
+![Close-ups of the sockets in the dock and the eGPU box, and the small vertical logo on the phone and case; captions in Polish](obrazy/gniazda-i-logo.png)
 
-![Top: the dock with a graphics card and the phone from the front. Bottom: from the back, with ports, power supply and card outputs](obrazy/dok-egpu-en.jpg)
+The sockets in the models have real dimensions and end flush with the wall. **The boards that carry them do not exist yet** and have to be designed by an electronics engineer.
+
+## eGPU box (concept)
+
+![Top: the eGPU box next to the dock with the phone. Bottom: both from the back, joined by a single USB-C cable](obrazy/skrzynka-egpu-en.jpg)
 
 *Rendered from the 3D model. This is a concept with no print files.*
 
-A separate, larger dock with a graphics card and an off-the-shelf power supply inside. One USB-C port of the phone connects only to the card, the other provides charging and the ports of the regular dock. It measures 206 x 299 x 174 mm and weighs about 3.7 kg with the phone and card.
+The graphics card and an off-the-shelf power supply sit in a separate box, so the dock stays small. One 40 Gb/s USB-C cable joins them, ideally half a metre long. The box measures 130 x 293 x 178 mm and weighs about 3.6 kg with the card.
 
-- **Card:** fits cards up to about 285 x 125 x 55 mm. In a [2021 test of one card](https://www.engadget.com/2257761/egpu-come-with-limitations/) the loss against a desktop was 7 to 32%.
+- **Card:** fits cards up to about 285 x 125 x 50 mm. The monitor plugs into the card outputs. In a [2021 test of one card](https://www.engadget.com/2257761/egpu-come-with-limitations/) the loss against a desktop was 7 to 32%.
+- **With another computer:** the same box is meant to work with the mini PC from the [MSIG PC-TV](https://github.com/MSIG10/MSIG-PC-TV) project, but only with cassette 2, which has USB4.
 - **Intel Arc warning:** Intel says these cards [are not meant for eGPU use](https://www.intel.com/content/www/us/en/support/articles/000098033/graphics.html).
-- **Unconfirmed:** the full 40 Gb/s on the phone's board and card support in UEFI.
+- **Unconfirmed:** the full 40 Gb/s on the phone's board, card support in UEFI, the temperature inside the box and the exact socket position on the ready-made eGPU board.
 - **Mains power:** only a ready-made certified power supply. An electronics engineer has to design the rest.
 
 ## Names and QR codes
 
-![Phone, case, charging stand, dock, eGPU dock, gamepad and travel stand with names on the front and QR codes on the back or underside; captions in Polish](obrazy/nazwy-i-kody-qr.png)
+![Phone and case with a small vertical logo and a small QR code on the back, next to the charging stand, dock, eGPU box, gamepad and travel stand; captions in Polish](obrazy/nazwy-i-kody-qr.png)
 
-Each accessory has just its name on the front, and its name with a QR code leading to this repository on the back or underside. The case and phone carry the name only on the back. A 1:1 sticker sheet is in [naklejki-qr.pdf](akcesoria/naklejki-qr.pdf).
+Each accessory has just its name on the front, and its name with a QR code leading to this repository on the back or underside. The phone and case have only a small vertical logo on the back, with 2.6 mm letters and a 12 x 12 mm QR code. So far these small codes have been read by software from model images, not by a phone from a finished part. A 1:1 sticker sheet is in [naklejki-qr.pdf](akcesoria/naklejki-qr.pdf).
 
 ## Updates like on a regular PC
 
@@ -137,7 +146,7 @@ The full documentation is in Polish: [dokumentacja/projekt.md](dokumentacja/proj
 
 | Folder | Contents |
 | --- | --- |
-| `model-3d` | STEP assemblies, text sources and Python generators for the phone, case, stand, dock, gamepad, travel stand and the eGPU dock concept; the generators need Python 3 and `segno` |
+| `model-3d` | STEP assemblies, text sources and Python generators for the phone, case, stand, dock, gamepad, travel stand and the eGPU box concept; the generators need Python 3 and `segno` |
 | `plytka-drukowana` | KiCad 7 block-level placement and schematics, parts list |
 | `druk-probny`, `akcesoria` | STL files for test prints, heatsink in STEP, QR code stickers |
 | `gamepad` | STL files for the sliding gamepad, two rails in DXF and STEP; no electronics |

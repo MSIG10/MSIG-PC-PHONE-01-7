@@ -3,8 +3,8 @@ part "Gumowe nóżki" {
   material "Silicone" (density: 1100 kg/m3)
   color "#2b3033"
   bought
-  sketch plan on xy(-1.5 mm) { f0 = circle(d: 10 mm, center: [-39 mm, -37 mm])
-    f1 = circle(d: 10 mm, center: [39 mm, -37 mm])
+  sketch plan on xy(-1.5 mm) { f0 = circle(d: 10 mm, center: [-39 mm, -41 mm])
+    f1 = circle(d: 10 mm, center: [39 mm, -41 mm])
     f2 = circle(d: 10 mm, center: [-39 mm, 80 mm])
     f3 = circle(d: 10 mm, center: [39 mm, 80 mm]) }
   feet = extrude(plan, 2.4 mm)

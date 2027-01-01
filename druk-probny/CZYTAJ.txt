@@ -1,10 +1,10 @@
-Telefon-PC, druk próbny (wersja z 2026-12-30, mocniejsza rama i okienko czujnika)
+Telefon-PC, druk próbny (wersja z 2027-01-01, małe pionowe logo na klapce)
 
 rama-telefonu.stl    rama z dwiema ściankami poprzecznymi i okienkiem 5,4 x 2,6 mm
                      na czujnik światła i zbliżenia, obok przedniego aparatu
-klapka-tylna.stl     tylna klapka, 1 mm zamiast 0,55 mm, z nazwą MSIG PC-PHØNE 01;
+klapka-tylna.stl     tylna klapka, 1 mm zamiast 0,55 mm, z małym pionowym logo;
                      docelowo kremowa (#d8cfbd), jak akcesoria
-naklejki-qr.pdf      naklejka z kodem QR 22 x 22 mm na próbną klapkę, obok nazwy
+naklejki-qr.pdf      naklejka z kodem QR 15 x 15 mm na próbną klapkę, pod logo
 atrapa-wnetrza.stl   atrapa baterii i płytek, bateria skrócona do 81,4 mm
 
 Jednostka: milimetry. Materiał: nylon PA12, druk SLS lub MJF.

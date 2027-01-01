@@ -12,9 +12,9 @@ Projekt telefonu z ekranem 7 cali o proporcjach 19,5:9, zwykłym procesorem x86-
 
 ## Tył telefonu
 
-![Tył telefonu bez etui: dwa aparaty pod wspólną osłoną, lampa, 18 śrub kremowej klapki, napis MSIG PC-PHØNE 01 i kod QR, obok zbliżenie aparatów, śrub i przycisków](obrazy/tyl-telefonu.jpg)
+![Tył telefonu bez etui: dwa aparaty pod wspólną osłoną, lampa, 18 śrub kremowej klapki, małe pionowe logo MSIG PC-PHØNE 01 i mały kod QR przy krawędzi, obok zbliżenie aparatów, śrub i przycisków](obrazy/tyl-telefonu.jpg)
 
-*Wizualizacja z modelu 3D. Klapkę trzyma 18 śrub, żeby dało się wymienić baterię i dysk, a kod QR zawiera krótką instrukcję otwierania i działa bez internetu.*
+*Wizualizacja z modelu 3D. Klapkę trzyma 18 śrub, żeby dało się wymienić baterię i dysk, a kod QR zawiera krótką instrukcję otwierania i działa bez internetu. Logo ma odcień zbliżony do tła.*
 
 ## Telefon jako komputer przy biurku
 
@@ -57,29 +57,38 @@ Pliki do druku i opis są w katalogu [podstawka-podrozna](podstawka-podrozna/). 
 
 Obie podstawki widać na pierwszym obrazie. Telefon stoi w nich nisko, żeby trudniej go było przewrócić.
 
-- **Podstawka Qi2:** dół telefonu jest 12 mm nad stołem. Na tej wysokości nie podłączysz kabla od dołu.
-- **Dok do monitora:** dół telefonu jest 28 mm nad stołem. Wentylator 80 mm z tyłu chłodzi okolicę procesora przez radiator, a część powietrza kieruje na elektronikę portów. Ma HDMI, trzy porty na dane, Ethernet i jack 3,5 mm.
+![Dok i ładowarka przed zmianą i po zmianie: dwie podpórki z oknami zamiast jednego żebra oraz równy przód z wgłębieniem na telefon](obrazy/podporki-i-ladowarka.png)
 
-Według obliczeń oba można przechylić o ponad 40 stopni, zanim się przewrócą. Szczegóły są w [pełnym opisie](dokumentacja/projekt.md#akcesoria).
+- **Ładowarka Qi2:** przód ma jedną wysokość, a telefon stoi we wgłębieniu, 12 mm nad stołem. Na tej wysokości nie podłączysz kabla od dołu.
+- **Dok do monitora:** dół telefonu jest 28 mm nad stołem. Ma HDMI, dwa USB-C i jedno USB-A na dane, Ethernet, jack 3,5 mm, wejście zasilania USB-C i osobny port eGPU.
+- **Chłodzenie w doku:** wentylator 80 mm z tyłu chłodzi okolicę procesora przez radiator, a część powietrza kieruje na elektronikę portów.
+- **Podpórki w doku:** dwie podpórki nie dają telefonowi wpaść do środka. Mają okna, więc powietrze przechodzi dalej.
 
-## Dok z eGPU (koncepcja)
+Według obliczeń ładowarkę i dok można przechylić o ponad 40 stopni, zanim się przewrócą. Szczegóły są w [pełnym opisie](dokumentacja/projekt.md#akcesoria).
 
-![U góry dok z kartą graficzną i telefonem od przodu, na dole od tyłu: porty, zasilacz i wyjścia karty](obrazy/dok-egpu.jpg)
+![Zbliżenia gniazd w doku i w skrzynce eGPU oraz małe pionowe logo na telefonie i etui](obrazy/gniazda-i-logo.png)
+
+Gniazda w modelach mają prawdziwe wymiary i kończą się równo ze ścianą. **Płytek z tymi gniazdami jeszcze nie ma**, musi je zaprojektować elektronik.
+
+## Skrzynka eGPU (koncepcja)
+
+![U góry skrzynka eGPU obok doku z telefonem, na dole obie od tyłu, połączone jednym przewodem USB-C](obrazy/skrzynka-egpu.jpg)
 
 *Obraz z modelu 3D. To koncepcja, bez plików do druku.*
 
-Osobny, większy dok z kartą graficzną i gotowym zasilaczem w środku. Jeden port USB-C telefonu łączy się tylko z kartą, a drugi daje ładowanie i porty zwykłego doku. Całość ma 206 x 299 x 174 mm i waży ok. 3,7 kg z telefonem i kartą.
+Karta graficzna i gotowy zasilacz są w osobnej skrzynce, a dok zostaje mały. Łączy je jeden przewód USB-C 40 Gb/s, najlepiej półmetrowy. Skrzynka ma 130 x 293 x 178 mm i waży ok. 3,6 kg z kartą.
 
-- **Karta:** zmieści się karta do ok. 285 x 125 x 55 mm. W [teście jednej karty z 2021 roku](https://www.engadget.com/2257761/egpu-come-with-limitations/) strata względem komputera stacjonarnego wyniosła od 7 do 32%.
+- **Karta:** zmieści się karta do ok. 285 x 125 x 50 mm. Monitor podłącza się do wyjść karty. W [teście jednej karty z 2021 roku](https://www.engadget.com/2257761/egpu-come-with-limitations/) strata względem komputera stacjonarnego wyniosła od 7 do 32%.
+- **Z innym komputerem:** ta sama skrzynka ma pasować do mini PC z projektu [MSIG PC-TV](https://github.com/MSIG10/MSIG-PC-TV), ale tylko z kasetą 2, która ma USB4.
 - **Uwaga na Intel Arc:** Intel podaje, że te karty [nie są przeznaczone do eGPU](https://www.intel.com/content/www/us/en/support/articles/000098033/graphics.html).
-- **Niepotwierdzone:** pełna szybkość 40 Gb/s na płycie telefonu i obsługa kart w UEFI.
+- **Niepotwierdzone:** pełna szybkość 40 Gb/s na płycie telefonu, obsługa kart w UEFI, temperatura w skrzynce i dokładne miejsce gniazda na gotowej płytce eGPU.
 - **Zasilanie 230 V:** tylko gotowy, certyfikowany zasilacz. Resztę musi zaprojektować elektronik.
 
 ## Nazwy i kody QR
 
-![Telefon, etui, ładowarka, dok, dok z eGPU, gamepad i podstawka podróżna z nazwami z przodu oraz kodami QR z tyłu albo od spodu](obrazy/nazwy-i-kody-qr.png)
+![Telefon i etui z małym pionowym logo i małym kodem QR z tyłu, a obok ładowarka, dok, skrzynka eGPU, gamepad i podstawka podróżna](obrazy/nazwy-i-kody-qr.png)
 
-Każde akcesorium ma z przodu samą nazwę, a z tyłu albo od spodu nazwę z kodem QR, który prowadzi do tego repozytorium. Na etui i telefonie nazwa jest tylko z tyłu. Arkusz naklejek w skali 1:1 to [naklejki-qr.pdf](akcesoria/naklejki-qr.pdf).
+Każde akcesorium ma z przodu samą nazwę, a z tyłu albo od spodu nazwę z kodem QR, który prowadzi do tego repozytorium. Na telefonie i etui jest tylko z tyłu małe pionowe logo z literami 2,6 mm i kod QR 12 x 12 mm. Te małe kody odczytał na razie program z obrazów modelu, a nie telefon z gotowej części. Arkusz naklejek w skali 1:1 to [naklejki-qr.pdf](akcesoria/naklejki-qr.pdf).
 
 ## Aktualizacje jak w zwykłym komputerze
 
@@ -157,7 +166,7 @@ Pojemność, moc ładowania, temperatury i wytrzymałość to obliczenia i szacu
 | --- | --- |
 | [dokumentacja](dokumentacja/projekt.md) | pełny opis projektu, źródła danych, ryzyka i plan testów |
 | [specyfikacja procesora](dokumentacja/procesor.md) | dane Intela i osobno założenia projektu |
-| [model-3d](model-3d/) | modele telefonu, etui, podstawki, doku, gamepada, podstawki podróżnej i koncepcja doku z eGPU: pliki STEP, źródła i generatory |
+| [model-3d](model-3d/) | modele telefonu, etui, podstawki, doku, gamepada, podstawki podróżnej i koncepcja skrzynki eGPU: pliki STEP, źródła i generatory |
 | [plytka-drukowana](plytka-drukowana/) | rozmieszczenie i schematy blokowe w KiCad 7, lista 96 elementów |
 | [druk-probny](druk-probny/) | pliki STL do sprawdzenia kształtu telefonu |
 | [akcesoria](akcesoria/) | pliki STL etui, podstawki Qi2 i doku, szkło hartowane na ekran (DXF i STEP), radiator w STEP, naklejki z kodami QR |
@@ -185,7 +194,7 @@ python3 model-3d/generator/telefon.py
 python3 model-3d/generator/etui.py
 python3 model-3d/generator/podstawka_i_dok.py
 python3 model-3d/generator/gamepad.py
-python3 model-3d/generator/dok_z_egpu.py
+python3 model-3d/generator/skrzynka_egpu.py
 python3 model-3d/generator/podstawka_podrozna.py
 python3 model-3d/generator/ramka_i_szklo_probne.py
 python3 plytka-drukowana/zrodlo/przeglad.py
@@ -193,7 +202,7 @@ python3 plytka-drukowana/zrodlo/przeglad.py
 
 Skrypty rysujące płytki wymagają KiCad 7, a obliczenia bibliotek wymienionych na początku każdego pliku. Obliczenia pochodzą z roboczego środowiska i mogą wymagać ustawienia ścieżek.
 
-Pliki `.part.txt` i `.asm.txt` to tekstowy zapis modelu z narzędzia 3D Builds w Claude. Nie otworzy ich zwykły program CAD. Dlatego obok są pliki STEP z całymi złożeniami: `telefon.step`, `etui.step`, `podstawka.step`, `dok.step`, `gamepad.step`, `gamepad-zlozony.step`, `podstawka-podrozna.step` i `dok-egpu.step`. Można je otworzyć i zmieniać na przykład w FreeCAD, ale bez historii operacji. Po zmianie generatorów pliki STEP trzeba wyeksportować od nowa.
+Pliki `.part.txt` i `.asm.txt` to tekstowy zapis modelu z narzędzia 3D Builds w Claude. Nie otworzy ich zwykły program CAD. Dlatego obok są pliki STEP z całymi złożeniami: `telefon.step`, `etui.step`, `podstawka.step`, `dok.step`, `gamepad.step`, `gamepad-zlozony.step`, `podstawka-podrozna.step` i `skrzynka-egpu.step`. Można je otworzyć i zmieniać na przykład w FreeCAD, ale bez historii operacji. Po zmianie generatorów pliki STEP trzeba wyeksportować od nowa.
 
 ## Licencje
 

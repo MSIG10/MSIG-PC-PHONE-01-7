@@ -1,0 +1,17 @@
+Podpórki telefonu w doku, 1.01.2027. Tylko obliczenia, nic nie było testowane.
+
+Wytrzymałość jednej podpórki (podpora.py, gmsh i CalculiX), PETG z druku liczony ostrożnie: E 900 MPa, 15 MPa
+15 N w dolne okno   zapas 3,1   ugięcie 0,1 mm
+15 N w górne okno   zapas 3,4   ugięcie 0,3 mm
+15 N u góry         zapas 3,0   ugięcie 0,4 mm
+5 N z boku w okno   zapas 1,3   ugięcie 0,3 mm (ostry narożnik przy belce)
+10 N z boku u góry  zapas 2,9   ugięcie 0,1 mm
+Dwie podpórki razem: ok. 30 N na telefon, zapas ok. 3
+Poprzednie żebro: 30 N u góry, zapas 0,7, a 10 N z boku, zapas 0,2
+
+Przepływ 3D (tunel3d.py, OpenFOAM, k-omega SST, 20 m3/h, 15% do elektroniki, ok. 87 tys. komórek)
+                      opór na wentylatorze   ciepło odebrane z plecków i radiatora
+pusty tunel           15,4 Pa                0,1436
+jedno żebro           16,1 Pa                0,1459
+dwie podpórki         15,6 Pa                0,1436
+Różnice do ok. 3% mieszczą się w dokładności obliczeń. Liczy się porównanie, nie wartości bezwzględne.

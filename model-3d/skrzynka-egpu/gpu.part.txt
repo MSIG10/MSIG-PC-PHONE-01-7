@@ -1,0 +1,169 @@
+partdown 3
+part "Karta graficzna, gabaryt Arc B580" {
+  material "Electronics" (density: 540 kg/m3)
+  color "#23292d"
+  mass 786 g
+  bought
+  // rough: 280 x 115 x 45 mm, dwa sloty, jedno zasilanie 8-pin. Położenie wtyków założone
+  sketch cooler_plan on yz(-118 mm) { a0 = rect(279 mm, 113 mm, center: [91.5 mm, 80.5 mm], corner: 6 mm) }
+  cooler = extrude(cooler_plan, 42 mm)
+  soft = fillet(edges(cooler.start, cooler.sides), 2 mm)
+  sketch back_plan on yz(-76.1 mm) { a0 = rect(275 mm, 114 mm, center: [93.5 mm, 79 mm], corner: 3 mm) }
+  back = extrude(back_plan, 3.1 mm)
+  color back "#3a444a"
+  sketch fan_wells_plan on yz(-109 mm) { a0 = circle(d: 94 mm, center: [20 mm, 80 mm])
+    a1 = circle(d: 94 mm, center: [128 mm, 80 mm]) }
+  fan_wells = cut(fan_wells_plan, depth: 12 mm)
+  sketch hubs_plan on yz(-115 mm) { a0 = circle(d: 34 mm, center: [20 mm, 80 mm])
+    a1 = circle(d: 34 mm, center: [128 mm, 80 mm]) }
+  hubs = extrude(hubs_plan, 7 mm)
+  sketch blades_plan on yz(-113.5 mm) { a0 = polygon([[36.00 mm, 80.00 mm], [59.49 mm, 101.57 mm], [50.37 mm, 113.21 mm], [34.41 mm, 86.96 mm]])
+    a1 = polygon([[32.26 mm, 90.28 mm], [36.38 mm, 121.91 mm], [21.92 mm, 124.96 mm], [26.56 mm, 94.59 mm]])
+    a2 = polygon([[22.78 mm, 95.76 mm], [5.61 mm, 122.64 mm], [-7.43 mm, 115.67 mm], [15.65 mm, 95.40 mm]])
+    a3 = polygon([[12.00 mm, 93.86 mm], [-18.43 mm, 103.41 mm], [-23.94 mm, 89.70 mm], [6.77 mm, 89.00 mm]])
+    a4 = polygon([[4.96 mm, 85.47 mm], [-24.49 mm, 73.23 mm], [-19.90 mm, 59.18 mm], [4.08 mm, 78.39 mm]])
+    a5 = polygon([[4.96 mm, 74.53 mm], [-9.73 mm, 46.22 mm], [2.82 mm, 38.41 mm], [8.84 mm, 68.53 mm]])
+    a6 = polygon([[12.00 mm, 66.14 mm], [18.94 mm, 35.01 mm], [33.57 mm, 37.10 mm], [18.82 mm, 64.04 mm]])
+    a7 = polygon([[22.78 mm, 64.24 mm], [48.10 mm, 44.86 mm], [57.98 mm, 55.86 mm], [29.36 mm, 67.02 mm]])
+    a8 = polygon([[32.26 mm, 69.72 mm], [64.12 mm, 71.14 mm], [64.61 mm, 85.92 mm], [35.51 mm, 76.07 mm]])
+    a9 = polygon([[144.00 mm, 80.00 mm], [167.49 mm, 101.57 mm], [158.37 mm, 113.21 mm], [142.41 mm, 86.96 mm]])
+    a10 = polygon([[140.26 mm, 90.28 mm], [144.38 mm, 121.91 mm], [129.92 mm, 124.96 mm], [134.56 mm, 94.59 mm]])
+    a11 = polygon([[130.78 mm, 95.76 mm], [113.61 mm, 122.64 mm], [100.57 mm, 115.67 mm], [123.65 mm, 95.40 mm]])
+    a12 = polygon([[120.00 mm, 93.86 mm], [89.57 mm, 103.41 mm], [84.06 mm, 89.70 mm], [114.77 mm, 89.00 mm]])
+    a13 = polygon([[112.96 mm, 85.47 mm], [83.51 mm, 73.23 mm], [88.10 mm, 59.18 mm], [112.08 mm, 78.39 mm]])
+    a14 = polygon([[112.96 mm, 74.53 mm], [98.27 mm, 46.22 mm], [110.82 mm, 38.41 mm], [116.84 mm, 68.53 mm]])
+    a15 = polygon([[120.00 mm, 66.14 mm], [126.94 mm, 35.01 mm], [141.57 mm, 37.10 mm], [126.82 mm, 64.04 mm]])
+    a16 = polygon([[130.78 mm, 64.24 mm], [156.10 mm, 44.86 mm], [165.98 mm, 55.86 mm], [137.36 mm, 67.02 mm]])
+    a17 = polygon([[140.26 mm, 69.72 mm], [172.12 mm, 71.14 mm], [172.61 mm, 85.92 mm], [143.51 mm, 76.07 mm]]) }
+  blades = extrude(blades_plan, 5 mm)
+  color blades "#5c6870"
+  color hubs "#5c6870"
+  sketch fingers_plan on yz(-75.8 mm) { a0 = rect(81 mm, 11 mm, center: [132.5 mm, 18.5 mm]) }
+  fingers = extrude(fingers_plan, 1.6 mm)
+  color fingers "#e8cf7a"
+  sketch power_plan on yz(-92 mm) { a0 = rect(22 mm, 8 mm, center: [35 mm, 140 mm]) }
+  power = extrude(power_plan, 16 mm)
+  color power "#0f1214"
+  // Blaszka z wyjściami obrazu
+  sketch bracket_plan on xz(-233.4 mm) { a0 = rect(42.8 mm, 120 mm, center: [-94.6 mm, 74 mm], corner: 1 mm) }
+  bracket = extrude(bracket_plan, 2.6 mm)
+  color bracket "#c9ced1"
+  // Otwory wylotowe w drugim slocie
+  sketch bracket_vents_plan on xz(-231 mm) { a0 = slot(from: [-110 mm, 24 mm], to: [-97 mm, 24 mm], width: 3.4 mm)
+    a1 = slot(from: [-110 mm, 30 mm], to: [-97 mm, 30 mm], width: 3.4 mm)
+    a2 = slot(from: [-110 mm, 36 mm], to: [-97 mm, 36 mm], width: 3.4 mm)
+    a3 = slot(from: [-110 mm, 42 mm], to: [-97 mm, 42 mm], width: 3.4 mm)
+    a4 = slot(from: [-110 mm, 48 mm], to: [-97 mm, 48 mm], width: 3.4 mm)
+    a5 = slot(from: [-110 mm, 54 mm], to: [-97 mm, 54 mm], width: 3.4 mm)
+    a6 = slot(from: [-110 mm, 60 mm], to: [-97 mm, 60 mm], width: 3.4 mm)
+    a7 = slot(from: [-110 mm, 66 mm], to: [-97 mm, 66 mm], width: 3.4 mm)
+    a8 = slot(from: [-110 mm, 72 mm], to: [-97 mm, 72 mm], width: 3.4 mm)
+    a9 = slot(from: [-110 mm, 78 mm], to: [-97 mm, 78 mm], width: 3.4 mm)
+    a10 = slot(from: [-110 mm, 84 mm], to: [-97 mm, 84 mm], width: 3.4 mm)
+    a11 = slot(from: [-110 mm, 90 mm], to: [-97 mm, 90 mm], width: 3.4 mm)
+    a12 = slot(from: [-110 mm, 96 mm], to: [-97 mm, 96 mm], width: 3.4 mm)
+    a13 = slot(from: [-110 mm, 102 mm], to: [-97 mm, 102 mm], width: 3.4 mm)
+    a14 = slot(from: [-110 mm, 108 mm], to: [-97 mm, 108 mm], width: 3.4 mm)
+    a15 = slot(from: [-110 mm, 114 mm], to: [-97 mm, 114 mm], width: 3.4 mm)
+    a16 = slot(from: [-110 mm, 120 mm], to: [-97 mm, 120 mm], width: 3.4 mm)
+    a17 = slot(from: [-110 mm, 126 mm], to: [-97 mm, 126 mm], width: 3.4 mm) }
+  bracket_vents = cut(bracket_vents_plan, depth: 4 mm)
+  color bracket_vents.start "#1d2226"
+  color bracket_vents.walls "#1d2226"
+  // Gniazdo DisplayPort
+  sketch dp1_plan on xz(-234.6 mm) { a0 = polygon([[-87.38 mm, 33.45 mm], [-81.62 mm, 33.45 mm], [-81.62 mm, 50.55 mm], [-84.7 mm, 50.55 mm], [-87.38 mm, 47.9 mm]], corner: 0.3 mm) }
+  dp1 = extrude(dp1_plan, 12 mm)
+  color dp1 "#c9ced1"
+  sketch dp1_in_plan on xz(-226.6 mm) { a0 = polygon([[-86.88 mm, 33.95 mm], [-82.12 mm, 33.95 mm], [-82.12 mm, 50.05 mm], [-84.5 mm, 50.05 mm], [-86.88 mm, 47.7 mm]], corner: 0.3 mm) }
+  dp1_in = cut(dp1_in_plan, depth: 9 mm)
+  color dp1_in.start "#1d2226"
+  color dp1_in.walls "#c9ced1"
+  sketch dp1_tongue_plan on xz(-233.4 mm) { a0 = rect(1.3 mm, 12.6 mm, center: [-84.1 mm, 41.7 mm]) }
+  dp1_tongue = extrude(dp1_tongue_plan, 6.9 mm)
+  color dp1_tongue "#1d2226"
+  sketch dp1_pins_plan on xz(-232.9 mm) { a0 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 36.7 mm])
+    a1 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 37.7 mm])
+    a2 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 38.7 mm])
+    a3 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 39.7 mm])
+    a4 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 40.7 mm])
+    a5 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 41.7 mm])
+    a6 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 42.7 mm])
+    a7 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 43.7 mm])
+    a8 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 44.7 mm])
+    a9 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 45.7 mm])
+    a10 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 46.7 mm]) }
+  dp1_pins = extrude(dp1_pins_plan, 5.3 mm)
+  color dp1_pins "#e8cf7a"
+  // Gniazdo DisplayPort
+  sketch dp2_plan on xz(-234.6 mm) { a0 = polygon([[-87.38 mm, 55.45 mm], [-81.62 mm, 55.45 mm], [-81.62 mm, 72.55 mm], [-84.7 mm, 72.55 mm], [-87.38 mm, 69.9 mm]], corner: 0.3 mm) }
+  dp2 = extrude(dp2_plan, 12 mm)
+  color dp2 "#c9ced1"
+  sketch dp2_in_plan on xz(-226.6 mm) { a0 = polygon([[-86.88 mm, 55.95 mm], [-82.12 mm, 55.95 mm], [-82.12 mm, 72.05 mm], [-84.5 mm, 72.05 mm], [-86.88 mm, 69.7 mm]], corner: 0.3 mm) }
+  dp2_in = cut(dp2_in_plan, depth: 9 mm)
+  color dp2_in.start "#1d2226"
+  color dp2_in.walls "#c9ced1"
+  sketch dp2_tongue_plan on xz(-233.4 mm) { a0 = rect(1.3 mm, 12.6 mm, center: [-84.1 mm, 63.7 mm]) }
+  dp2_tongue = extrude(dp2_tongue_plan, 6.9 mm)
+  color dp2_tongue "#1d2226"
+  sketch dp2_pins_plan on xz(-232.9 mm) { a0 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 58.7 mm])
+    a1 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 59.7 mm])
+    a2 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 60.7 mm])
+    a3 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 61.7 mm])
+    a4 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 62.7 mm])
+    a5 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 63.7 mm])
+    a6 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 64.7 mm])
+    a7 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 65.7 mm])
+    a8 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 66.7 mm])
+    a9 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 67.7 mm])
+    a10 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 68.7 mm]) }
+  dp2_pins = extrude(dp2_pins_plan, 5.3 mm)
+  color dp2_pins "#e8cf7a"
+  // Gniazdo DisplayPort
+  sketch dp3_plan on xz(-234.6 mm) { a0 = polygon([[-87.38 mm, 77.45 mm], [-81.62 mm, 77.45 mm], [-81.62 mm, 94.55 mm], [-84.7 mm, 94.55 mm], [-87.38 mm, 91.9 mm]], corner: 0.3 mm) }
+  dp3 = extrude(dp3_plan, 12 mm)
+  color dp3 "#c9ced1"
+  sketch dp3_in_plan on xz(-226.6 mm) { a0 = polygon([[-86.88 mm, 77.95 mm], [-82.12 mm, 77.95 mm], [-82.12 mm, 94.05 mm], [-84.5 mm, 94.05 mm], [-86.88 mm, 91.7 mm]], corner: 0.3 mm) }
+  dp3_in = cut(dp3_in_plan, depth: 9 mm)
+  color dp3_in.start "#1d2226"
+  color dp3_in.walls "#c9ced1"
+  sketch dp3_tongue_plan on xz(-233.4 mm) { a0 = rect(1.3 mm, 12.6 mm, center: [-84.1 mm, 85.7 mm]) }
+  dp3_tongue = extrude(dp3_tongue_plan, 6.9 mm)
+  color dp3_tongue "#1d2226"
+  sketch dp3_pins_plan on xz(-232.9 mm) { a0 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 80.7 mm])
+    a1 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 81.7 mm])
+    a2 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 82.7 mm])
+    a3 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 83.7 mm])
+    a4 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 84.7 mm])
+    a5 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 85.7 mm])
+    a6 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 86.7 mm])
+    a7 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 87.7 mm])
+    a8 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 88.7 mm])
+    a9 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 89.7 mm])
+    a10 = rect(1.42 mm, 0.45 mm, center: [-84.1 mm, 90.7 mm]) }
+  dp3_pins = extrude(dp3_pins_plan, 5.3 mm)
+  color dp3_pins "#e8cf7a"
+  // Gniazdo HDMI typu A
+  sketch hdmi_plan on xz(-234.6 mm) { a0 = polygon([[-87.27 mm, 100.5 mm], [-87.27 mm, 115.5 mm], [-83.9 mm, 115.5 mm], [-81.73 mm, 113.4 mm], [-81.73 mm, 102.6 mm], [-83.9 mm, 100.5 mm]], corner: 0.3 mm) }
+  hdmi = extrude(hdmi_plan, 12 mm)
+  color hdmi "#c9ced1"
+  sketch hdmi_in_plan on xz(-226.6 mm) { a0 = polygon([[-86.77 mm, 101 mm], [-86.77 mm, 115 mm], [-84.1 mm, 115 mm], [-82.23 mm, 113.2 mm], [-82.23 mm, 102.8 mm], [-84.1 mm, 101 mm]], corner: 0.3 mm) }
+  hdmi_in = cut(hdmi_in_plan, depth: 9 mm)
+  color hdmi_in.start "#1d2226"
+  color hdmi_in.walls "#c9ced1"
+  sketch hdmi_tongue_plan on xz(-233.4 mm) { a0 = rect(1.3 mm, 10.6 mm, center: [-84.85 mm, 108 mm]) }
+  hdmi_tongue = extrude(hdmi_tongue_plan, 6.9 mm)
+  color hdmi_tongue "#1d2226"
+  sketch hdmi_pins_plan on xz(-232.9 mm) { a0 = rect(1.42 mm, 0.45 mm, center: [-84.85 mm, 103.5 mm])
+    a1 = rect(1.42 mm, 0.45 mm, center: [-84.85 mm, 104.5 mm])
+    a2 = rect(1.42 mm, 0.45 mm, center: [-84.85 mm, 105.5 mm])
+    a3 = rect(1.42 mm, 0.45 mm, center: [-84.85 mm, 106.5 mm])
+    a4 = rect(1.42 mm, 0.45 mm, center: [-84.85 mm, 107.5 mm])
+    a5 = rect(1.42 mm, 0.45 mm, center: [-84.85 mm, 108.5 mm])
+    a6 = rect(1.42 mm, 0.45 mm, center: [-84.85 mm, 109.5 mm])
+    a7 = rect(1.42 mm, 0.45 mm, center: [-84.85 mm, 110.5 mm])
+    a8 = rect(1.42 mm, 0.45 mm, center: [-84.85 mm, 111.5 mm])
+    a9 = rect(1.42 mm, 0.45 mm, center: [-84.85 mm, 112.5 mm]) }
+  hdmi_pins = extrude(hdmi_pins_plan, 5.3 mm)
+  color hdmi_pins "#e8cf7a"
+  frame home = place(origin: [-65 mm, 90.5 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Listwa pod zasilacz" {
+  material "PETG"
+  color "#b7a78f"
+  made by print(process: "FDM")
+  // Podpiera zasilacz 12 mm wyżej, obok płytki eGPU. Dwie śruby M3 od spodu, resztę trzymają cztery śruby z tyłu
+  sketch bar_plan on xy(3 mm) { a0 = rect(8.5 mm, 82 mm, center: [-9.25 mm, 179 mm], corner: 1.5 mm) }
+  bar = extrude(bar_plan, 13.2 mm)
+  sketch taps_plan on xy(14 mm) { a0 = circle(d: 2.6 mm, center: [-9.25 mm, 150 mm])
+    a1 = circle(d: 2.6 mm, center: [-9.25 mm, 208 mm]) }
+  taps = cut(taps_plan, depth: 12 mm)
+  frame home = place(origin: [-65 mm, 90.5 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

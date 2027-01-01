@@ -58,7 +58,7 @@ w('base','part "Podstawa" {\n'+PETG.format('#46545c')+'''  // Przekrój: rynna n
   // Gniazda gumowych nóżek
   sketch foot_plan on xy(0.8 mm) { '''+'\n    '.join(f'f{i} = circle(d: 8.4 mm, center: [{x} mm, {y} mm])' for i,(x,y) in enumerate(FEET))+''' }
   foot_seats = cut(foot_plan, depth: 1 mm)
-'''+lab.front(f'xz({-YV} mm)','Travel Stand',4.8,0,3.3,lab.LIGHT)+lab.block('body_bottom',24,'Travel Stand',0,-38,lab.LIGHT,(0,0,0),(0,0,-1),(1,0,0),(0,-1,0))+'''  frame hinge = place(origin: [0, 0, 5.7 mm], z: [1, 0, 0], x: [0, 1, 0])
+'''+lab.logo(f'xz({-YV} mm)','Travel Stand',-41,3.3,lab.LIGHT)+lab.block('body_bottom',24,'Travel Stand',0,-38,lab.LIGHT,(0,0,0),(0,0,-1),(1,0,0),(0,-1,0))+'''  frame hinge = place(origin: [0, 0, 5.7 mm], z: [1, 0, 0], x: [0, 1, 0])
 ''')
 yf,a,v=geo(TH if TH<60 else 35)
 w('rest','part "Oparcie" {\n'+PETG.format('#c96f3b')+f'''  // Płytka z okrągłym końcem na osi

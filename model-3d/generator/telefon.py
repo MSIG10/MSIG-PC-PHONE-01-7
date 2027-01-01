@@ -300,13 +300,9 @@ w('insert','''part "Wstawka antenowa" {
   nut_c = hole(mid.back, at: [[-1.5 mm, 162.4 mm], [33.5 mm, 162 mm], [-33.5 mm, 162 mm]], d: 2.2 mm, depth: 2.2 mm)
 ''')
 import shutil;shutil.copy(os.path.join(TU,'ekran.part.txt'),P+'display.part.txt')
-# Nazwa i kod QR według wzoru MSIG: kod w ramce po lewej, obok MSIG i nazwa modelu
+# Subtelne oznaczenie (życzenie MSIG z 1.01.2027): małe pionowe logo i mały kod QR z instrukcją naprawy, laser, kolor zbliżony do tła
 import lab
-TXT='MSIG PC-PHONE 01 naprawa: 1 wylacz telefon 2 odkrec 18 srub M1,2 3 podwaz klapke u dolu 4 odlacz baterie'
-_t,(_qx,_qy),_,_=lab.words(22,'PC-PHØNE 01',0,28)
-_o,_f,_=lab.runs(TXT,22,_qx,_qy,err='m')
-MARK=('  // Nazwa modelu i kod QR z krótką instrukcją naprawy, znakowane laserem\n  sketch name_plan on plate.back { '+'\n    '.join(f'w{i} = {e}' for i,e in enumerate(_t))
- +' }\n  name = cut(name_plan, depth: 0.05 mm)\n  color name.floor "'+lab.INK+'"\n  sketch qr_plan on plate.back { frame_line = '+_f+'\n    '+'\n    '.join(f'q{i} = {e}' for i,e in enumerate(_o))+' }\n  qr = cut(qr_plan, depth: 0.05 mm)\n  color qr.floor "'+lab.INK+'"\n')
+MARK=lab.tall('PC-PHØNE 01',6.2,'#a3977f')+lab.small_qr(lab.PHONE_TXT,'plate.back',12,'#75694f',False,'m')
 w('back','''part "Tylna klapka" {
   material "PC GF20" (density: 1350 kg/m3, modulus: 6 GPa, yield: 80 MPa)
   color "#d8cfbd"

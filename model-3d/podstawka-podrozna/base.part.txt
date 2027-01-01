@@ -42,8 +42,8 @@ part "Podstawa" {
     f2 = circle(d: 8.4 mm, center: [-38.5 mm, 61.5 mm])
     f3 = circle(d: 8.4 mm, center: [38.5 mm, 61.5 mm]) }
   foot_seats = cut(foot_plan, depth: 1 mm)
-  // Sam napis z przodu
-  sketch front_name_plan on xz(20.5 mm) { a = text("MSIG Travel Stand", height: 4.8 mm, font: bold, at: [0 mm, 3.3 mm], align: center) }
+  // Logo jak na ramce MSIG PC-TV: małe, w lewym dolnym rogu
+  sketch front_name_plan on xz(20.5 mm) { a = text("MSIG Travel Stand", height: 3 mm, font: bold, at: [-41 mm, 3.3 mm], align: left) }
   front_name = cut(front_name_plan, depth: 0.4 mm)
   color front_name.floor "#f4ead8"
   // Nazwa i kod QR, jak na wzorze MSIG

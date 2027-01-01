@@ -1,11 +1,11 @@
 partdown 3
-part "Docisk wtyku USB-C" {
+part "Docisk wtyków USB-C" {
   material "PETG"
   color "#b7a78f"
   made by print(process: "FDM")
-  // Od środka, dwa wkręty M2,5 x 10. Przejmuje nacisk przy wkładaniu telefonu
+  // Od środka, cztery wkręty M2,5 x 10 po obu stronach wtyków. Przejmuje nacisk przy wkładaniu telefonu
   frame f = place(origin: [7.5 mm, -32.797 mm, 16.532 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
-  sketch plan on f { a = rect(26 mm, 14 mm, center: [6.8 mm, 0], corner: 1 mm) - circle(d: 2.8 mm, center: [16 mm, -4.4 mm]) - circle(d: 2.8 mm, center: [16 mm, 4.4 mm]) }
+  sketch plan on f { a = rect(54 mm, 14 mm, center: [-7 mm, 0], corner: 1 mm) - circle(d: 2.8 mm, center: [16 mm, -4.4 mm]) - circle(d: 2.8 mm, center: [16 mm, 4.4 mm]) - circle(d: 2.8 mm, center: [-30.5 mm, -4.4 mm]) - circle(d: 2.8 mm, center: [-30.5 mm, 4.4 mm]) }
   bar = extrude(plan, 4.5 mm, down: true)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

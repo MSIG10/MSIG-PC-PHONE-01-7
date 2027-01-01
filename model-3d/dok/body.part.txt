@@ -8,8 +8,8 @@ part "Korpus doku" {
   sketch box_plan on xy { outline = rect(124 mm, 132 mm, center: [0, 20 mm], corner: 14 mm) }
   box = extrude(box_plan, 24 mm)
   box_soft = fillet(edges(box.top, box.sides), 3 mm)
-  // Oparcie z tunelem powietrza i miejscem na wentylator z tyłu, od portów USB do procesora
-  sketch tower_plan on yz(-43.5 mm) { a = polygon([[-22.958 mm, 22.369 mm], [25.883 mm, 156.557 mm], [54.074 mm, 146.296 mm], [69.741 mm, 111.861 mm], [39.472 mm, 28.698 mm], [39.472 mm, 21 mm], [-22.958 mm, 21 mm]]) }
+  // Oparcie z tunelem powietrza i miejscem na wentylator z tyłu. Nad wentylatorem zostaje tylko cienki komin
+  sketch tower_plan on yz(-43.5 mm) { a = polygon([[-22.958 mm, 22.369 mm], [25.883 mm, 156.557 mm], [52.758 mm, 146.775 mm], [40.157 mm, 120.926 mm], [69.194 mm, 110.358 mm], [39.472 mm, 28.698 mm], [44.472 mm, 23.7 mm], [44.472 mm, 21 mm], [-22.958 mm, 21 mm]], corner: [0 mm, 0 mm, 1 mm, 8 mm, 3 mm, 0 mm, 0 mm, 0 mm, 0 mm]) }
   tower = extrude(tower_plan, 87 mm)
   // Półka podpiera całą dolną ściankę etui
   sketch shelf_plan on yz(-44 mm) { a = polygon([[-21.454 mm, 21.822 mm], [-37.429 mm, 27.636 mm], [-40.429 mm, 21 mm], [-21.454 mm, 21 mm]]) }
@@ -32,9 +32,14 @@ part "Korpus doku" {
   // Tunel: w górę przez radiator do wylotu, w dół do skrzynki z elektroniką
   sketch duct_plan on yz(36.5 mm) { a = polygon([[28.363 mm, 166.296 mm], [-23.829 mm, 22.899 mm], [-21.386 mm, 22.01 mm], [-21.386 mm, 16 mm], [1.409 mm, 16 mm], [1.409 mm, 24.993 mm], [35.269 mm, 118.023 mm], [54.299 mm, 156.856 mm]]) }
   air_duct = cut(duct_plan, depth: 73 mm)
-  // Podpora pośrodku: telefon odłożony krzywo nie wpada do tunelu
-  sketch rib_plan on yz(-1 mm) { a = polygon([[4.401 mm, 30.289 mm], [-12.732 mm, 49.295 mm], [7.448 mm, 104.737 mm], [28.685 mm, 97.007 mm]]) }
-  rib = extrude(rib_plan, 2 mm)
+  // Żebro pod wierzchem skrzynki, pod tylną stopą tunelu: tam naprężenia są największe
+  sketch foot_plan on xy(17 mm) { a = rect(100 mm, 8 mm, center: [0, 40.5 mm]) }
+  foot_rib = extrude(foot_plan, 4.5 mm)
+  // Pod wentylatorem jest pusto: dwie komory otwarte do skrzynki, żebro 3 mm pośrodku
+  sketch under_plan on yz(40.5 mm) { a = polygon([[4.409 mm, 20 mm], [4.409 mm, 24.463 mm], [9.906 mm, 39.566 mm], [36.687 mm, 29.818 mm], [36.472 mm, 29.018 mm], [36.472 mm, 20 mm]]) }
+  under_right = cut(under_plan, depth: 39 mm)
+  sketch under_l_plan on yz(-1.5 mm) { a = polygon([[4.409 mm, 20 mm], [4.409 mm, 24.463 mm], [9.906 mm, 39.566 mm], [36.687 mm, 29.818 mm], [36.472 mm, 29.018 mm], [36.472 mm, 20 mm]]) }
+  under_left = cut(under_l_plan, depth: 39 mm)
   frame fan_front = place(origin: [0 mm, -1.3268 mm, 17.4756 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
   frame fan_seat = place(origin: [0 mm, 5.2511 mm, 15.0814 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
   frame fan_deep = place(origin: [0 mm, -3.2061 mm, 18.1596 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
@@ -53,6 +58,14 @@ part "Korpus doku" {
     g6 = rect(1.6 mm, 80 mm, center: [23.00 mm, 68.0 mm])
     g7 = rect(1.6 mm, 80 mm, center: [32.20 mm, 68.0 mm]) }
   grid = extrude(grid_plan, 2 mm, down: true)
+  // Dwie podpórki: telefon odłożony krzywo nie wpada do tunelu. Stoją na skrzynce i trzymają się obu brzegów otworu wentylatora,
+  // a u góry łączy je belka od ścianki do ścianki. Powietrze przechodzi przez okna i po obu stronach
+  sketch support_right_plan on yz(12.20 mm) { a = polygon([[4 mm, 17.5 mm], [-24 mm, 17.5 mm], [-24 mm, 22.3 mm], [-22.445 mm, 22.608 mm], [7.448 mm, 104.737 mm], [21.548 mm, 89.095 mm], [32.108 mm, 118.109 mm], [37.919 mm, 122.379 mm], [41.678 mm, 121.011 mm], [12.948 mm, 42.077 mm], [6.453 mm, 35.927 mm], [4 mm, 24 mm]]) - polygon([[-6.547 mm, 51.668 mm], [0.635 mm, 71.402 mm], [10.945 mm, 59.965 mm], [3.763 mm, 40.231 mm]], corner: 2 mm) - polygon([[2.346 mm, 76.1 mm], [9.528 mm, 95.834 mm], [19.838 mm, 84.397 mm], [12.656 mm, 64.663 mm]], corner: 2 mm) - polygon([[-18.6 mm, 10 mm], [-1.2 mm, 10 mm], [-1.2 mm, 24 mm], [2.053 mm, 35.533 mm], [-8.257 mm, 46.97 mm], [-15.9 mm, 25.972 mm]]) }
+  support_right = extrude(support_right_plan, 3.2 mm)
+  sketch support_left_plan on yz(-15.40 mm) { a = polygon([[4 mm, 17.5 mm], [-24 mm, 17.5 mm], [-24 mm, 22.3 mm], [-22.445 mm, 22.608 mm], [7.448 mm, 104.737 mm], [21.548 mm, 89.095 mm], [32.108 mm, 118.109 mm], [37.919 mm, 122.379 mm], [41.678 mm, 121.011 mm], [12.948 mm, 42.077 mm], [6.453 mm, 35.927 mm], [4 mm, 24 mm]]) - polygon([[-6.547 mm, 51.668 mm], [0.635 mm, 71.402 mm], [10.945 mm, 59.965 mm], [3.763 mm, 40.231 mm]], corner: 2 mm) - polygon([[2.346 mm, 76.1 mm], [9.528 mm, 95.834 mm], [19.838 mm, 84.397 mm], [12.656 mm, 64.663 mm]], corner: 2 mm) - polygon([[-18.6 mm, 10 mm], [-1.2 mm, 10 mm], [-1.2 mm, 24 mm], [2.053 mm, 35.533 mm], [-8.257 mm, 46.97 mm], [-15.9 mm, 25.972 mm]]) }
+  support_left = extrude(support_left_plan, 3.2 mm)
+  sketch support_bar_plan on yz(-37 mm) { a = polygon([[5.857 mm, 99.782 mm], [7.636 mm, 104.669 mm], [9.891 mm, 103.848 mm], [8.933 mm, 101.217 mm]]) }
+  support_bar = extrude(support_bar_plan, 74 mm)
   sketch fan_taps_plan on fan_deep { t0 = circle(d: 3.4 mm, center: [-35.75 mm, 32.25 mm])
     t1 = circle(d: 3.4 mm, center: [-35.75 mm, 103.75 mm])
     t2 = circle(d: 3.4 mm, center: [35.75 mm, 32.25 mm])
@@ -71,39 +84,39 @@ part "Korpus doku" {
     t2 = circle(d: 1.6 mm, center: [38.2 mm, 92 mm])
     t3 = circle(d: 1.6 mm, center: [38.2 mm, 130 mm]) }
   sink_taps = cut(sink_taps_plan, depth: 6 mm)
-  // Wycięcie z przodu do samego stołu: kątowa wtyczka do drugiego portu telefonu
-  sketch notch_wall_plan on xy(2 mm) { a = rect(17 mm, 22 mm, center: [-7.5 mm, -34 mm]) }
-  notch_wall = extrude(notch_wall_plan, 18 mm)
-  sketch notch_plan on xy(30 mm) { a = rect(13 mm, 40 mm, center: [-7.5 mm, -45 mm], corner: 2 mm) }
-  second_port = cut(notch_plan, depth: 40 mm)
-  // Wtyk USB-C przechodzi przez półkę, jego płytkę dociska od środka mała belka
+  // Dwa wtyki USB-C przechodzą przez półkę: jeden do portów i zasilania, drugi do portu eGPU z tyłu
   frame plug_frame = place(origin: [7.5 mm, -28.813 mm, 27.48 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
   frame plug_seat = place(origin: [7.5 mm, -32.233 mm, 18.083 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
   frame plug_deep = place(origin: [7.5 mm, -30.694 mm, 22.311 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
-  sketch plug_plan on plug_frame { a = rect(13 mm, 8.2 mm, corner: 2 mm) }
+  sketch plug_plan on plug_frame { a = rect(13 mm, 8.2 mm, corner: 2 mm)
+    b = rect(13 mm, 8.2 mm, center: [-15 mm, 0], corner: 2 mm) }
   plug_hole = cut(plug_plan, depth: 30 mm)
-  sketch plug_seat_plan on plug_seat { a = rect(27 mm, 15 mm, center: [6.8 mm, 0]) }
+  sketch plug_seat_plan on plug_seat { a = rect(55 mm, 15 mm, center: [-7 mm, 0]) }
   plug_seat_cut = cut(plug_seat_plan, depth: 7 mm)
   sketch plug_taps_plan on plug_deep { a = circle(d: 2.1 mm, center: [16 mm, -4.4 mm])
-    b = circle(d: 2.1 mm, center: [16 mm, 4.4 mm]) }
+    b = circle(d: 2.1 mm, center: [16 mm, 4.4 mm])
+    c = circle(d: 2.1 mm, center: [-30.5 mm, -4.4 mm])
+    d = circle(d: 2.1 mm, center: [-30.5 mm, 4.4 mm]) }
   plug_taps = cut(plug_taps_plan, depth: 6 mm)
-  // Otwory złączy z tyłu
-  sketch io_plan on box.back { power = rect(10 mm, 4.2 mm, center: [40 mm, 8.2 mm], corner: 0.8 mm)
-    hdmi = rect(16 mm, 6.6 mm, center: [19 mm, 9.4 mm], corner: 0.8 mm)
-    usb_c = rect(10 mm, 4.2 mm, center: [0 mm, 8.2 mm], corner: 0.8 mm)
-    usb_a = rect(14.4 mm, 8.4 mm, center: [-17 mm, 10.3 mm], corner: 0.8 mm)
-    lan = rect(17 mm, 14.8 mm, center: [-39 mm, 13.4 mm], corner: 0.8 mm) }
+  // Otwory złączy z tyłu. Gniazda kończą się równo ze ścianką, więc wtyczka wchodzi do końca
+  sketch io_plan on box.back { egpu = rect(9.8 mm, 4 mm, center: [44 mm, 8.2 mm], corner: 1.9 mm)
+    power = rect(9.8 mm, 4 mm, center: [30 mm, 8.2 mm], corner: 1.9 mm)
+    hdmi = polygon([[4.05 mm, 12.59 mm], [19.95 mm, 12.59 mm], [19.95 mm, 8.59 mm], [17.58 mm, 6.15 mm], [6.42 mm, 6.15 mm], [4.05 mm, 8.59 mm]], corner: 0.5 mm)
+    usb_c = rect(9.8 mm, 4 mm, center: [-6 mm, 8.2 mm], corner: 1.9 mm)
+    usb_a = rect(14 mm, 6.6 mm, center: [-22 mm, 9.45 mm], corner: 0.8 mm)
+    lan = rect(16.8 mm, 14.3 mm, center: [-40 mm, 13.35 mm], corner: 0.8 mm) }
   io = cut(io_plan, depth: 4 mm)
   // Z prawego boku drugi port USB-C i Jack 3,5 mm, pod ręką
-  sketch side_plan on yz(63 mm) { usb_c = rect(10 mm, 4.2 mm, center: [40.4 mm, 8.2 mm], corner: 0.8 mm)
-    jack = circle(d: 7 mm, center: [52 mm, 9.4 mm]) }
+  sketch side_plan on yz(63 mm) { usb_c = rect(9.8 mm, 4 mm, center: [40.4 mm, 8.2 mm], corner: 1.9 mm)
+    jack = circle(d: 6.4 mm, center: [52 mm, 9.1 mm]) }
   side_io = cut(side_plan, depth: 5 mm)
-  // Podpisy złączy na wierzchu, czyta się je z góry
-  sketch names_plan on box.top { a = text("ZASILANIE", height: 2.5 mm, font: bold, at: [-42 mm, 76 mm], align: center)
-    b = text("HDMI", height: 3 mm, font: bold, at: [-19 mm, 76 mm], align: center)
-    c = text("USB-C", height: 3 mm, font: bold, at: [0 mm, 76 mm], align: center)
-    d = text("USB-A", height: 3 mm, font: bold, at: [18 mm, 76 mm], align: center)
-    e = text("LAN", height: 3 mm, font: bold, at: [39 mm, 76 mm], align: center) }
+  // Podpisy złączy na wierzchu, takie same słowa jak w stacji mini PC
+  sketch names_plan on box.top { a = text("eGPU", height: 3 mm, font: bold, at: [-44 mm, 76 mm], align: center)
+    b = text("DC IN", height: 3 mm, font: bold, at: [-30 mm, 76 mm], align: center)
+    c = text("HDMI", height: 3 mm, font: bold, at: [-12 mm, 76 mm], align: center)
+    d = text("USB-C", height: 3 mm, font: bold, at: [6 mm, 76 mm], align: center)
+    e = text("USB-A", height: 3 mm, font: bold, at: [22 mm, 76 mm], align: center)
+    f = text("LAN", height: 3 mm, font: bold, at: [40 mm, 76 mm], align: center) }
   names = cut(names_plan, depth: 0.5 mm)
   color names.floor "#5b5346"
   // Szczeliny po bokach i z tyłu: powietrze z tunelu przechodzi nad płytką huba i tędy wychodzi
@@ -126,8 +139,8 @@ part "Korpus doku" {
     c = circle(d: 2.6 mm, center: [-53 mm, 62 mm])
     d = circle(d: 2.6 mm, center: [53 mm, 62 mm]) }
   taps = cut(tap_plan, depth: 13 mm)
-  // Sam napis z przodu
-  sketch front_name_plan on xz(46 mm) { a = text("MSIG Dock", height: 5.6 mm, font: bold, at: [24.6 mm, 9.2 mm], align: center) }
+  // Logo jak na ramce MSIG PC-TV: małe, w lewym dolnym rogu
+  sketch front_name_plan on xz(46 mm) { a = text("MSIG Dock", height: 3 mm, font: bold, at: [-46 mm, 5 mm], align: left) }
   front_name = cut(front_name_plan, depth: 0.4 mm)
   color front_name.floor "#22292d"
   // Miejsce telefonu w etui, plecki etui leżą na oparciu

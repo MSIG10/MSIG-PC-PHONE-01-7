@@ -1,0 +1,15 @@
+partdown 3
+part "Taśma od wtyku do portu eGPU" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#d59a5a"
+  mass 3 g
+  bought
+  // rough: taśma mikrokoncentryczna ok. 11 cm, idzie nad stalą i lewą stroną do płytki portu eGPU
+  sketch top_plan on xy(15.6 mm) { a = polygon([[-2 mm, -22.6 mm], [-2 mm, -13.6 mm], [-38.5 mm, -13.6 mm], [-38.5 mm, 32.6 mm], [-47.5 mm, 32.6 mm], [-47.5 mm, -22.6 mm]]) }
+  top = extrude(top_plan, 0.6 mm)
+  sketch down_plan on xy(8.5 mm) { a = rect(9 mm, 0.6 mm, center: [-43 mm, 32.3 mm]) }
+  down = extrude(down_plan, 7.4 mm)
+  sketch end_plan on xy(8.5 mm) { a = rect(9 mm, 5 mm, center: [-43 mm, 34.5 mm]) }
+  end = extrude(end_plan, 0.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

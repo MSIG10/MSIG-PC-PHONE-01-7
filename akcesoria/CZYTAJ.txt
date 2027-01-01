@@ -1,14 +1,14 @@
-Akcesoria do telefonu-PC, wersja próbna do wydruku (30.12.2026, niższa podstawka i dok)
+Akcesoria do telefonu-PC, wersja próbna do wydruku (1.01.2027, lżejszy dok z portem eGPU)
 
 etui.stl               etui z osłoniętym dołem, 83,2 x 171,2 x 16,6 mm
                        (83,8 mm na przyciskach głośności)
-korpus-podstawki.stl   podstawka do ładowania bezprzewodowego, 100 x 138 x 91 mm
+korpus-podstawki.stl   podstawka do ładowania bezprzewodowego, 100 x 142 x 91 mm
 zaslepka-gniazda.stl   zaślepka nad płytką USB-C w podstawce
 wkladka-podstawki.stl  wkładka na haczyki, tylko do telefonu BEZ etui
 korpus-doku.stl        dok do monitora, 124 x 132 x 157 mm
 dno-doku.stl           dno doku, 4 śruby M3
 kratka-wentylatora.stl osłona wentylatora z tyłu doku, 80 x 80 mm
-docisk-wtyczki.stl     trzyma płytkę z wtykiem USB-C od środka, 26 x 14 x 4,5 mm
+docisk-wtyczki.stl     trzyma płytkę z dwoma wtykami USB-C od środka, 54 x 14 x 4,5 mm
 radiator-doku.step     radiator za procesorem, aluminium, do frezowania (nie do druku)
 wkladka-doku.stl       wkładka na półkę doku, tylko do telefonu BEZ etui
 szklo-hartowane.dxf    obrys szkła dla dostawcy, ciąć tylko warstwę CIECIE
@@ -35,11 +35,40 @@ Zrób zdjęcie przednim aparatem przed naklejeniem i po nim. Jeśli będzie
 wyraźnie gorsze, zamów wersję z otworem 7 mm, środek 8 mm od górnej krawędzi.
 
 CO SIĘ ZMIENIŁO
+Podpórki w doku (1.01.2027, trzecia zmiana tego dnia): korpus-doku.stl ma dwie
+podpórki telefonu zamiast jednego żebra, które wisiało bez oparcia. Mają 3,2 mm
+grubości i okna na powietrze. Stoją na skrzynce, trzymają się ścianek pod
+i nad wentylatorem, a u góry łączy je belka od ścianki do ścianki. Skosy mają
+ok. 48 stopni, więc drukują się bez podpór. Belka to mostek 21 do 25 mm.
+Korpus ma 197 cm3. Ten plik zastępuje korpus z tego samego dnia.
+Podstawka (1.01.2027): przód korpus-podstawki.stl ma tę samą wysokość co
+reszta, 13 mm, a telefon stoi w samym wgłębieniu. Podstawka jest z przodu
+o 4 mm dłuższa, żeby zmieścił się napis. Przednie nóżki są 4 mm bardziej
+z przodu. Wkładkę do telefonu bez etui zakłada się teraz od góry.
+Zaślepka i wkładka są bez zmian.
+Gniazda w doku (1.01.2027, druga zmiana tego dnia): otwory w korpus-doku.stl
+pasują do prawdziwych gniazd LAN, USB-A, USB-C, HDMI i jack, które kończą się
+równo ze ścianką. dno-doku.stl ma teraz słupki z kołkami 2,4 mm, na które
+wchodzą płytki z gniazdami. Oba pliki drukuj razem, nie łącz ich ze starszymi.
+Składanie: najpierw włóż płytkę portów z boku, potem płytkę huba i płytkę eGPU,
+wsuń gniazda w otwory, a na końcu załóż dno.
+Dok (1.01.2027): korpus-doku.stl ma ok. 27% mniej materiału (191 zamiast
+260 cm3). Nad wentylatorem został cienki komin ze ścianką 3 mm, a pod
+wentylatorem jest pusta komora otwarta do skrzynki. Tylna stopa tunelu dostała
+skos i żebro pod wierzchem skrzynki. Tunel powietrza, wentylator, radiator,
+pozostałe części są bez zmian. Poprzednie korpusy są w historii zmian.
+Dok (31.12.2026): telefon siedzi na dwóch wtykach USB-C. Prawy (patrząc od
+przodu) obsługuje złącza i zasilanie, lewy prowadzi do nowego portu eGPU
+z tyłu. Nie ma już wycięcia z przodu. Nowe pliki: korpus-doku.stl,
+dno-doku.stl, docisk-wtyczki.stl, wkladka-doku.stl. Nie łącz ich ze starszymi.
+Napisy z przodu doku i podstawki są mniejsze, 3 mm, w lewym dolnym rogu, tak
+jak logo na telewizorach MSIG PC-TV. Dlatego zmienił się też
+korpus-podstawki.stl. Poprzednie pliki są w historii zmian.
 Podstawka i dok (30.12.2026): telefon stoi niżej. W podstawce
 12 mm nad stołem (było 28 mm), w doku 28 mm (było 69 mm). Wentylator doku
 jest teraz z tyłu, między portami USB a procesorem, i dmucha też na
 elektronikę portów. Wszystkie starsze pliki podstawki i doku nie pasują.
-Bez zmian: radiator, wkładka doku, etui i szkło.
+Bez zmian: radiator, etui i szkło.
 Etui ma cieńsze boki (1,5 mm zamiast 2,2 mm) i mniejsze rogi (ok. 3,5 mm
 zamiast 5,5 mm). Dół jest zasłonięty na całej długości ścianką 2,5 mm.
 
@@ -48,14 +77,14 @@ Podstawka i dok mają z przodu napis, a od spodu nazwę i kwadratowe zagłębien
 0,2 mm na naklejkę z kodem QR: podstawka 22 x 22 mm, dok 26 x 26 mm. Napisy mają
 0,4 mm głębokości i można je wypełnić ciemną farbą. Naklejki wydrukuj w skali
 100% na folii samoprzylepnej. Kod prowadzi do projektu na GitHubie.
-Na etui nazwa i kod są nadrukiem na pleckach, więc w pliku etui.stl ich nie ma.
-Na próbę przyklej naklejkę 20 x 20 mm.
+Na etui małe pionowe logo i kod są nadrukiem na pleckach, więc w pliku etui.stl
+ich nie ma. Na próbę przyklej naklejkę 13 x 13 mm w lewym dolnym rogu plecków.
 
 MATERIAŁ
 Etui: elastyczne TPU o twardości 90A lub 95A. Bardziej miękkie 85A gorzej
 chroni przy upadku na bok i na róg. Podstawka, dok i wkładki: PETG.
-Podpory są potrzebne pod oparciem podstawki i doku, w gnieździe wentylatora
-i pod wkładką doku. Osłonę i docisk drukuj na płasko, tak jak leżą.
+Podpory są potrzebne pod oparciem podstawki i doku, w gnieździe wentylatora,
+w komorze pod wentylatorem i pod wkładką doku. Osłonę i docisk drukuj na płasko, tak jak leżą.
 
 DO DOŁOŻENIA
 Etui: pierścień magnesów Qi2 46-54 mm, grubość 0,5 mm, wklejany od środka.
@@ -66,14 +95,18 @@ Dok: wentylator 80 x 80 x 25 mm na 5 V z regulacją obrotów (np. Noctua NF-A8
 5V PWM), 4 śruby M4 x 35 przez osłonę i wentylator w korpus, płytka huba,
 stalowy płaskownik 50 x 12 x 110 mm (ok. 520 g), 4 gumowe nóżki o średnicy
 10 mm, 4 śruby M3 do dna.
-Wtyk USB-C: na płytce 26 x 14 mm, z krótką taśmą do huba. Docisk trzymają
-2 wkręty M2,5 x 10. Tej płytki i huba jeszcze nie zaprojektowano.
+Wtyki USB-C: dwa co 15 mm na jednej płytce 54 x 14 mm. Od prawego idzie taśma
+do huba, od lewego taśma mikrokoncentryczna ok. 11 cm do małej płytki portu
+eGPU (11,7 x 45 mm) ze wzmacniaczem sygnału klasy Intel JHL8040R. Docisk
+trzymają 4 wkręty M2,5 x 10. Tych płytek i huba jeszcze nie zaprojektowano.
+Do samej próby pasowania wystarczą dwa puste wtyki przyklejone do płytki.
+Port eGPU nie zasila karty i nie przyjmuje prądu.
 Radiator: frezowany z pliku STEP albo gotowy do 68 x 50 x 15 mm przyklejony
 klejem termicznym do płytki aluminiowej 80,8 x 50 x 2,5 mm. Do tego 4 wkręty
 M2 x 6 z łbem stożkowym i podkładka termiczna 71 x 48 x 0,5 mm na wierzch.
 Podkładka ma wystawać ok. 0,2 mm nad boki tunelu, żeby dotykała plecków.
 Za dokiem zostaw kilka centymetrów wolnego miejsca, bo tam wchodzi powietrze.
-W wycięciu z przodu zmieści się kątowa wtyczka do drugiego portu telefonu.
+Przy wyjmowaniu telefonu przytrzymaj dok drugą ręką, bo trzymają go dwa wtyki.
 Kratka w tunelu i osłona z tyłu mają zostać, chronią palce.
 Bez stali podstawka i dok mogą się przewracać przy dotykaniu ekranu.
 
@@ -83,7 +116,7 @@ wtyczki o obudowie do 12,8 x 6,9 mm, także dwie naraz. Grubsze nie wejdą.
 Telefon bez etui stawiaj w podstawce i w doku tylko z wkładką.
 Etui jest zrobione pod telefon z klapką 0,55 mm. Klapka z plików do druku
 próbnego jest grubsza o 0,45 mm, więc na próbnym wydruku etui będzie ciasne.
-Wtyczka w doku powinna mieć luz około 0,5 mm w obie strony.
+Płytka z wtykami w doku powinna mieć luz około 0,5 mm w obie strony.
 Wymiary ładowarki Qi2 i płytki huba są założone. Sprawdź je przed drukiem.
 Przed drukiem i użyciem projekt powinien sprawdzić konstruktor, a część
 z prądem elektronik. Odporność na upadki to szacunki, nic nie było testowane.

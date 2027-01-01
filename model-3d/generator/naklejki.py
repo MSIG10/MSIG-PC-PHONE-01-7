@@ -8,8 +8,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 F='/usr/share/fonts/truetype/dejavu/DejaVuSans'
 pdfmetrics.registerFont(TTFont('S',F+'.ttf')); pdfmetrics.registerFont(TTFont('B',F+'-Bold.ttf'))
-TEL='MSIG PC-PHONE 01 naprawa: 1 wylacz telefon 2 odkrec 18 srub M1,2 3 podwaz klapke u dolu 4 odlacz baterie'      # ta sama instrukcja co na klapce (gen25.py)
-L=[('Podstawka podróżna',24,lab.URL,'l'),('Ładowarka Qi2',22,lab.URL,'l'),('Dok',26,lab.URL,'l'),('Dok z eGPU',26,lab.URL,'l'),('Gamepad',15,lab.URL,'l'),('Etui',20,lab.URL,'l'),('Telefon (instrukcja naprawy)',22,TEL,'m')]
+TEL=lab.PHONE_TXT      # ta sama instrukcja co na klapce (gen26.py)
+L=[('Podstawka podróżna',24,lab.URL,'l'),('Ładowarka Qi2',22,lab.URL,'l'),('Dok',26,lab.URL,'l'),('Skrzynka eGPU',19,lab.URL,'l'),('Gamepad',15,lab.URL,'l'),('Etui',13,lab.URL,'l'),('Telefon (instrukcja naprawy)',15,TEL,'m')]
 c=canvas.Canvas('naklejki-qr.pdf',pagesize=(210*mm,297*mm)); c.setTitle('Naklejki QR do akcesoriów MSIG'); c.setAuthor('')
 INK,LG=H(lab.INK),H(lab.LIGHT)
 c.setFont('B',14); c.drawString(15*mm,278*mm,'Naklejki z kodem QR, skala 1:1')

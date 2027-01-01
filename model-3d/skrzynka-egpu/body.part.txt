@@ -1,0 +1,156 @@
+partdown 3
+part "Obudowa skrzynki eGPU" {
+  material "PC"
+  color "#d8cfbd"
+  made by print(process: "FDM")
+  or made by laser then bend, material "5052-H32"
+  // Jeden kremowy klosz na kartę i zasilacz
+  sketch shell_plan on xy(3 mm) { a0 = polygon([[-130 mm, -56 mm], [0 mm, -56 mm], [0 mm, 237 mm], [-130 mm, 237 mm]], corner: [10 mm, 10 mm, 4 mm, 4 mm]) }
+  shell = extrude(shell_plan, 171 mm)
+  soft = fillet(edges(shell.top, shell.sides), 3 mm)
+  // Miejsce na kartę do ok. 285 x 125 x 50 mm i ok. 5 mm powietrza przed wentylatorami
+  sketch room_plan on xy(171 mm) { a0 = polygon([[-127 mm, -53 mm], [-3 mm, -53 mm], [-3 mm, 234 mm], [-127 mm, 234 mm]], corner: [7 mm, 7 mm, 1 mm, 1 mm]) }
+  room = cut(room_plan, depth: 169 mm)
+  // Lewy bok otwarty, zakrywa go zdejmowana kratka
+  sketch panel_window_plan on yz(-120 mm) { a0 = rect(249 mm, 144 mm, center: [90.5 mm, 88 mm], corner: 4 mm) }
+  panel_window = cut(panel_window_plan, depth: 20 mm)
+  sketch panel_seat_plan on yz(-128.4 mm) { a0 = rect(267 mm, 156 mm, center: [90.5 mm, 87 mm], corner: 6 mm) }
+  panel_seat = cut(panel_seat_plan, depth: 5 mm)
+  sketch panel_posts_plan on yz(-128.4 mm) { a0 = circle(d: 8 mm, center: [-38.5 mm, 12.5 mm])
+    a1 = circle(d: 8 mm, center: [219.5 mm, 12.5 mm])
+    a2 = circle(d: 8 mm, center: [-38.5 mm, 161.5 mm])
+    a3 = circle(d: 8 mm, center: [219.5 mm, 161.5 mm]) }
+  panel_posts = extrude(panel_posts_plan, 6 mm)
+  sketch panel_taps_plan on yz(-121 mm) { a0 = circle(d: 2.6 mm, center: [-38.5 mm, 12.5 mm])
+    a1 = circle(d: 2.6 mm, center: [219.5 mm, 12.5 mm])
+    a2 = circle(d: 2.6 mm, center: [-38.5 mm, 161.5 mm])
+    a3 = circle(d: 2.6 mm, center: [219.5 mm, 161.5 mm]) }
+  panel_taps = cut(panel_taps_plan, depth: 12 mm)
+  // Słupki na śruby M3 podstawy
+  sketch bosses_plan on xy(3 mm) { a0 = circle(d: 8 mm, center: [-124 mm, -43 mm])
+    a1 = circle(d: 8 mm, center: [-70 mm, -50 mm])
+    a2 = circle(d: 8 mm, center: [-6 mm, -43 mm])
+    a3 = circle(d: 8 mm, center: [-124.5 mm, 75 mm])
+    a4 = circle(d: 8 mm, center: [-5.5 mm, 75 mm])
+    a5 = circle(d: 8 mm, center: [-124.5 mm, 205 mm])
+    a6 = circle(d: 8 mm, center: [-5.5 mm, 126 mm])
+    a7 = circle(d: 8 mm, center: [-5.5 mm, 228 mm]) }
+  bosses = extrude(bosses_plan, 13 mm)
+  sketch taps_plan on xy(15 mm) { a0 = circle(d: 2.6 mm, center: [-124 mm, -43 mm])
+    a1 = circle(d: 2.6 mm, center: [-70 mm, -50 mm])
+    a2 = circle(d: 2.6 mm, center: [-6 mm, -43 mm])
+    a3 = circle(d: 2.6 mm, center: [-124.5 mm, 75 mm])
+    a4 = circle(d: 2.6 mm, center: [-5.5 mm, 75 mm])
+    a5 = circle(d: 2.6 mm, center: [-124.5 mm, 205 mm])
+    a6 = circle(d: 2.6 mm, center: [-5.5 mm, 126 mm])
+    a7 = circle(d: 2.6 mm, center: [-5.5 mm, 228 mm]) }
+  taps = cut(taps_plan, depth: 13 mm)
+  // Ciepłe powietrze z karty wychodzi górą
+  sketch roof_plan on xy(175 mm) { a0 = slot(from: [-120 mm, -36 mm], to: [-80 mm, -36 mm], width: 5 mm)
+    a1 = slot(from: [-120 mm, -28 mm], to: [-80 mm, -28 mm], width: 5 mm)
+    a2 = slot(from: [-120 mm, -20 mm], to: [-80 mm, -20 mm], width: 5 mm)
+    a3 = slot(from: [-120 mm, -12 mm], to: [-80 mm, -12 mm], width: 5 mm)
+    a4 = slot(from: [-120 mm, -4 mm], to: [-80 mm, -4 mm], width: 5 mm)
+    a5 = slot(from: [-120 mm, 4 mm], to: [-80 mm, 4 mm], width: 5 mm)
+    a6 = slot(from: [-120 mm, 12 mm], to: [-80 mm, 12 mm], width: 5 mm)
+    a7 = slot(from: [-120 mm, 20 mm], to: [-80 mm, 20 mm], width: 5 mm)
+    a8 = slot(from: [-120 mm, 28 mm], to: [-80 mm, 28 mm], width: 5 mm)
+    a9 = slot(from: [-120 mm, 36 mm], to: [-80 mm, 36 mm], width: 5 mm)
+    a10 = slot(from: [-120 mm, 44 mm], to: [-80 mm, 44 mm], width: 5 mm)
+    a11 = slot(from: [-120 mm, 52 mm], to: [-80 mm, 52 mm], width: 5 mm)
+    a12 = slot(from: [-120 mm, 60 mm], to: [-80 mm, 60 mm], width: 5 mm)
+    a13 = slot(from: [-120 mm, 68 mm], to: [-80 mm, 68 mm], width: 5 mm)
+    a14 = slot(from: [-120 mm, 76 mm], to: [-80 mm, 76 mm], width: 5 mm)
+    a15 = slot(from: [-120 mm, 84 mm], to: [-80 mm, 84 mm], width: 5 mm)
+    a16 = slot(from: [-120 mm, 92 mm], to: [-80 mm, 92 mm], width: 5 mm)
+    a17 = slot(from: [-120 mm, 100 mm], to: [-80 mm, 100 mm], width: 5 mm)
+    a18 = slot(from: [-120 mm, 108 mm], to: [-80 mm, 108 mm], width: 5 mm)
+    a19 = slot(from: [-120 mm, 116 mm], to: [-80 mm, 116 mm], width: 5 mm)
+    a20 = slot(from: [-120 mm, 124 mm], to: [-80 mm, 124 mm], width: 5 mm)
+    a21 = slot(from: [-120 mm, 132 mm], to: [-80 mm, 132 mm], width: 5 mm)
+    a22 = slot(from: [-120 mm, 140 mm], to: [-80 mm, 140 mm], width: 5 mm)
+    a23 = slot(from: [-120 mm, 148 mm], to: [-80 mm, 148 mm], width: 5 mm)
+    a24 = slot(from: [-120 mm, 156 mm], to: [-80 mm, 156 mm], width: 5 mm)
+    a25 = slot(from: [-120 mm, 164 mm], to: [-80 mm, 164 mm], width: 5 mm)
+    a26 = slot(from: [-120 mm, 172 mm], to: [-80 mm, 172 mm], width: 5 mm)
+    a27 = slot(from: [-120 mm, 180 mm], to: [-80 mm, 180 mm], width: 5 mm)
+    a28 = slot(from: [-120 mm, 188 mm], to: [-80 mm, 188 mm], width: 5 mm)
+    a29 = slot(from: [-120 mm, 196 mm], to: [-80 mm, 196 mm], width: 5 mm)
+    a30 = slot(from: [-120 mm, 204 mm], to: [-80 mm, 204 mm], width: 5 mm)
+    a31 = slot(from: [-120 mm, 212 mm], to: [-80 mm, 212 mm], width: 5 mm)
+    a32 = slot(from: [-120 mm, 220 mm], to: [-80 mm, 220 mm], width: 5 mm) }
+  roof = cut(roof_plan, depth: 6 mm)
+  // Własny wlot powietrza zasilacza, z dala od karty
+  sketch side_vents_plan on yz(5 mm) { a0 = slot(from: [143 mm, 38 mm], to: [143 mm, 70 mm], width: 5 mm)
+    a1 = slot(from: [151 mm, 38 mm], to: [151 mm, 70 mm], width: 5 mm)
+    a2 = slot(from: [159 mm, 38 mm], to: [159 mm, 70 mm], width: 5 mm)
+    a3 = slot(from: [167 mm, 38 mm], to: [167 mm, 70 mm], width: 5 mm)
+    a4 = slot(from: [175 mm, 38 mm], to: [175 mm, 70 mm], width: 5 mm)
+    a5 = slot(from: [183 mm, 38 mm], to: [183 mm, 70 mm], width: 5 mm)
+    a6 = slot(from: [191 mm, 38 mm], to: [191 mm, 70 mm], width: 5 mm)
+    a7 = slot(from: [199 mm, 38 mm], to: [199 mm, 70 mm], width: 5 mm)
+    a8 = slot(from: [207 mm, 38 mm], to: [207 mm, 70 mm], width: 5 mm)
+    a9 = slot(from: [215 mm, 38 mm], to: [215 mm, 70 mm], width: 5 mm)
+    a10 = slot(from: [223 mm, 38 mm], to: [223 mm, 70 mm], width: 5 mm)
+    a11 = slot(from: [143 mm, 82 mm], to: [143 mm, 114 mm], width: 5 mm)
+    a12 = slot(from: [151 mm, 82 mm], to: [151 mm, 114 mm], width: 5 mm)
+    a13 = slot(from: [159 mm, 82 mm], to: [159 mm, 114 mm], width: 5 mm)
+    a14 = slot(from: [167 mm, 82 mm], to: [167 mm, 114 mm], width: 5 mm)
+    a15 = slot(from: [175 mm, 82 mm], to: [175 mm, 114 mm], width: 5 mm)
+    a16 = slot(from: [183 mm, 82 mm], to: [183 mm, 114 mm], width: 5 mm)
+    a17 = slot(from: [191 mm, 82 mm], to: [191 mm, 114 mm], width: 5 mm)
+    a18 = slot(from: [199 mm, 82 mm], to: [199 mm, 114 mm], width: 5 mm)
+    a19 = slot(from: [207 mm, 82 mm], to: [207 mm, 114 mm], width: 5 mm)
+    a20 = slot(from: [215 mm, 82 mm], to: [215 mm, 114 mm], width: 5 mm)
+    a21 = slot(from: [223 mm, 82 mm], to: [223 mm, 114 mm], width: 5 mm) }
+  side_vents = cut(side_vents_plan, depth: 12 mm)
+  // Tył karty z wyjściami na monitory
+  sketch bracket_window_plan on xz(-230 mm) { a0 = rect(46.6 mm, 123 mm, center: [-94.7 mm, 74.5 mm], corner: 1.5 mm) }
+  bracket_window = cut(bracket_window_plan, depth: 10 mm)
+  sketch rear_vents_plan on xz(-230 mm) { a0 = slot(from: [-120 mm, 148 mm], to: [-120 mm, 162 mm], width: 5 mm)
+    a1 = slot(from: [-112 mm, 148 mm], to: [-112 mm, 162 mm], width: 5 mm)
+    a2 = slot(from: [-104 mm, 148 mm], to: [-104 mm, 162 mm], width: 5 mm)
+    a3 = slot(from: [-96 mm, 148 mm], to: [-96 mm, 162 mm], width: 5 mm)
+    a4 = slot(from: [-88 mm, 148 mm], to: [-88 mm, 162 mm], width: 5 mm)
+    a5 = slot(from: [-80 mm, 148 mm], to: [-80 mm, 162 mm], width: 5 mm) }
+  rear_vents = cut(rear_vents_plan, depth: 10 mm)
+  // Jedno wejście pod zasilaczem: przewód z doku albo ze stacji mini PC
+  sketch usb_in_plan on xz(-230 mm) { a0 = rect(9.8 mm, 4 mm, center: [-35.75 mm, 11.2 mm], corner: 1.9 mm) }
+  usb_in = cut(usb_in_plan, depth: 10 mm)
+  // Zagłębienie 2,2 mm na obudowę wtyczki. Gniazdo gotowej płytki nie sięga przez całą ściankę, a wtyczka musi wejść do końca
+  sketch usb_pocket_plan on xz(-234.8 mm) { a0 = rect(14.4 mm, 8.2 mm, center: [-35.75 mm, 11.2 mm], corner: 2.4 mm) }
+  usb_pocket = cut(usb_pocket_plan, depth: 6 mm)
+  // Zasilacz ma własne gniazdo sieciowe i sam wychodzi na tył
+  sketch psu_window_plan on xz(-230 mm) { a0 = rect(55.5 mm, 105 mm, center: [-35.75 mm, 78.5 mm], corner: 2 mm)
+    a1 = circle(d: 3.6 mm, center: [-61.5 mm, 20.2 mm])
+    a2 = circle(d: 3.6 mm, center: [-10 mm, 20.2 mm])
+    a3 = circle(d: 3.6 mm, center: [-61.5 mm, 137 mm])
+    a4 = circle(d: 3.6 mm, center: [-10 mm, 137 mm]) }
+  psu_window = cut(psu_window_plan, depth: 10 mm)
+  // Włącznik i dioda, jak w stacji mini PC
+  sketch button_hole_plan on xz(64 mm) { a0 = circle(d: 8.8 mm, center: [-16 mm, 20 mm])
+    a1 = circle(d: 2.2 mm, center: [-16 mm, 12 mm]) }
+  button_hole = cut(button_hole_plan, depth: 12 mm)
+  sketch power_plan on xz(56 mm) { a = text("POWER", height: 3 mm, font: bold, at: [-16 mm, 27.5 mm], align: center) }
+  power_name = cut(power_plan, depth: 0.4 mm)
+  color power_name.floor "#22292d"
+  // Logo jak na ramce MSIG PC-TV: małe, w lewym dolnym rogu
+  sketch front_name_plan on xz(56 mm) { a = text("MSIG eGPU Dock", height: 4 mm, font: bold, at: [-117 mm, 8 mm], align: left) }
+  front_name = cut(front_name_plan, depth: 0.4 mm)
+  color front_name.floor "#22292d"
+  frame rear_face = place(origin: [0 mm, 237 mm, 0 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  // Podpisy, czyta się je od tyłu
+  sketch names_plan on rear_face { a = text("MONITOR", height: 3 mm, font: bold, at: [94.7 mm, 139 mm], align: center)
+    b = text("eGPU", height: 3 mm, font: bold, at: [35.75 mm, 16.6 mm], align: center) }
+  names = cut(names_plan, depth: 0.4 mm)
+  color names.floor "#22292d"
+  // Nazwa i kod QR, jak na wzorze MSIG
+  sketch mark_plan on rear_face { w0 = text("MSIG", height: 7.98 mm, font: bold, at: [32.533 mm, 152.475 mm], align: left)
+    w1 = text("eGPU Dock", height: 3.651 mm, font: sans, at: [32.87 mm, 146.545 mm], align: left) }
+  mark = cut(mark_plan, depth: 0.4 mm)
+  color mark.floor "#22292d"
+  sketch mark_qr_plan on rear_face { a = rect(19.4 mm, 19.4 mm, center: [19.936 mm, 153.5 mm]) }
+  mark_qr = cut(mark_qr_plan, depth: 0.2 mm)
+  frame qr_seat = place(origin: [-19.936 mm, 236.8 mm, 153.5 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame home = place(origin: [-65 mm, 90.5 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,6 @@
+Korpus doku, nacisk 30 N, PETG z druku liczony ostrożnie (E 900 MPa, wytrzymałość 15 MPa), umocowany na 4 słupkach dna, cel: zapas 2
+Obliczenie liniowe (gmsh i CalculiX), bez kratki, napisów i otworów na wkręty. Nic nie było testowane.
+                                 poprzedni korpus      lżejszy korpus
+nacisk na telefon u góry         zapas 2,0 (1,7 mm)    zapas 3,2 (0,9 mm)
+pociągnięcie za wentylator       zapas 3,8             zapas 6,5
+nacisk na gniazdo wentylatora    zapas 3,3             zapas 5,6

@@ -1,0 +1,65 @@
+partdown 3
+part "Gotowy zasilacz SFX 450 W" {
+  material "Power supply" (density: 1500 kg/m3)
+  color "#2b3033"
+  mass 1200 g
+  bought
+  // rough: standard SFX 125 x 100 x 63,5 mm postawiony na boku, z certyfikatem i własnym gniazdem sieciowym
+  sketch box_plan on yz(-67.5 mm) { a0 = rect(100 mm, 125 mm, center: [183.6 mm, 78.7 mm], corner: 2 mm) }
+  box = extrude(box_plan, 63.5 mm)
+  sketch fan_well_plan on yz(-2 mm) { a0 = circle(d: 92 mm, center: [183.6 mm, 78.7 mm]) }
+  fan_well = cut(fan_well_plan, depth: 8 mm)
+  sketch grille_plan on yz(-8.5 mm) { a0 = circle(d: 88 mm, center: [183.6 mm, 78.7 mm]) - circle(d: 85 mm, center: [183.6 mm, 78.7 mm])
+    a1 = circle(d: 66 mm, center: [183.6 mm, 78.7 mm]) - circle(d: 63 mm, center: [183.6 mm, 78.7 mm])
+    a2 = circle(d: 44 mm, center: [183.6 mm, 78.7 mm]) - circle(d: 41 mm, center: [183.6 mm, 78.7 mm])
+    a3 = circle(d: 22 mm, center: [183.6 mm, 78.7 mm]) - circle(d: 19 mm, center: [183.6 mm, 78.7 mm])
+    a4 = rect(92 mm, 2.8 mm, center: [183.6 mm, 78.7 mm])
+    a5 = rect(2.8 mm, 92 mm, center: [183.6 mm, 78.7 mm]) }
+  grille = extrude(grille_plan, 4.4 mm)
+  color grille "#8a949a"
+  // Gniazdo sieciowe IEC C14
+  sketch socket_plan on xz(-236.4 mm) { a0 = rect(23 mm, 30 mm, center: [-46.5 mm, 110 mm], corner: 2 mm) }
+  socket = extrude(socket_plan, 3 mm)
+  color socket "#0f1214"
+  sketch socket_in_plan on xz(-220.4 mm) { a0 = polygon([[-54.95 mm, 97.85 mm], [-42.5 mm, 97.85 mm], [-38.05 mm, 102.3 mm], [-38.05 mm, 117.7 mm], [-42.5 mm, 122.15 mm], [-54.95 mm, 122.15 mm]], corner: 0.8 mm) }
+  socket_in = cut(socket_in_plan, depth: 17 mm)
+  color socket_in.start "#23292d"
+  color socket_in.walls "#23292d"
+  sketch socket_pins_plan on xz(-233.9 mm) { a0 = rect(4 mm, 2 mm, center: [-48.5 mm, 103 mm])
+    a1 = rect(4 mm, 2 mm, center: [-48.5 mm, 117 mm])
+    a2 = rect(4 mm, 2 mm, center: [-44.5 mm, 110 mm]) }
+  socket_pins = extrude(socket_pins_plan, 13.6 mm)
+  color socket_pins "#c9ced1"
+  // Wyłącznik kołyskowy
+  sketch switch_plan on xz(-235.8 mm) { a0 = rect(14 mm, 21 mm, center: [-19 mm, 110 mm], corner: 1 mm) }
+  switch = extrude(switch_plan, 2.4 mm)
+  color switch "#0f1214"
+  sketch switch_well_plan on xz(-235.2 mm) { a0 = rect(11 mm, 18 mm, center: [-19 mm, 110 mm], corner: 0.5 mm) }
+  switch_well = cut(switch_well_plan, depth: 2.2 mm)
+  color switch_well.start "#0f1214"
+  color switch_well.walls "#0f1214"
+  sketch switch_on_plan on xz(-236.3 mm) { a0 = rect(10.4 mm, 8.6 mm, center: [-19 mm, 114.4 mm], corner: 0.4 mm) }
+  switch_on = extrude(switch_on_plan, 1.3 mm)
+  color switch_on "#3a444a"
+  sketch switch_off_plan on xz(-235.5 mm) { a0 = rect(10.4 mm, 8.6 mm, center: [-19 mm, 105.6 mm], corner: 0.4 mm) }
+  switch_off = extrude(switch_off_plan, 0.5 mm)
+  color switch_off "#3a444a"
+  sketch switch_i_plan on xz(-236.38 mm) { a0 = rect(0.9 mm, 4.2 mm, center: [-19 mm, 114.4 mm]) }
+  switch_i = extrude(switch_i_plan, 0.28 mm)
+  color switch_i "#f4ead8"
+  sketch switch_o_plan on xz(-235.58 mm) { a0 = circle(d: 4.4 mm, center: [-19 mm, 105.6 mm]) - circle(d: 2.8 mm, center: [-19 mm, 105.6 mm]) }
+  switch_o = extrude(switch_o_plan, 0.18 mm)
+  color switch_o "#f4ead8"
+  sketch exhaust_plan on xz(-234.4 mm) { a0 = slot(from: [-58 mm, 32 mm], to: [-14 mm, 32 mm], width: 3.4 mm)
+    a1 = slot(from: [-58 mm, 39 mm], to: [-14 mm, 39 mm], width: 3.4 mm)
+    a2 = slot(from: [-58 mm, 46 mm], to: [-14 mm, 46 mm], width: 3.4 mm)
+    a3 = slot(from: [-58 mm, 53 mm], to: [-14 mm, 53 mm], width: 3.4 mm)
+    a4 = slot(from: [-58 mm, 60 mm], to: [-14 mm, 60 mm], width: 3.4 mm)
+    a5 = slot(from: [-58 mm, 67 mm], to: [-14 mm, 67 mm], width: 3.4 mm)
+    a6 = slot(from: [-58 mm, 74 mm], to: [-14 mm, 74 mm], width: 3.4 mm)
+    a7 = slot(from: [-58 mm, 81 mm], to: [-14 mm, 81 mm], width: 3.4 mm)
+    a8 = slot(from: [-58 mm, 88 mm], to: [-14 mm, 88 mm], width: 3.4 mm) }
+  exhaust = extrude(exhaust_plan, 1 mm)
+  color exhaust "#0f1214"
+  frame home = place(origin: [-65 mm, 90.5 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

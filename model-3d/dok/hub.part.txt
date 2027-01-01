@@ -2,48 +2,146 @@ partdown 3
 part "Płytka huba USB-C" {
   material "Electronics" (density: 2200 kg/m3)
   color "#2b4fa3"
-  mass 50 g
+  mass 42 g
   bought
-  // rough: hub USB 3.2 z HDMI, trzema portami danych, Ethernetem, dźwiękiem i przepustem zasilania, układy do dobrania, gabaryty założone
-  sketch board_plan on xy(5 mm) { a = rect(96.00 mm, 46.00 mm, center: [0.00 mm, 55.00 mm]) }
-  board = extrude(board_plan, 1.60 mm)
-  sketch board_side_plan on xy(5 mm) { a = rect(8.10 mm, 23.50 mm, center: [51.95 mm, 44.75 mm]) }
-  board_side = extrude(board_side_plan, 1.60 mm)
-  sketch power_plan on xy(6.6 mm) { a = rect(8.80 mm, 8.50 mm, center: [-40.00 mm, 80.25 mm]) }
-  power = extrude(power_plan, 3.20 mm)
-  color power "#c9ced1"
-  sketch hdmi_plan on xy(6.6 mm) { a = rect(15.00 mm, 12.50 mm, center: [-19.00 mm, 78.25 mm]) }
-  hdmi = extrude(hdmi_plan, 5.60 mm)
-  color hdmi "#c9ced1"
-  sketch usbc1_plan on xy(6.6 mm) { a = rect(8.80 mm, 8.50 mm, center: [0.00 mm, 80.25 mm]) }
-  usbc1 = extrude(usbc1_plan, 3.20 mm)
-  color usbc1 "#c9ced1"
-  sketch usba_plan on xy(6.6 mm) { a = rect(13.20 mm, 14.50 mm, center: [17.00 mm, 77.25 mm]) }
-  usba = extrude(usba_plan, 7.40 mm)
-  color usba "#c9ced1"
-  sketch lan_plan on xy(6.6 mm) { a = rect(16.00 mm, 21.50 mm, center: [39.00 mm, 73.75 mm]) }
-  lan = extrude(lan_plan, 13.80 mm)
-  color lan "#c9ced1"
-  sketch usbc2_plan on xy(6.6 mm) { a = rect(8.00 mm, 8.80 mm, center: [56.50 mm, 40.40 mm]) }
-  usbc2 = extrude(usbc2_plan, 3.20 mm)
-  color usbc2 "#c9ced1"
-  sketch jack_plan on xy(6.6 mm) { a = rect(10.80 mm, 7.00 mm, center: [53.40 mm, 52.00 mm]) }
-  jack = extrude(jack_plan, 5.60 mm)
-  color jack "#2b3033"
+  // rough: hub USB 3.2 z HDMI, portami danych, Ethernetem i przepustem zasilania, płytka na zamówienie, układy do dobrania, gabaryty założone. Gniazda w skali 1:1
+  sketch board_plan on xy(5 mm) { a = polygon([[-36 mm, 32 mm], [38 mm, 32 mm], [38 mm, 60 mm], [48 mm, 60 mm], [48 mm, 82.6 mm], [-36 mm, 82.6 mm]]) - circle(d: 2.8 mm, center: [-31 mm, 47 mm]) - circle(d: 2.8 mm, center: [24 mm, 64 mm]) - circle(d: 2.8 mm, center: [28 mm, 38 mm]) }
+  board = extrude(board_plan, 1.6 mm)
   sketch chip1_plan on xy(6.6 mm) { a = rect(12.00 mm, 12.00 mm, center: [-6.00 mm, 54.00 mm]) }
-  chip1 = extrude(chip1_plan, 1.00 mm)
-  color chip1 "#2b3033"
-  sketch chip2_plan on xy(6.6 mm) { a = rect(8.00 mm, 8.00 mm, center: [-34.00 mm, 56.00 mm]) }
-  chip2 = extrude(chip2_plan, 0.90 mm)
-  color chip2 "#2b3033"
-  sketch chip3_plan on xy(6.6 mm) { a = rect(8.00 mm, 8.00 mm, center: [18.00 mm, 58.00 mm]) }
-  chip3 = extrude(chip3_plan, 1.00 mm)
-  color chip3 "#2b3033"
-  sketch chip4_plan on xy(6.6 mm) { a = rect(6.00 mm, 6.00 mm, center: [33.00 mm, 51.00 mm]) }
-  chip4 = extrude(chip4_plan, 0.90 mm)
-  color chip4 "#2b3033"
+  chip1 = extrude(chip1_plan, 1 mm)
+  color chip1 "#1d2226"
+  sketch chip2_plan on xy(6.6 mm) { a = rect(8.00 mm, 8.00 mm, center: [-30.00 mm, 58.00 mm]) }
+  chip2 = extrude(chip2_plan, 0.9 mm)
+  color chip2 "#1d2226"
+  sketch chip3_plan on xy(6.6 mm) { a = rect(8.00 mm, 8.00 mm, center: [14.00 mm, 56.00 mm]) }
+  chip3 = extrude(chip3_plan, 1 mm)
+  color chip3 "#1d2226"
+  sketch chip4_plan on xy(6.6 mm) { a = rect(6.00 mm, 6.00 mm, center: [32.00 mm, 51.00 mm]) }
+  chip4 = extrude(chip4_plan, 0.9 mm)
+  color chip4 "#1d2226"
   sketch ribbon_socket_plan on xy(6.6 mm) { a = rect(16.00 mm, 4.00 mm, center: [8.00 mm, 35.00 mm]) }
-  ribbon_socket = extrude(ribbon_socket_plan, 1.80 mm)
+  ribbon_socket = extrude(ribbon_socket_plan, 1.8 mm)
   color ribbon_socket "#e8cf7a"
+  sketch side_link_plan on xy(6.6 mm) { a = rect(4.50 mm, 6.00 mm, center: [35.25 mm, 43.00 mm]) }
+  side_link = extrude(side_link_plan, 1.8 mm)
+  color side_link "#e8cf7a"
+  // Gniazdo USB-C
+  sketch power_plan on xz(-85.8 mm) { a0 = slot(from: [-32.87 mm, 8.2 mm], to: [-27.13 mm, 8.2 mm], width: 3.2 mm) }
+  power = extrude(power_plan, 9.5 mm)
+  color power "#c9ced1"
+  sketch power_in_plan on xz(-79.6 mm) { a0 = slot(from: [-32.89 mm, 8.2 mm], to: [-27.11 mm, 8.2 mm], width: 2.56 mm) }
+  power_in = cut(power_in_plan, depth: 7.2 mm)
+  color power_in.start "#1d2226"
+  color power_in.walls "#c9ced1"
+  sketch power_tongue_plan on xz(-84.8 mm) { a0 = rect(6.69 mm, 0.7 mm, center: [-30 mm, 8.2 mm]) }
+  power_tongue = extrude(power_tongue_plan, 5.3 mm)
+  color power_tongue "#1d2226"
+  sketch power_pins_plan on xz(-84.4 mm) { a0 = rect(0.28 mm, 0.8 mm, center: [-32.75 mm, 8.2 mm])
+    a1 = rect(0.28 mm, 0.8 mm, center: [-32.25 mm, 8.2 mm])
+    a2 = rect(0.28 mm, 0.8 mm, center: [-31.75 mm, 8.2 mm])
+    a3 = rect(0.28 mm, 0.8 mm, center: [-31.25 mm, 8.2 mm])
+    a4 = rect(0.28 mm, 0.8 mm, center: [-30.75 mm, 8.2 mm])
+    a5 = rect(0.28 mm, 0.8 mm, center: [-30.25 mm, 8.2 mm])
+    a6 = rect(0.28 mm, 0.8 mm, center: [-29.75 mm, 8.2 mm])
+    a7 = rect(0.28 mm, 0.8 mm, center: [-29.25 mm, 8.2 mm])
+    a8 = rect(0.28 mm, 0.8 mm, center: [-28.75 mm, 8.2 mm])
+    a9 = rect(0.28 mm, 0.8 mm, center: [-28.25 mm, 8.2 mm])
+    a10 = rect(0.28 mm, 0.8 mm, center: [-27.75 mm, 8.2 mm])
+    a11 = rect(0.28 mm, 0.8 mm, center: [-27.25 mm, 8.2 mm]) }
+  power_pins = extrude(power_pins_plan, 3.6 mm)
+  color power_pins "#e8cf7a"
+  // Gniazdo HDMI typu A
+  sketch hdmi_plan on xz(-85.8 mm) { a0 = polygon([[-19.5 mm, 12.14 mm], [-4.5 mm, 12.14 mm], [-4.5 mm, 8.77 mm], [-6.6 mm, 6.6 mm], [-17.4 mm, 6.6 mm], [-19.5 mm, 8.77 mm]], corner: 0.3 mm) }
+  hdmi = extrude(hdmi_plan, 12 mm)
+  color hdmi "#c9ced1"
+  sketch hdmi_in_plan on xz(-77.8 mm) { a0 = polygon([[-19 mm, 11.64 mm], [-5 mm, 11.64 mm], [-5 mm, 8.97 mm], [-6.8 mm, 7.1 mm], [-17.2 mm, 7.1 mm], [-19 mm, 8.97 mm]], corner: 0.3 mm) }
+  hdmi_in = cut(hdmi_in_plan, depth: 9 mm)
+  color hdmi_in.start "#1d2226"
+  color hdmi_in.walls "#c9ced1"
+  sketch hdmi_tongue_plan on xz(-84.6 mm) { a0 = rect(10.6 mm, 1.3 mm, center: [-12 mm, 9.72 mm]) }
+  hdmi_tongue = extrude(hdmi_tongue_plan, 6.9 mm)
+  color hdmi_tongue "#1d2226"
+  sketch hdmi_pins_plan on xz(-84.1 mm) { a0 = rect(0.45 mm, 1.42 mm, center: [-16.5 mm, 9.72 mm])
+    a1 = rect(0.45 mm, 1.42 mm, center: [-15.5 mm, 9.72 mm])
+    a2 = rect(0.45 mm, 1.42 mm, center: [-14.5 mm, 9.72 mm])
+    a3 = rect(0.45 mm, 1.42 mm, center: [-13.5 mm, 9.72 mm])
+    a4 = rect(0.45 mm, 1.42 mm, center: [-12.5 mm, 9.72 mm])
+    a5 = rect(0.45 mm, 1.42 mm, center: [-11.5 mm, 9.72 mm])
+    a6 = rect(0.45 mm, 1.42 mm, center: [-10.5 mm, 9.72 mm])
+    a7 = rect(0.45 mm, 1.42 mm, center: [-9.5 mm, 9.72 mm])
+    a8 = rect(0.45 mm, 1.42 mm, center: [-8.5 mm, 9.72 mm])
+    a9 = rect(0.45 mm, 1.42 mm, center: [-7.5 mm, 9.72 mm]) }
+  hdmi_pins = extrude(hdmi_pins_plan, 5.3 mm)
+  color hdmi_pins "#e8cf7a"
+  // Gniazdo USB-C
+  sketch usbc_plan on xz(-85.8 mm) { a0 = slot(from: [3.13 mm, 8.2 mm], to: [8.87 mm, 8.2 mm], width: 3.2 mm) }
+  usbc = extrude(usbc_plan, 9.5 mm)
+  color usbc "#c9ced1"
+  sketch usbc_in_plan on xz(-79.6 mm) { a0 = slot(from: [3.11 mm, 8.2 mm], to: [8.89 mm, 8.2 mm], width: 2.56 mm) }
+  usbc_in = cut(usbc_in_plan, depth: 7.2 mm)
+  color usbc_in.start "#1d2226"
+  color usbc_in.walls "#c9ced1"
+  sketch usbc_tongue_plan on xz(-84.8 mm) { a0 = rect(6.69 mm, 0.7 mm, center: [6 mm, 8.2 mm]) }
+  usbc_tongue = extrude(usbc_tongue_plan, 5.3 mm)
+  color usbc_tongue "#1d2226"
+  sketch usbc_pins_plan on xz(-84.4 mm) { a0 = rect(0.28 mm, 0.8 mm, center: [3.25 mm, 8.2 mm])
+    a1 = rect(0.28 mm, 0.8 mm, center: [3.75 mm, 8.2 mm])
+    a2 = rect(0.28 mm, 0.8 mm, center: [4.25 mm, 8.2 mm])
+    a3 = rect(0.28 mm, 0.8 mm, center: [4.75 mm, 8.2 mm])
+    a4 = rect(0.28 mm, 0.8 mm, center: [5.25 mm, 8.2 mm])
+    a5 = rect(0.28 mm, 0.8 mm, center: [5.75 mm, 8.2 mm])
+    a6 = rect(0.28 mm, 0.8 mm, center: [6.25 mm, 8.2 mm])
+    a7 = rect(0.28 mm, 0.8 mm, center: [6.75 mm, 8.2 mm])
+    a8 = rect(0.28 mm, 0.8 mm, center: [7.25 mm, 8.2 mm])
+    a9 = rect(0.28 mm, 0.8 mm, center: [7.75 mm, 8.2 mm])
+    a10 = rect(0.28 mm, 0.8 mm, center: [8.25 mm, 8.2 mm])
+    a11 = rect(0.28 mm, 0.8 mm, center: [8.75 mm, 8.2 mm]) }
+  usbc_pins = extrude(usbc_pins_plan, 3.6 mm)
+  color usbc_pins "#e8cf7a"
+  // Gniazdo USB-A
+  sketch usba_plan on xz(-85.8 mm) { a0 = rect(13.1 mm, 5.72 mm, center: [22 mm, 9.45 mm], corner: 0.4 mm) }
+  usba = extrude(usba_plan, 14 mm)
+  color usba "#c9ced1"
+  sketch usba_in_plan on xz(-76.8 mm) { a0 = rect(12.5 mm, 5.12 mm, center: [22 mm, 9.45 mm], corner: 0.3 mm) }
+  usba_in = cut(usba_in_plan, depth: 10 mm)
+  color usba_in.start "#1d2226"
+  color usba_in.walls "#c9ced1"
+  sketch usba_tongue_plan on xz(-85 mm) { a0 = rect(11.1 mm, 1.84 mm, center: [22 mm, 10.5 mm]) }
+  usba_tongue = extrude(usba_tongue_plan, 8.3 mm)
+  color usba_tongue "#2f6bd0"
+  sketch usba_pins_plan on xz(-84.2 mm) { a0 = rect(1.1 mm, 0.25 mm, center: [18.5 mm, 9.55 mm])
+    a1 = rect(1.1 mm, 0.25 mm, center: [21 mm, 9.55 mm])
+    a2 = rect(1.1 mm, 0.25 mm, center: [23 mm, 9.55 mm])
+    a3 = rect(1.1 mm, 0.25 mm, center: [25.5 mm, 9.55 mm]) }
+  usba_pins = extrude(usba_pins_plan, 6.4 mm)
+  color usba_pins "#e8cf7a"
+  // Gniazdo Ethernet RJ45
+  sketch lan_plan on xz(-85.8 mm) { a0 = rect(16 mm, 13.5 mm, center: [40 mm, 13.35 mm], corner: 0.4 mm) }
+  lan = extrude(lan_plan, 21.3 mm)
+  color lan "#c9ced1"
+  sketch lan_face_plan on xz(-85.5 mm) { a0 = rect(15 mm, 12.5 mm, center: [40 mm, 13.35 mm], corner: 0.3 mm) }
+  lan_face = cut(lan_face_plan, depth: 1.3 mm)
+  color lan_face.start "#1d2226"
+  color lan_face.walls "#1d2226"
+  sketch lan_in_plan on xz(-73.8 mm) { a0 = polygon([[34.15 mm, 8.25 mm], [45.85 mm, 8.25 mm], [45.85 mm, 15.05 mm], [43.1 mm, 15.05 mm], [43.1 mm, 16.75 mm], [41.9 mm, 16.75 mm], [41.9 mm, 18.35 mm], [38.1 mm, 18.35 mm], [38.1 mm, 16.75 mm], [36.9 mm, 16.75 mm], [36.9 mm, 15.05 mm], [34.15 mm, 15.05 mm]]) }
+  lan_in = cut(lan_in_plan, depth: 13 mm)
+  color lan_in.start "#1d2226"
+  color lan_in.walls "#1d2226"
+  sketch lan_pins_plan on xz(-83.8 mm) { a0 = rect(0.5 mm, 1.9 mm, center: [36.43 mm, 9.15 mm])
+    a1 = rect(0.5 mm, 1.9 mm, center: [37.45 mm, 9.15 mm])
+    a2 = rect(0.5 mm, 1.9 mm, center: [38.47 mm, 9.15 mm])
+    a3 = rect(0.5 mm, 1.9 mm, center: [39.49 mm, 9.15 mm])
+    a4 = rect(0.5 mm, 1.9 mm, center: [40.51 mm, 9.15 mm])
+    a5 = rect(0.5 mm, 1.9 mm, center: [41.53 mm, 9.15 mm])
+    a6 = rect(0.5 mm, 1.9 mm, center: [42.55 mm, 9.15 mm])
+    a7 = rect(0.5 mm, 1.9 mm, center: [43.57 mm, 9.15 mm]) }
+  lan_pins = extrude(lan_pins_plan, 10.1 mm)
+  color lan_pins "#e8cf7a"
+  sketch lan_led_a_plan on xz(-85.7 mm) { a0 = rect(2.8 mm, 1.8 mm, center: [34.5 mm, 17.65 mm]) }
+  lan_led_a = extrude(lan_led_a_plan, 0.9 mm)
+  color lan_led_a "#3fae5a"
+  sketch lan_led_b_plan on xz(-85.7 mm) { a0 = rect(2.8 mm, 1.8 mm, center: [45.5 mm, 17.65 mm]) }
+  lan_led_b = extrude(lan_led_b_plan, 0.9 mm)
+  color lan_led_b "#e0a030"
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

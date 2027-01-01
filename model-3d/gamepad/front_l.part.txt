@@ -60,8 +60,8 @@ part "Przód, lewy uchwyt" {
   // Wycięcie na górny przycisk
   sketch bumper_seat_plan on xz(6.3 mm) { a0 = rect(24.8 mm, 18 mm, center: [-119 mm, 51 mm]) }
   bumper_seat = cut(bumper_seat_plan, depth: 11.3 mm)
-  // Sam napis z przodu
-  sketch front_name_plan on xz(9.3 mm) { a = text("MSIG Gamepad", height: 3.6 mm, font: bold, at: [-107 mm, -38.5 mm], align: center) }
+  // Logo jak na ramce MSIG PC-TV: małe, w lewym dolnym rogu
+  sketch front_name_plan on xz(9.3 mm) { a = text("MSIG Gamepad", height: 3 mm, font: bold, at: [-121 mm, -38.5 mm], align: left) }
   front_name = cut(front_name_plan, depth: 0.4 mm)
   color front_name.floor "#2f3a40"
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

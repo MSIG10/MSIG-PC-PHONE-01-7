@@ -82,7 +82,7 @@ for s,n,side in SIDES:
         t+='  sketch nail_plan on xy(47 mm) { a = rect(8 mm, 3.8 mm, center: [95.1 mm, -2.5 mm], corner: 1.6 mm) }\n  nail = cut(nail_plan, depth: 2.9 mm)\n'
         t+=cut('led',-12,-6.5,cir(1,96,24.4,1.8),note='Światełko stanu baterii i połączenia')
     t+=cut('bumper_seat',-6.3,5,box(s,107.6,132.4,42,60),note='Wycięcie na górny przycisk')
-    if not R: t+=lab.front('xz(9.3 mm)','Gamepad',3.6,X(s,108),-38.5,INK)
+    if not R: t+=lab.logo('xz(9.3 mm)','Gamepad',X(s,108)-14,-38.5,INK)
     w(f'front_{n}',t)
     # ---------------- tył
     hol=lambda Q:f'(offset({poly(s,Q)}, -2.4 mm) & {box(s,91.7,160,-80,80)}) - {box(s,105.4,160,25.8,80)}'

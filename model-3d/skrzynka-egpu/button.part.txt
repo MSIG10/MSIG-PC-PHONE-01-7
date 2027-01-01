@@ -1,0 +1,12 @@
+partdown 3
+part "Włącznik i dioda" {
+  material "PC"
+  color "#d9662f"
+  bought
+  sketch cap_plan on xz(50 mm) { a0 = circle(d: 8.2 mm, center: [-16 mm, 20 mm]) }
+  cap = extrude(cap_plan, 8 mm)
+  sketch led_plan on xz(50 mm) { a0 = circle(d: 2 mm, center: [-16 mm, 12 mm]) }
+  led = extrude(led_plan, 6.4 mm)
+  color led "#f4ead8"
+  frame home = place(origin: [-65 mm, 90.5 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

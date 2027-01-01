@@ -38,6 +38,18 @@ def block(plane,S,name,cx,cy,ink,org,z,x,y,depth=.4,tag='mark',gap=None):
     return s
 def front(plane,name,h,cx,base,ink,depth=.4,tag='front_name'):
     return f'  // Sam napis z przodu\n  sketch {tag}_plan on {plane} {{ a = text("MSIG {name}", height: {g(h)}, font: bold, at: [{g(cx)}, {g(base)}], align: center) }}\n  {tag} = cut({tag}_plan, depth: {g(depth)})\n  color {tag}.floor "{ink}"\n'
+def logo(plane,name,x0,base,ink,h=3,depth=.4,tag='front_name'):
+    """Subtelne logo jak na ramce MSIG PC-TV (tam 4 mm na 34 cale, 5 mm na większych): ten sam krój, ciemne, wgłębione 0,4 mm, lewy dolny róg. Akcesoria 3 mm, skrzynka eGPU 4 mm"""
+    return f'  // Logo jak na ramce MSIG PC-TV: małe, w lewym dolnym rogu\n  sketch {tag}_plan on {plane} {{ a = text("MSIG {name}", height: {g(h)}, font: bold, at: [{g(x0)}, {g(base)}], align: left) }}\n  {tag} = cut({tag}_plan, depth: {g(depth)})\n  color {tag}.floor "{ink}"\n'
+# Subtelne oznaczenie telefonu i etui: pionowe logo przy lewej krawędzi plecków, kolor w kolorze tła, pod nim mały kod QR bez ramki
+PHONE_TXT='NAPRAWA PC-PHONE 01: 1 WYLACZ 2 ODKREC 18 SRUB 3 PODWAZ OD DOLU 4 ODLACZ BATERIE'
+def tall(name,Y,ink,x=33,z=25.5,h=2.6,depth=.05,tag='name'):
+    """Pionowe logo czytane od dołu do góry. Y: położenie plecków, x: lewa krawędź liter od osi telefonu, z: początek napisu"""
+    return f'  // Subtelne logo pionowo przy krawędzi, w kolorze zbliżonym do tła\n  frame {tag}_face = place(origin: [0, {g(Y)}, 0], z: [0, 1, 0], x: [0, 0, 1])\n  sketch {tag}_plan on {tag}_face {{ a = text("MSIG {name}", height: {g(h)}, font: bold, at: [{g(z)}, {g(x-h)}], align: left) }}\n  {tag} = cut({tag}_plan, depth: {g(depth)})\n  color {tag}.floor "{ink}"\n'
+def small_qr(txt,plane,S,ink,field,err,x=33,z=10,tag='qr'):
+    """field: jasne pole kodu na ciemnym tle (z marginesem w środku), inaczej same ciemne moduły na jasnym tle"""
+    o,_,p=runs(txt,S,-x+S/2,z+S/2,dark=not field,err=err,q=4 if field else 0,fr=0)
+    return f'  // Mały kod QR, moduł {p:.2f} mm\n  sketch {tag}_plan on {plane} {{ '+'\n    '.join(f'q{i} = {e}' for i,e in enumerate(o))+f' }}\n  {tag} = cut({tag}_plan, depth: 0.05 mm)\n  color {tag}.floor "{ink}"\n'
 def bez_napisu(t):
     """Etui bez nazwy i kodu: w złożeniach napis jest tylko w modelu etui"""
-    return t[:t.index('  // Nazwa i kod QR')]+t[t.index('  frame home'):]
+    return t[:t.index('  frame back_face')]+t[t.index('  frame home'):]

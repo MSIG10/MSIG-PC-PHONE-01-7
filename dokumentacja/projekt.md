@@ -1,6 +1,6 @@
 # Telefon-PC 7 cali: projekt i komponenty
 
-Stan na 30 grudnia 2026. To projekt wstępny, nie do produkcji. Najpierw przeczytaj [BEZPIECZENSTWO.md](../BEZPIECZENSTWO.md).
+Stan na 1 stycznia 2027. To projekt wstępny, nie do produkcji. Najpierw przeczytaj [BEZPIECZENSTWO.md](../BEZPIECZENSTWO.md).
 
 Projekt opiera się na procesorze Intel Core Ultra 5 226V (x86-64) z 16 GB RAM w jednej obudowie. Działa z nim zwykły Windows 11 i zwykły Linux. Ceną jest grubość: 12,5 mm wobec 8,25 mm w Xiaomi 17T Pro. Dane są na wymiennym dysku SSD, bez pamięci UFS. Telefon ma też NFC, ładowanie bezprzewodowe z magnesami Qi2, czytnik linii papilarnych i dwa ogniwa baterii po około 4800 mAh, ładowane w spoczynku do około 60 W.
 
@@ -561,14 +561,14 @@ Przed produkcją wyniki musi sprawdzić konstruktor, a potem potrzebne są prób
 
 ## Akcesoria
 
-Jest pięć akcesoriów dopasowanych do telefonu: etui, podstawka do ładowania bezprzewodowego, dok do monitora z wentylatorem, rozsuwany gamepad i składana podstawka podróżna. Szósty, dok z kartą graficzną w środku, jest na razie koncepcją bez plików do druku. Wszystkie pasują do telefonu w etui. Bez etui podstawka do ładowania, dok i gamepad potrzebują małych wkładek. Istnieją tylko jako modele 3D i pliki do próbnego wydruku. Etui uzupełnia szkło hartowane na ekran.
+Jest pięć akcesoriów dopasowanych do telefonu: etui, podstawka do ładowania bezprzewodowego, dok do monitora z wentylatorem, rozsuwany gamepad i składana podstawka podróżna. Szóste, osobna skrzynka z kartą graficzną, jest na razie koncepcją bez plików do druku. Wszystkie pasują do telefonu w etui. Bez etui podstawka do ładowania, dok i gamepad potrzebują małych wkładek. Istnieją tylko jako modele 3D i pliki do próbnego wydruku. Etui uzupełnia szkło hartowane na ekran.
 
 | Cecha | Etui | Podstawka | Dok do monitora |
 | --- | --- | --- | --- |
 | Model 3D | [Etui](../model-3d/etui/) | [Podstawka Qi2](../model-3d/podstawka/) | [Dok z wentylatorem](../model-3d/dok/) |
-| Wymiary | 83,2 x 171,2 x 16,6 mm | 100 x 138 x 91 mm | 124 x 132 x 157 mm |
+| Wymiary | 83,2 x 171,2 x 16,6 mm | 100 x 142 x 91 mm | 124 x 132 x 157 mm |
 | Masa bez telefonu | ok. 30 g | ok. 0,5 kg | ok. 0,9 kg |
-| Złącza | Dół osłonięty, otwory na dwie wtyczki USB-C, głośnik i mikrofon | USB-C na dole z tyłu | HDMI, 2x USB-C i 1x USB-A na dane, USB-C zasilanie, Ethernet, Jack 3,5 |
+| Złącza | Dół osłonięty, otwory na dwie wtyczki USB-C, głośnik i mikrofon | USB-C na dole z tyłu | HDMI, 2x USB-C i 1x USB-A na dane, USB-C zasilanie, eGPU, Ethernet, Jack 3,5 |
 | Główne części | TPU 90A, magnesy Qi2 46–54 mm | Moduł ładowarki Qi2 15 W, klasa [NuVolta Nu222](https://en.prnasia.com/releases/global/nuvolta-qi2-mpp-module-global-debut-431358.shtml) | Płytka huba z HDMI 4K 60 Hz, na przykład z układem [Parade PS188](https://www.paradetech.com/zh-hant/%E7%94%A2%E5%93%81%E4%BB%8B%E7%B4%B9/ps188/) |
 | Chłodzenie | Brak | Brak | Wentylator 80 x 80 x 25 mm z tyłu, na przykład [Noctua NF-A8 5V PWM](https://www.noctua.at/en/products/nf-a8-5v-pwm/specifications), najwyżej 17,7 dB(A) według producenta |
 | Stalowy ciężarek | Brak | 80 x 78 x 8 mm | 50 x 12 x 110 mm |
@@ -576,15 +576,19 @@ Jest pięć akcesoriów dopasowanych do telefonu: etui, podstawka do ładowania 
 
 ### Nazwy i kody QR
 
-Każde akcesorium ma nazwę. Z przodu jest sam napis, na przykład MSIG Dock, a z tyłu albo od spodu nazwa z kodem QR. Tylna klapka telefonu ma ten sam kremowy kolor co podstawka i dok.
+Każde akcesorium ma nazwę. Z przodu jest tylko małe logo w lewym dolnym rogu, takie jak na telewizorze MSIG PC-TV, a z tyłu albo od spodu nazwa z kodem QR. Litery z przodu mają 3 mm wysokości na akcesoriach i 4 mm na skrzynce eGPU, a na telewizorach 4 albo 5 mm. Tylna klapka telefonu ma ten sam kremowy kolor co podstawka i dok.
 
-![Telefon, etui, ładowarka, dok, dok z eGPU, gamepad i podstawka podróżna z nazwami z przodu oraz z kodami QR z tyłu albo od spodu](../obrazy/nazwy-i-kody-qr.png)
+![Telefon i etui z małym pionowym logo i małym kodem QR z tyłu, a obok ładowarka, dok, skrzynka eGPU, gamepad i podstawka podróżna](../obrazy/nazwy-i-kody-qr.png)
 
-*Telefon, etui, ładowarka, dok, dok z eGPU, gamepad i podstawka podróżna z nazwami z przodu oraz z kodami QR z tyłu albo od spodu*
+*Telefon i etui z małym pionowym logo i małym kodem QR z tyłu, a obok ładowarka, dok, skrzynka eGPU, gamepad i podstawka podróżna*
+
+![Logo na rogu telewizora MSIG PC-TV i takie samo małe logo na doku, skrzynce eGPU, ładowarce, gamepadzie i podstawce podróżnej](../obrazy/logo-w-ekosystemie.png)
+
+*Logo na rogu telewizora MSIG PC-TV i takie samo małe logo na doku, skrzynce eGPU, ładowarce, gamepadzie i podstawce podróżnej*
 
 - **Kod na akcesoriach** otwiera stronę projektu na GitHubie. Jest na naklejce w płytkim zagłębieniu, a na etui jako nadruk.
 - **Kod na telefonie** nadal zawiera krótką instrukcję naprawy i działa bez internetu.
-- **Telefon i etui** mają nazwę tylko z tyłu, bo z przodu jest sam ekran. Szkło ochronne zostaje bez napisu.
+- **Telefon i etui** mają z tyłu małe pionowe logo przy krawędzi, w odcieniu zbliżonym do tła. Litery mają 2,6 mm wysokości, a kod QR pod nimi 12 x 12 mm (wcześniej 22 mm na telefonie i 20 mm na etui). Z przodu jest sam ekran, a szkło ochronne zostaje bez napisu. Kody odczytał program ze zbliżeń modeli, a nie telefon z gotowej części.
 - **Naklejki w skali 1:1** są w pliku [naklejki-qr.pdf](../akcesoria/naklejki-qr.pdf).
 
 ### Telefon stoi niżej
@@ -597,8 +601,8 @@ Podstawka trzyma teraz telefon 12 mm nad stołem zamiast 28 mm, a dok 28 mm zami
 
 | Siła, przy której zestaw zaczyna się przewracać | Dok wcześniej | Dok teraz | Podstawka wcześniej | Podstawka teraz |
 | --- | --- | --- | --- | --- |
-| Do przodu | 2,7 N | 3,8 N | 2,9 N | 3,2 N |
-| Do tyłu | 5,5 N | 5,1 N | 3,9 N | 4,3 N |
+| Do przodu | 2,7 N | 3,8 N | 2,9 N | 3,4 N |
+| Do tyłu | 5,5 N | 5,1 N | 3,9 N | 4,4 N |
 | W bok | 3,5 N | 4,1 N | 1,9 N | 2,6 N |
 | Na skos do tyłu | 4,5 N | 5,8 N | 2,6 N | 3,7 N |
 
@@ -606,9 +610,9 @@ Siłę liczono w górnej części ekranu, 150 mm od dołu telefonu. Dok jest ter
 
 ### Etui
 
-![Etui z telefonem: przód, tył z pierścieniem magnesów, nazwą i kodem QR, bok i osłonięty dół z otworami na USB-C, głośnik i mikrofon](../obrazy/etui.png)
+![Etui z telefonem: przód, tył z pierścieniem magnesów, małym pionowym logo i małym kodem QR, bok i osłonięty dół z otworami](../obrazy/etui.png)
 
-*Etui z telefonem: przód, tył z pierścieniem magnesów, nazwą i kodem QR, bok i osłonięty dół z otworami na USB-C, głośnik i mikrofon*
+*Etui z telefonem: przód, tył z pierścieniem magnesów, małym pionowym logo i małym kodem QR, bok i osłonięty dół z otworami*
 
 Plecki mają 1 mm, jak wcześniej. Boki i górna ścianka mają 1,5 mm zamiast 2,2 mm, a rogi około 3,5 mm na dole i 2,9 mm na górze zamiast 5,5 mm. Krawędź wystaje 1,2 mm nad ekran, a ramka wokół aparatów 0,65 mm nad ich osłonę. Są też otwory na przycisk zasilania z czytnikiem palca, suwak prywatności, aparaty, lampę i górny głośnik. Głośność naciska się przez cieńszą ściankę.
 
@@ -647,19 +651,29 @@ Gotowe szkło ze sklepu raczej nie będzie pasować, bo ekran ma własny wymiar.
 
 ### Podstawka do ładowania
 
-![Podstawka z telefonem w etui: widok z ukosa, przód, bok i spód z nazwą, kodem QR i stalową płytką](../obrazy/podstawka-qi2.png)
+![Ładowarka Qi2 z telefonem w etui, bez telefonu z widocznym wgłębieniem, w przekroju i od spodu](../obrazy/podstawka-qi2.png)
 
-*Podstawka z telefonem w etui: widok z ukosa, przód, bok i spód z nazwą, kodem QR i stalową płytką*
+*Ładowarka Qi2 z telefonem w etui, bez telefonu z widocznym wgłębieniem, w przekroju i od spodu*
 
-Port USB-C jest na dole z tyłu, więc przewód nie przechodzi obok telefonu. Magnesy przyciągają telefon do ładowarki, a dwa haczyki podpierają jego dolną krawędź. Telefon stoi nisko, więc na podstawce nie podłączysz do niego kabla od dołu. Telefon bez etui stawia się na małej wkładce nasuwanej na haczyki. Przy ładowaniu bezprzewodowym telefon grzeje się bardziej niż przy kablu, więc podstawka nadaje się do odkładania telefonu, a nie do długiej pracy pod obciążeniem.
+Port USB-C jest na dole z tyłu, więc przewód nie przechodzi obok telefonu. Magnesy przyciągają telefon do ładowarki, a telefon stoi we wgłębieniu, na dwóch niskich listwach. Przód podstawki ma tę samą wysokość co reszta. Listwy podpierają jego dolną krawędź. Telefon stoi nisko, więc na podstawce nie podłączysz do niego kabla od dołu. Telefon bez etui stawia się na małej wkładce zakładanej od góry na te listwy. Przy ładowaniu bezprzewodowym telefon grzeje się bardziej niż przy kablu, więc podstawka nadaje się do odkładania telefonu, a nie do długiej pracy pod obciążeniem.
 
 ### Dok do monitora
 
-![Dok z wentylatorem z tyłu: widok z ukosa, tył ze złączami i przekrój z drogą powietrza](../obrazy/dok-do-monitora.png)
+![Dok do monitora: widok z ukosa, tył z gniazdami w skali 1:1 i przekrój z drogą powietrza i podpórkami telefonu](../obrazy/dok-do-monitora.png)
 
-*Dok z wentylatorem z tyłu: widok z ukosa, tył ze złączami i przekrój z drogą powietrza*
+*Dok do monitora: widok z ukosa, tył z gniazdami w skali 1:1 i przekrój z drogą powietrza i podpórkami telefonu*
 
-Telefon w etui wsuwa się na wtyk USB-C, a jego drugi port zostaje dostępny z przodu. Telefon bez etui stoi na wkładce, dzięki której trafia na wtyk na tej samej wysokości. Z tyłu doku są zasilanie USB-C, HDMI, USB-C, USB-A i Ethernet. Drugi port USB-C i Jack 3,5 są z prawej strony, żeby łatwo było po nie sięgnąć.
+![Zbliżenia gniazd w doku i w skrzynce eGPU oraz małe pionowe logo na telefonie i etui](../obrazy/gniazda-i-logo.png)
+
+*Zbliżenia gniazd w doku i w skrzynce eGPU oraz małe pionowe logo na telefonie i etui*
+
+Gniazda w modelu mają prawdziwe wymiary i kończą się równo ze ścianą, więc wtyczka wchodzi do końca. Z tyłu są LAN, USB-A, USB-C, HDMI, DC IN i eGPU, a z boku USB-C i jack 3,5 mm na osobnej małej płytce. Nacisk przy wkładaniu wtyczki przejmują kołki w dnie doku, które wchodzą w otwory płytek. Samych płytek jeszcze nie zaprojektowano.
+
+![Dok i ładowarka przed zmianą i po zmianie: dwie podpórki z oknami zamiast jednego żebra oraz równy przód z wgłębieniem na telefon](../obrazy/podporki-i-ladowarka.png)
+
+*Dok i ładowarka przed zmianą i po zmianie: dwie podpórki z oknami zamiast jednego żebra oraz równy przód z wgłębieniem na telefon*
+
+Telefon w etui wsuwa się na dwa wtyki USB-C obok siebie. Pierwszy daje porty i ładowanie, tak jak dotąd. Drugi prowadzi do portu eGPU z tyłu doku, do którego podłącza się osobną skrzynkę z kartą graficzną. Telefon bez etui stoi na wkładce, dzięki której trafia na wtyki na tej samej wysokości. Z tyłu są po kolei Ethernet, USB-A, USB-C, HDMI, zasilanie USB-C (DC IN) i eGPU. Drugi port USB-C na dane i Jack 3,5 są z prawej strony, żeby łatwo było po nie sięgnąć.
 
 Wentylator 80 mm jest teraz z tyłu, na wysokości od portów USB do procesora. Dmucha prosto na plecki telefonu, a potem powietrze się dzieli. Większa część idzie w górę przez radiator przy procesorze i wychodzi górą. Reszta schodzi do podstawy, chłodzi elektronikę portów i wychodzi szczelinami po bokach.
 
@@ -673,11 +687,12 @@ Wentylator 80 mm jest teraz z tyłu, na wysokości od portów USB do procesora. 
 
 Temperatura procesora wychodzi więc praktycznie taka sama, a elektronika portów dostaje własny strumień powietrza.
 
+- **Lżejszy korpus:** ma ok. 24% mniej plastiku. Nad wentylatorem został cienki komin, a pod wentylatorem jest pusta komora. Wymiary tunelu powietrza są bez zmian, więc szacunki temperatury też. Tylna stopa jest wzmocniona i według obliczeń przy nacisku 30 N ma zapas 3,2 (poprzedni korpus miał 2,0). Nie było prób na wydruku.
 - **Radiator:** aluminiowa płytka 80,8 x 50 x 2,5 mm z 11 żeberkami 1 x 14 mm, około 47 g, 4 wkręty M2. Między nim a etui jest miękka podkładka termiczna 71 x 48 x 0,5 mm. Bez radiatora plecki byłyby cieplejsze o około 4 °C.
-- **Podpora:** żebro 2 mm pośrodku tunelu sprawia, że telefon odłożony krzywo nie wpada do środka.
+- **Podpórki:** dwie podpórki po 3,2 mm sprawiają, że telefon odłożony krzywo nie wpada do środka. Stoją na skrzynce, trzymają się ścianek pod i nad wentylatorem, a u góry łączy je belka. Powietrze przechodzi przez okna i po obu stronach. Zastąpiły jedno żebro, które wisiało bez oparcia. Według obliczeń wytrzymują razem 30 N z zapasem ok. 3. Słabsze są na nacisk z boku w sam środek: przy 5 N zapas wynosi 1,3. Opór powietrza i chłodzenie są w symulacji takie same jak wcześniej, z różnicą do ok. 3%.
 - **Element przy wylocie:** zwężenie ani łopatka nie pomagają. W symulacji poprzedniego doku zwężenie podnosiło temperaturę nawet o 0,4 °C, a najlepsza łopatka obniżała ją tylko o 0,3 °C.
-- **Wtyk USB-C:** jest na małej płytce schowanej pod telefonem. Trzyma go od środka drukowany docisk na dwóch wkrętach M2,5 x 10, a do elektroniki portów idzie krótka taśma.
-- **Drugi port telefonu:** wycięcie z przodu sięga teraz do samego stołu i mieści kątową wtyczkę.
+- **Wtyki USB-C:** oba są na jednej małej płytce schowanej pod telefonem. Trzyma ją od środka drukowany docisk na czterech wkrętach M2,5 x 10, po dwa z każdej strony, a do elektroniki idą krótkie taśmy.
+- **Zdejmowanie telefonu:** dwa wtyki trzymają mocniej niż jeden, więc dok trzeba przytrzymać drugą ręką.
 - **Hałas:** producent podaje [17,7 dB(A)](https://www.noctua.at/en/products/nf-a8-5v-pwm/specifications) przy pełnych obrotach, bez obudowy. W doku będzie głośniej, dlatego lepiej używać niższych obrotów.
 - **Bezpieczeństwo:** osłona z tyłu i kratka w tunelu chronią palce przed łopatkami.
 - **Miejsce:** za dokiem trzeba zostawić kilka centymetrów, bo tam wchodzi powietrze.
@@ -753,27 +768,41 @@ Podstawka do grania samym padem, na przykład w pociągu. Telefon stoi na niej p
 
 W pociągu lepsze są ustawienia 35 i 50 stopni, bo przy 20 stopniach telefon najłatwiej przewraca się do przodu. Siłę liczono na górnej krawędzi telefonu. Pliki do druku są w katalogu [podstawka-podrozna](../podstawka-podrozna/).
 
-### Dok z eGPU
+### Osobna skrzynka eGPU
 
-To osobny produkt w jednej obudowie. W środku są karta graficzna i zasilacz, a z przodu stoi telefon. Telefon wchodzi na dwa wtyki USB-C. Pierwszy łączy go tylko z kartą. Drugi daje ładowanie i te same porty co zwykły dok. Mały dok do monitora zostaje bez zmian. [Model 3D doku z eGPU](../model-3d/dok-egpu/) pokazuje układ. To koncepcja, bez plików do druku.
+Karta graficzna i zasilacz są w osobnej skrzynce, którą z małym dokiem łączy jeden przewód USB-C. Telefon stoi w doku na dwóch wtykach. Pierwszy daje porty i ładowanie, a drugi prowadzi tylko do portu eGPU z tyłu doku. Karta ma więc całe złącze 40 Gb/s dla siebie, a dok zostaje mały. [Model 3D skrzynki eGPU](../model-3d/skrzynka-egpu/) pokazuje układ. To koncepcja, bez plików do druku.
 
-![Dok z eGPU z przodu i z tyłu, bok bez osłony z kartą graficzną oraz przekrój z zasilaczem i telefonem](../obrazy/dok-z-egpu.png)
+![Skrzynka eGPU z gniazdami w skali 1:1: USB-C, wyjścia karty i gniazdo 230 V z wyłącznikiem, połączona jednym przewodem z dokiem telefonu albo ze stacją mini PC](../obrazy/skrzynka-egpu.png)
 
-*Dok z eGPU z przodu i z tyłu, bok bez osłony z kartą graficzną oraz przekrój z zasilaczem i telefonem*
+*Skrzynka eGPU z gniazdami w skali 1:1: USB-C, wyjścia karty i gniazdo 230 V z wyłącznikiem, połączona jednym przewodem z dokiem telefonu albo ze stacją mini PC*
+
+Zasilacz stoi 12 mm wyżej na drukowanej listwie, a pod nim leży płytka eGPU z gniazdem USB-C. Dzięki temu skrzynka jest o 14 mm węższa i o 6 mm krótsza niż w pierwszej wersji. Wysokość została, bo wyznacza ją karta z przewodami zasilania. Z tyłu są gniazda w skali 1:1: USB-C w płytkim zagłębieniu na obudowę wtyczki, 3 x DisplayPort i HDMI karty oraz gniazdo 230 V z wyłącznikiem zasilacza. Układ wyjść karty jest założony.
+
+![Skrzynka eGPU z tyłu i dok w przekroju, przed zmianą i po zmianie, w tej samej skali](../obrazy/zmiany-egpu-i-dok.png)
+
+*Skrzynka eGPU z tyłu i dok w przekroju, przed zmianą i po zmianie, w tej samej skali*
 
 | Cecha | Wartość |
 | --- | --- |
-| Wymiary i masa | 206 x 299 x 174 mm, z telefonem i kartą ok. 3,7 kg |
-| Miejsce na kartę | do ok. 285 x 125 x 55 mm, na przykład Arc B580: [280 x 115 x 45 mm](https://techpowerup.com/review/intel-arc-b580/3.html), [190 W](https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics.html) |
+| Wymiary i masa | 130 x 293 x 178 mm z nóżkami, z kartą i zasilaczem ok. 3,6 kg |
+| Miejsce na kartę | do ok. 285 x 125 x 50 mm |
 | Zasilacz | gotowy zasilacz komputerowy SFX 450 W z własnym gniazdem 230 V i wyłącznikiem |
-| Pobór mocy | karta, ładowanie telefonu do 65 W i porty razem ok. 300 do 335 W, więc zostaje co najmniej 25% zapasu |
-| Porty z tyłu | wyjścia obrazu karty, HDMI, 2x USB-C, USB-A, Ethernet |
-| Porty z boku | USB-C i jack 3,5 mm |
-| Chłodzenie karty | wentylatory karty biorą powietrze z boku i oddają je górą i tyłem, z dala od telefonu. Powietrze na wylocie ma ok. 9 do 13 °C więcej niż w pokoju |
-| Chłodzenie telefonu | wentylator i radiator jak w małym doku |
-| Stabilność | przewraca go dopiero siła ok. 20 N przy górze telefonu |
+| Wejście | jedno USB-C z napisem eGPU, z tyłu, pod zasilaczem |
+| Monitor | podłączany do wyjść karty z tyłu skrzynki |
+| Z telefonem | przez port eGPU w doku do monitora |
+| Z mini PC z kasety | przez port eGPU w stacji z projektu [MSIG PC-TV](https://github.com/MSIG10/MSIG-PC-TV), tylko z kasetą 2 (Ryzen 5 7640U), bo kaseta 1 (N100) nie ma USB4 |
+| Stabilność | w symulacji stoi przy nacisku 8 N z boku na górną krawędź |
 
-Wymiary karty i pobór mocy pochodzą ze źródeł w tabeli. Pozostałe wartości to szacunki z modelu.
+- **Wzmacniacz sygnału w doku:** przy 40 Gb/s przewód może stracić [najwyżej 7,5 dB](https://www.usb.org/sites/default/files/D2T2-2%20-%20USB4%20Cable%20and%20System.pdf) sygnału. Droga przez dok zabiera według szacunku ok. 2 do 2,5 dB, więc razem z przewodem nie zostaje zapas. Dlatego dok ma mały układ odnawiający sygnał, na przykład [Intel JHL8040R](https://www.intel.com/content/www/us/en/products/sku/186251/intel-jhl8040r-thunderbolt-4-retimer/specifications.html) (6 x 6 mm, ok. 3 USD).
+- **Przewód:** najlepiej 0,5 m z certyfikatem 40 Gb/s. Bez wbudowanej elektroniki nie powinien być dłuższy niż ok. 0,8 m.
+- **Port eGPU przenosi tylko dane:** nie ładuje telefonu i nie zasila karty.
+- **Tania próba:** pomysł można sprawdzić przed budową doku. Wystarczą laptop z prototypu, płytka eGPU i półmetrowy [przedłużacz USB4](https://www.amazon.com/Cable-Matters-40Gbps-USB-C-Extension/dp/B0CP9WH1BV).
+- **Odłączanie:** najpierw odłącz kartę w systemie, a dopiero potem zdejmij telefon z doku albo wyjmij przewód.
+- **Niepewne:** nic jeszcze nie zmierzono. W stacji mini PC sygnał przechodzi dodatkowo przez złącze kasety i to jest tam największe ryzyko. Miejsce gniazda USB-C na gotowej płytce eGPU (ok. 220 x 65 mm) jest założone, więc przed drukiem trzeba je zmierzyć. Między kartą grubości 45 mm a ścianką zostaje ok. 10 mm na powietrze. Nie policzono też temperatury w skrzynce ani nie zaprojektowano włączania zasilacza razem z komputerem.
+
+### Wybór karty graficznej
+
+Przykładowa karta w modelu to Arc B580: [280 x 115 x 45 mm](https://techpowerup.com/review/intel-arc-b580/3.html), [190 W](https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics.html).
 
 - **Arc B580 się mieści, ale to ryzykowny wybór.** Intel podaje, że karty Arc [nie są przeznaczone do eGPU](https://www.intel.com/content/www/us/en/support/articles/000098033/graphics.html). Użytkownicy [zgłaszają](https://community.intel.com/t5/Graphics/B580-eGPU-Functionality-and-Rebar-Support-Issues/m-p/1734045), że przez Thunderbolt nie działa w nich Resizable BAR, a bez niego Arc traci [około 20 do 35% wydajności](https://techfuelhq.com/gaming/resizable-bar-on-or-off-2026/).
 - **Do Windows polecam zacząć od RTX 5060 Ti.** Gotowe pudełko z tą kartą [sprawdzono z procesorem z tej samej rodziny](https://www.notebookcheck.net/The-Aorus-RTX-5060-Ti-AI-Box-turns-compact-notebooks-into-1440p-gaming-rigs.1364139.0.html). Cyberpunk 2077 działał w QHD powyżej 60 klatek na sekundę.
@@ -781,9 +810,8 @@ Wymiary karty i pobór mocy pochodzą ze źródeł w tabeli. Pozostałe wartośc
 - **Strata na złączu:** w [teście karty RTX 2080 Ti z 2021 roku](https://www.engadget.com/2257761/egpu-come-with-limitations/) strata względem komputera stacjonarnego wyniosła od 7 do 32%.
 - **Płytka eGPU:** kartę łączy z USB-C gotowa płytka klasy [ADT-Link UT3G](https://www.cnx-software.com/2024/05/27/adt-link-ut3g-usb4-to-pcie-adapter-can-drive-an-nvidia-rtx4090-gpu/).
 - **Monitor:** najlepiej podłączyć go do wyjścia karty. Obraz przesyłany z powrotem do telefonu dodatkowo obciąża złącze.
-- **Odłączanie:** nie zdejmuj telefonu, gdy karta pracuje. Do tego jest przycisk „Odłącz kartę” z przodu, ale wymaga jeszcze programu w systemie.
-- **Zasilanie:** część na 230 V to gotowy, certyfikowany zasilacz. Elektronik musi zaprojektować jego włączanie razem z telefonem i przetwornicę do ładowania.
-- **Obudowa:** jest za duża dla typowej drukarki 256 mm. Docelowo powinna być z tworzywa trudnopalnego.
+- **Zasilanie:** część na 230 V to gotowy, certyfikowany zasilacz. Elektronik musi zaprojektować jego włączanie razem z komputerem.
+- **Obudowa skrzynki:** jest za duża dla typowej drukarki 256 mm. Docelowo powinna być z tworzywa trudnopalnego.
 - **Warunek:** port telefonu musi osiągnąć pełne 40 Gb/s, a UEFI musi pozwalać na karty PCIe przez USB4. Na naszej płycie to jeszcze niepotwierdzone.
 
 ### Co trzeba jeszcze zrobić
@@ -791,7 +819,7 @@ Wymiary karty i pobór mocy pochodzą ze źródeł w tabeli. Pozostałe wartośc
 - Sprawdź wymiary kupionej ładowarki i płytki huba przed drukiem, bo gniazda w modelach są na nie dopasowane.
 - Wydrukuj podstawkę, dok i wkładki z PETG, z podporami, a etui z elastycznego TPU 90A lub 95A. Bez stalowych ciężarków podstawka i dok mogą się przewracać.
 - Wydrukuj atrapę szkła i ramkę do naklejania, sprawdź pasowanie z etui, a dopiero potem zamów szkło.
-- Radiator zamów jako frezowany z pliku STEP. Tańsza wersja to gotowy radiator do 68 x 50 x 15 mm przyklejony klejem termicznym do aluminiowej płytki 80,8 x 50 x 2,5 mm. Bez radiatora dok też działa, ale chłodzi słabiej, a telefon trzyma tylko podpora pośrodku i boki tunelu.
+- Radiator zamów jako frezowany z pliku STEP. Tańsza wersja to gotowy radiator do 68 x 50 x 15 mm przyklejony klejem termicznym do aluminiowej płytki 80,8 x 50 x 2,5 mm. Bez radiatora dok też działa, ale chłodzi słabiej, a telefon trzymają tylko dwie podpórki i boki tunelu.
 - Zostaw wtykowi w doku luz około 0,5 mm na niedokładność wydruku. Telefon bez etui stawiaj tylko z wkładką.
 - Sprawdź biegunowość magnesów na ładowarce, zanim wkleisz je w etui.
 - Na próbnym wydruku telefonu etui będzie ciasne, bo klapka do druku jest grubsza o 0,45 mm.

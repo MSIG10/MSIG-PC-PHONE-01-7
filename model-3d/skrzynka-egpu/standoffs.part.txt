@@ -1,0 +1,12 @@
+partdown 3
+part "Słupki M3 x 5 pod płytkę eGPU" {
+  material "Brass"
+  color "#c9a85a"
+  bought
+  sketch posts_plan on xy(3 mm) { a0 = circle(d: 5.5 mm, center: [-75.5 mm, 20 mm])
+    a1 = circle(d: 5.5 mm, center: [-19.5 mm, 20 mm])
+    a2 = circle(d: 5.5 mm, center: [-75.5 mm, 228 mm])
+    a3 = circle(d: 5.5 mm, center: [-19.5 mm, 228 mm]) }
+  posts = extrude(posts_plan, 5 mm)
+  frame home = place(origin: [-65 mm, 90.5 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
