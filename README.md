@@ -177,12 +177,22 @@ To są założenia projektu, niesprawdzone na prototypie.
 | Ekran | OLED 7 cali, proporcje 19,5:9, ok. 1280 x 2772 |
 | Porty | 2x USB-C (USB4), bez Jacka i tacki SIM |
 | Łączność | 5G z eSIM, Wi-Fi 7, Bluetooth, NFC |
+| Nawigacja | GPS, Galileo, GLONASS i BeiDou, odbiornik w modemie 5G ([szczegóły](#gps-i-nawigacja)) |
 | Czujniki z przodu | światło i zbliżenie, pod ekranem |
 | Bateria | 2 ogniwa po ok. 4800 mAh szeregowo, ok. 37,5 Wh |
 | Ładowanie | do ok. 60 W przez USB-C, do 15 W bezprzewodowo (Qi2) |
 | Obudowa | aluminium 7075, klapka na 18 śrubach, 80 x 167 x 12,5 mm |
 
 Pojemność, moc ładowania, temperatury i wytrzymałość to obliczenia i szacunki, a nie pomiary.
+
+### GPS i nawigacja
+
+Projekt zakłada modem klasy Quectel RM520N-GL. Odbiornik pozycji jest w modemie, więc nie potrzeba osobnego układu. Na tym telefonie nikt tego jeszcze nie sprawdził.
+
+- **Systemy satelitarne:** [GPS, Galileo, GLONASS, BeiDou i QZSS](<https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7133/Quectel_RM520N_Series_5G_Specification_V1.3.pdf>). Producent podaje tę funkcję jako opcję, więc trzeba zamówić wersję z odbiornikiem.
+- **Anteny:** modem odbiera pozycję [przez dwie z czterech anten 5G](<https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/rm520_5F00_modem_5F00_datasheet.pdf>), jedną w paśmie L1, drugą w L5. Czułość w obudowie i w dłoni trzeba zmierzyć.
+- **Linux:** ModemManager ma [obsługę pozycji z modemu](<https://freedesktop.org/software/ModemManager/api/latest/gdbus-org.freedesktop.ModemManager1.Modem.Location.html>), a GeoClue może ją podawać aplikacjom. Z tym modemem trzeba to sprawdzić, bo jeden z użytkowników miał satelity [w Windows, ale nie w Linuksie](<https://forums.quectel.com/t/rm520n-gl-raspberry-fails-gnss-but-windows-works-with-everything-equal/63032>).
+- **Windows:** ten sam użytkownik uzyskał w Windows dokładną pozycję. Czy Mapy i inne aplikacje dostaną ją same, zależy od sterownika, do sprawdzenia z dostawcą modemu.
 
 ## Co jest w repozytorium
 

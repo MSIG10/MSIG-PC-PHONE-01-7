@@ -155,6 +155,15 @@ The phone has a regular x86-64 processor, the Intel Core Ultra 5 226V from the L
 
 Touch, cameras, modem, sound and sleep will have to be checked separately in every system. For example, users report [the display freezing after sleep](https://discussion.fedoraproject.org/t/lunar-lake-arc-130v-140v-graphic-freezing-on-resume-from-suspend/199710) on laptops with this processor family.
 
+## GPS and navigation
+
+The design assumes a 5G modem of the Quectel RM520N-GL class. The position receiver is inside the modem, so no separate chip is needed. Nobody has tested it in this phone yet.
+
+- **Satellite systems:** [GPS, Galileo, GLONASS, BeiDou and QZSS](<https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7133/Quectel_RM520N_Series_5G_Specification_V1.3.pdf>). The maker lists this as an option, so the version with the receiver has to be ordered.
+- **Antennas:** the modem receives position signals [through two of the four 5G antennas](<https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/rm520_5F00_modem_5F00_datasheet.pdf>), one for the L1 band and one for L5. Sensitivity inside the case and in the hand has to be measured.
+- **Linux:** ModemManager [supports position data from a modem](<https://freedesktop.org/software/ModemManager/api/latest/gdbus-org.freedesktop.ModemManager1.Modem.Location.html>), and GeoClue can pass it to apps. It has to be checked with this modem, because one user saw satellites [in Windows but not in Linux](<https://forums.quectel.com/t/rm520n-gl-raspberry-fails-gnss-but-windows-works-with-everything-equal/63032>).
+- **Windows:** the same user got an accurate position in Windows. Whether Maps and other apps get it on their own depends on the driver and has to be checked with the modem supplier.
+
 ## Games
 
 These are design goals, not yet tested on a prototype.

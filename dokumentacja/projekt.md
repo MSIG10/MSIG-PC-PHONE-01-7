@@ -51,6 +51,7 @@ Co daje i co kosztuje ten wybór:
 | Ekran | OLED 7,0 cala, 19,5:9, ok. 1280 x 2772, 120 Hz | Panel na zamówienie; gotowy [panel 7 cali 1080 x 1920](https://www.displaymodule.com/products/7-0inch-amoled-display-1080x1920-dmkdo0700fhca) kosztuje 149 USD, ale ma 89 mm szerokości |
 | Mostek ekranu | Lontium LT7911EXC, eDP na MIPI DSI | Procesor wyprowadza eDP, a panele telefonów używają MIPI |
 | Łączność 5G | Moduł klasy [Quectel RM520N](https://www.quectel.com/product/5g-rm520n-series/), 30 x 52 x 2,3 mm | Sterownik Windows x64 trzeba dobrać razem z dostawcą |
+| GPS i nawigacja | Odbiornik w tym samym modemie: GPS, Galileo, GLONASS, BeiDou, QZSS, przez dwie z czterech anten 5G (L1 i L5) | Trzeba zamówić wersję modemu z odbiornikiem i sprawdzić sterowniki. [Szczegóły](../README.md#gps-i-nawigacja) |
 | eSIM | Osobny układ eUICC w obudowie MFF2 | Bez tacki SIM |
 | Wi-Fi i Bluetooth | Wi-Fi 7 i Bluetooth, moduł [Intel BE201](https://www.intel.com/content/www/us/en/products/sku/230079/intel-wi-fi-7-be201.html) | Moduł do wlutowania 12 x 16 x 1,7 mm |
 | Bateria | 2 ogniwa po ok. 4800 mAh połączone szeregowo, krzemowo-węglowe, razem ok. 37,5 Wh | Pakiet na zamówienie. Ma tyle energii, co jedno ogniwo ok. 9600 mAh |
