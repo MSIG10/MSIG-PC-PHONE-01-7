@@ -1,0 +1,19 @@
+partdown 3
+part "Śruba M3 x 12, łeb stożkowy" {
+  material "304 stainless"
+  color "#a9b0b4"
+  bought
+  // Łączy dno z korpusem, 9 mm w słupku, klucz 2 mm. Gwint pominięty, w części wkręconej w plastik narysowany jest sam rdzeń
+  sketch head_plan on xy(0 mm) { a = circle(d: 5.5 mm) }
+  head = extrude(head_plan, 1.4 mm, down: true)
+  cone = chamfer(edges(head.end, head.sides), 1.25 mm)
+  sketch shank_plan on xy(-1.35 mm) { a = circle(d: 3 mm) }
+  shank = extrude(shank_plan, 1.65 mm, down: true)
+  sketch core_plan on xy(-2.95 mm) { a = circle(d: 2.5 mm) }
+  core = extrude(core_plan, 9.05 mm, down: true)
+  sketch key_plan on xy(1 mm) { a = polygon([[1.155 mm, 0.000 mm], [0.577 mm, 1.000 mm], [-0.577 mm, 1.000 mm], [-1.155 mm, 0.000 mm], [-0.577 mm, -1.000 mm], [0.577 mm, -1.000 mm]]) }
+  key = cut(key_plan, depth: 2.05 mm)
+  color key.floor "#2b3033"
+  color key.walls "#4a5257"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

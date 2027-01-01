@@ -1,0 +1,19 @@
+partdown 3
+part "Wkręt M2,5 x 10, łeb kulisty" {
+  material "304 stainless"
+  color "#a9b0b4"
+  bought
+  // Trzyma docisk i płytkę wtyków w korpusie, klucz 1,5 mm. Gwint pominięty, w części wkręconej w plastik narysowany jest sam rdzeń
+  sketch head_plan on xy(1.504 mm) { a = circle(d: 4.7 mm) }
+  head = extrude(head_plan, 1.504 mm, down: true)
+  soft = fillet(edges(head.start, head.sides), 0.902 mm)
+  sketch shank_plan on xy(0.05 mm) { a = circle(d: 2.5 mm) }
+  shank = extrude(shank_plan, 6.2 mm, down: true)
+  sketch core_plan on xy(-6.1 mm) { a = circle(d: 2 mm) }
+  core = extrude(core_plan, 3.9 mm, down: true)
+  sketch key_plan on xy(2.504 mm) { a = polygon([[0.866 mm, 0.000 mm], [0.433 mm, 0.750 mm], [-0.433 mm, 0.750 mm], [-0.866 mm, 0.000 mm], [-0.433 mm, -0.750 mm], [0.433 mm, -0.750 mm]]) }
+  key = cut(key_plan, depth: 1.9 mm)
+  color key.floor "#2b3033"
+  color key.walls "#4a5257"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -602,7 +602,7 @@ Podstawka trzyma teraz telefon 12 mm nad stołem zamiast 28 mm, a dok 28 mm zami
 | Siła, przy której zestaw zaczyna się przewracać | Dok wcześniej | Dok teraz | Podstawka wcześniej | Podstawka teraz |
 | --- | --- | --- | --- | --- |
 | Do przodu | 2,7 N | 3,8 N | 2,9 N | 3,4 N |
-| Do tyłu | 5,5 N | 5,1 N | 3,9 N | 4,4 N |
+| Do tyłu | 5,5 N | 5,1 N | 3,9 N | 4,3 N |
 | W bok | 3,5 N | 4,1 N | 1,9 N | 2,6 N |
 | Na skos do tyłu | 4,5 N | 5,8 N | 2,6 N | 3,7 N |
 
@@ -655,23 +655,33 @@ Gotowe szkło ze sklepu raczej nie będzie pasować, bo ekran ma własny wymiar.
 
 *Ładowarka Qi2 z telefonem w etui, bez telefonu z widocznym wgłębieniem, w przekroju i od spodu*
 
-Port USB-C jest na dole z tyłu, więc przewód nie przechodzi obok telefonu. Magnesy przyciągają telefon do ładowarki, a telefon stoi we wgłębieniu, na dwóch niskich listwach. Przód podstawki ma tę samą wysokość co reszta. Listwy podpierają jego dolną krawędź. Telefon stoi nisko, więc na podstawce nie podłączysz do niego kabla od dołu. Telefon bez etui stawia się na małej wkładce zakładanej od góry na te listwy. Przy ładowaniu bezprzewodowym telefon grzeje się bardziej niż przy kablu, więc podstawka nadaje się do odkładania telefonu, a nie do długiej pracy pod obciążeniem.
+Port USB-C jest na dole z tyłu, więc przewód nie przechodzi obok telefonu. Tył oparcia jest ścięty pod tym samym kątem, pod którym leży telefon, a przewód ładowarki idzie w środku oparcia. Według obliczeń oparcie wytrzymuje 30 N na górę telefonu z zapasem ok. 1,7, a cała podstawka przechyla się już przy ok. 4 N. Magnesy przyciągają telefon do ładowarki, a telefon stoi we wgłębieniu, na dwóch niskich listwach. Przód podstawki ma tę samą wysokość co reszta. Listwy podpierają jego dolną krawędź. Telefon stoi nisko, więc na podstawce nie podłączysz do niego kabla od dołu. Telefon bez etui stawia się na małej wkładce zakładanej od góry na te listwy. Przy ładowaniu bezprzewodowym telefon grzeje się bardziej niż przy kablu, więc podstawka nadaje się do odkładania telefonu, a nie do długiej pracy pod obciążeniem.
 
 ### Dok do monitora
 
-![Dok do monitora: widok z ukosa, tył z gniazdami w skali 1:1 i przekrój z drogą powietrza i podpórkami telefonu](../obrazy/dok-do-monitora.png)
+![Dok do monitora: widok z ukosa, tył z podpisanymi gniazdami i przekrój z drogą powietrza i podpórkami telefonu](../obrazy/dok-do-monitora.png)
 
-*Dok do monitora: widok z ukosa, tył z gniazdami w skali 1:1 i przekrój z drogą powietrza i podpórkami telefonu*
+*Dok do monitora: widok z ukosa, tył z podpisanymi gniazdami i przekrój z drogą powietrza i podpórkami telefonu*
 
 ![Zbliżenia gniazd w doku i w skrzynce eGPU oraz małe pionowe logo na telefonie i etui](../obrazy/gniazda-i-logo.png)
 
 *Zbliżenia gniazd w doku i w skrzynce eGPU oraz małe pionowe logo na telefonie i etui*
 
-Gniazda w modelu mają prawdziwe wymiary i kończą się równo ze ścianą, więc wtyczka wchodzi do końca. Z tyłu są LAN, USB-A, USB-C, HDMI, DC IN i eGPU, a z boku USB-C i jack 3,5 mm na osobnej małej płytce. Nacisk przy wkładaniu wtyczki przejmują kołki w dnie doku, które wchodzą w otwory płytek. Samych płytek jeszcze nie zaprojektowano.
+Gniazda w modelu mają prawdziwe wymiary i kończą się równo ze ścianą, więc wtyczka wchodzi do końca. Z tyłu są LAN, USB-A, USB-C, HDMI, DC IN i eGPU, a z boku USB-C i jack 3,5 mm. Wszystkie są na jednej płytce 107 x 51 mm. Nazwy gniazd są na tylnej ściance, tylko LAN nie ma podpisu, bo gniazdo jest za wysokie. Korpus i dno dzielą się w połowie wysokości gniazd, dlatego płytkę wyjmuje się razem z dnem po odkręceniu 4 śrub. Płytkę trzymają 4 wkręty i 2 kołki w dnie, które przejmują nacisk przy wkładaniu wtyczki. Samej płytki jeszcze nie zaprojektowano.
 
-![Dok i ładowarka przed zmianą i po zmianie: dwie podpórki z oknami zamiast jednego żebra oraz równy przód z wgłębieniem na telefon](../obrazy/podporki-i-ladowarka.png)
+![Jedna płytka z wszystkimi gniazdami doku, podpisy na tylnej ściance i korpus nasuwany z góry na dno](../obrazy/jedna-plytka-portow.png)
 
-*Dok i ładowarka przed zmianą i po zmianie: dwie podpórki z oknami zamiast jednego żebra oraz równy przód z wgłębieniem na telefon*
+*Jedna płytka z wszystkimi gniazdami doku, podpisy na tylnej ściance i korpus nasuwany z góry na dno*
+
+Dok skręca 20 śrub na klucz imbusowy: 4 x M3 x 12 łączą dno z korpusem, 4 x M4 x 35 trzymają osłonę i wentylator, 4 x M2 x 6 radiator, 4 x M2,5 x 10 docisk wtyków, a 4 x M2,5 x 5 płytkę portów. Łby M3, M4 i M2 są stożkowe i chowają się równo z powierzchnią.
+
+![Wszystkie śruby doku: od spodu, z tyłu, z przodu, na dnie, w korpusie i w przekroju](../obrazy/srubki-doku.png)
+
+*Wszystkie śruby doku: od spodu, z tyłu, z przodu, na dnie, w korpusie i w przekroju*
+
+![Dok na wprost bez telefonu przed poprawką i po niej, przekrój z drogą powietrza między podpórkami oraz ładowarka z boku z klinem i bez klina](../obrazy/przelot-i-ladowarka.png)
+
+*Dok na wprost bez telefonu przed poprawką i po niej, przekrój z drogą powietrza między podpórkami oraz ładowarka z boku z klinem i bez klina*
 
 Telefon w etui wsuwa się na dwa wtyki USB-C obok siebie. Pierwszy daje porty i ładowanie, tak jak dotąd. Drugi prowadzi do portu eGPU z tyłu doku, do którego podłącza się osobną skrzynkę z kartą graficzną. Telefon bez etui stoi na wkładce, dzięki której trafia na wtyki na tej samej wysokości. Z tyłu są po kolei Ethernet, USB-A, USB-C, HDMI, zasilanie USB-C (DC IN) i eGPU. Drugi port USB-C na dane i Jack 3,5 są z prawej strony, żeby łatwo było po nie sięgnąć.
 
@@ -687,9 +697,10 @@ Wentylator 80 mm jest teraz z tyłu, na wysokości od portów USB do procesora. 
 
 Temperatura procesora wychodzi więc praktycznie taka sama, a elektronika portów dostaje własny strumień powietrza.
 
-- **Lżejszy korpus:** ma ok. 24% mniej plastiku. Nad wentylatorem został cienki komin, a pod wentylatorem jest pusta komora. Wymiary tunelu powietrza są bez zmian, więc szacunki temperatury też. Tylna stopa jest wzmocniona i według obliczeń przy nacisku 30 N ma zapas 3,2 (poprzedni korpus miał 2,0). Nie było prób na wydruku.
+- **Lżejszy korpus:** ma ok. 24% mniej plastiku. Nad wentylatorem został cienki komin, a pod wentylatorem jest pusta komora. Wymiary tunelu powietrza są bez zmian, więc szacunki temperatury też. Tylna stopa jest wzmocniona i według obliczeń przy nacisku 30 N ma zapas 3,1 (poprzedni korpus miał 2,0). Nie było prób na wydruku.
 - **Radiator:** aluminiowa płytka 80,8 x 50 x 2,5 mm z 11 żeberkami 1 x 14 mm, około 47 g, 4 wkręty M2. Między nim a etui jest miękka podkładka termiczna 71 x 48 x 0,5 mm. Bez radiatora plecki byłyby cieplejsze o około 4 °C.
-- **Podpórki:** dwie podpórki po 3,2 mm sprawiają, że telefon odłożony krzywo nie wpada do środka. Stoją na skrzynce, trzymają się ścianek pod i nad wentylatorem, a u góry łączy je belka. Powietrze przechodzi przez okna i po obu stronach. Zastąpiły jedno żebro, które wisiało bez oparcia. Według obliczeń wytrzymują razem 30 N z zapasem ok. 3. Słabsze są na nacisk z boku w sam środek: przy 5 N zapas wynosi 1,3. Opór powietrza i chłodzenie są w symulacji takie same jak wcześniej, z różnicą do ok. 3%.
+- **Otwór wentylatora:** do 1 stycznia 2027 w modelu i w pliku do druku zasłaniała go błona o zerowej grubości. To był błąd modelu, zauważony przez MSIG. Teraz otwór jest wolny, a kratka ma 3 pręty zamiast 8. Zmierzony na gotowej bryle wolny przekrój to ok. 3790 mm² za kratką i 1396 mm² w najwęższym miejscu przed radiatorem, przy belce. Symulacja na tej samej bryle daje chłodzenie takie jak wcześniejsze szacunki, z różnicą do ok. 3%. Starszych plików korpusu nie drukuj.
+- **Podpórki:** dwie podpórki po 3,2 mm sprawiają, że telefon odłożony krzywo nie wpada do środka. Stoją na skrzynce, trzymają się ścianek pod i nad wentylatorem, a u góry łączy je belka. Zastąpiły jedno żebro, które wisiało bez oparcia. Według obliczeń wytrzymują razem 30 N z zapasem ok. 3. Słabsze są na nacisk z boku w sam środek: przy 5 N zapas wynosi 1,3. Powietrze przechodzi przez okna i po obu stronach.
 - **Element przy wylocie:** zwężenie ani łopatka nie pomagają. W symulacji poprzedniego doku zwężenie podnosiło temperaturę nawet o 0,4 °C, a najlepsza łopatka obniżała ją tylko o 0,3 °C.
 - **Wtyki USB-C:** oba są na jednej małej płytce schowanej pod telefonem. Trzyma ją od środka drukowany docisk na czterech wkrętach M2,5 x 10, po dwa z każdej strony, a do elektroniki idą krótkie taśmy.
 - **Zdejmowanie telefonu:** dwa wtyki trzymają mocniej niż jeden, więc dok trzeba przytrzymać drugą ręką.

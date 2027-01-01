@@ -1,0 +1,11 @@
+Oparcie ładowarki bez klina, 1.01.2027. PETG z druku liczony ostrożnie: E 900 MPa, 15 MPa. Nic nie było testowane.
+
+Siatka zwykła:
+51 N na górę oparcia (30 N na górę telefonu): ugięcie 2.27 mm, naprężenie 6.1 MPa (x -30, v 56, n -1), 99,9%: 4.3, zapas 2.5
+30 N do przodu: ugięcie 1.34 mm, naprężenie 3.6 MPa (x -30, v 56, n -1), 99,9%: 2.5, zapas 4.2
+20 N z boku: ugięcie 0.05 mm, naprężenie 0.5 MPa (x -3, v 28, n -8), 99,9%: 0.3, zapas 27.6
+
+Siatka gęstsza, najwyższe naprężenie w ostrej krawędzi przy stopie:
+51 N na górę oparcia (30 N na górę telefonu): ugięcie 2.27 mm, naprężenie 9.0 MPa (x -34, v 13, n -20), 99,9%: 4.4, zapas 1.7
+30 N do przodu: ugięcie 1.33 mm, naprężenie 5.3 MPa (x -34, v 13, n -20), 99,9%: 2.6, zapas 2.8
+20 N z boku: ugięcie 0.05 mm, naprężenie 0.6 MPa (x -34, v 11, n -17), 99,9%: 0.3, zapas 25.1

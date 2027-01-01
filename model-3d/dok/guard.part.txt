@@ -14,5 +14,11 @@ part "Osłona wentylatora z tyłu" {
     h2 = circle(d: 4.4 mm, center: [35.75 mm, 32.25 mm])
     h3 = circle(d: 4.4 mm, center: [35.75 mm, 103.75 mm]) }
   holes = cut(holes_plan, depth: 4 mm)
+  // Stożkowe gniazda, łby śrub M4 chowają się równo z osłoną
+  heads = chamfer(edges(holes.walls, plate.start), 1.9 mm)
+  frame m4_1 = place(origin: [-35.7500 mm, 42.0290 mm, 36.0150 mm], z: [0, 0.939693, -0.342020], x: [1, 0, 0])
+  frame m4_2 = place(origin: [-35.7500 mm, 66.4830 mm, 103.2030 mm], z: [0, 0.939693, -0.342020], x: [1, 0, 0])
+  frame m4_3 = place(origin: [35.7500 mm, 42.0290 mm, 36.0150 mm], z: [0, 0.939693, -0.342020], x: [1, 0, 0])
+  frame m4_4 = place(origin: [35.7500 mm, 66.4830 mm, 103.2030 mm], z: [0, 0.939693, -0.342020], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

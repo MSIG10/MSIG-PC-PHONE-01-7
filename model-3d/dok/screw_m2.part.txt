@@ -1,0 +1,19 @@
+partdown 3
+part "Wkręt M2 x 6, łeb stożkowy" {
+  material "304 stainless"
+  color "#a9b0b4"
+  bought
+  // Trzyma radiator w korpusie, 3,5 mm w plastiku. Gwint pominięty, w części wkręconej w plastik narysowany jest sam rdzeń
+  sketch head_plan on xy(0 mm) { a = circle(d: 3.5 mm) }
+  head = extrude(head_plan, 0.9 mm, down: true)
+  cone = chamfer(edges(head.end, head.sides), 0.75 mm)
+  sketch shank_plan on xy(-0.85 mm) { a = circle(d: 2 mm) }
+  shank = extrude(shank_plan, 1.65 mm, down: true)
+  sketch core_plan on xy(-2.45 mm) { a = circle(d: 1.5 mm) }
+  core = extrude(core_plan, 3.55 mm, down: true)
+  sketch key_plan on xy(1 mm) { a = polygon([[0.751 mm, 0.000 mm], [0.375 mm, 0.650 mm], [-0.375 mm, 0.650 mm], [-0.751 mm, 0.000 mm], [-0.375 mm, -0.650 mm], [0.375 mm, -0.650 mm]]) }
+  key = cut(key_plan, depth: 1.675 mm)
+  color key.floor "#2b3033"
+  color key.walls "#4a5257"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -4,3 +4,9 @@ Obliczenie liniowe (gmsh i CalculiX), bez kratki, napisów i otworów na wkręty
 nacisk na telefon u góry         zapas 2,0 (1,7 mm)    zapas 3,2 (0,9 mm)
 pociągnięcie za wentylator       zapas 3,8             zapas 6,5
 nacisk na gniazdo wentylatora    zapas 3,3             zapas 5,6
+
+1.01.2027, korpus dzielony z dnem na wysokości 9 mm (jedna płytka portów), nowy.step:
+nacisk na telefon u góry         zapas 3,1 (0,9 mm)
+pociągnięcie za wentylator       zapas 6,1
+nacisk na gniazdo wentylatora    zapas 5,4
+Składanie z góry (montaz.py): płytka, dno i stal nie zahaczają o korpus na całej drodze.

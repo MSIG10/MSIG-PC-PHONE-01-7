@@ -57,18 +57,21 @@ Pliki do druku i opis są w katalogu [podstawka-podrozna](podstawka-podrozna/). 
 
 Obie podstawki widać na pierwszym obrazie. Telefon stoi w nich nisko, żeby trudniej go było przewrócić.
 
-![Dok i ładowarka przed zmianą i po zmianie: dwie podpórki z oknami zamiast jednego żebra oraz równy przód z wgłębieniem na telefon](obrazy/podporki-i-ladowarka.png)
+![Dok bez telefonu przed poprawką i po niej, z odsłoniętym wentylatorem, przekrój z drogą powietrza oraz ładowarka z boku z klinem i bez klina](obrazy/przelot-i-ladowarka.png)
 
-- **Ładowarka Qi2:** przód ma jedną wysokość, a telefon stoi we wgłębieniu, 12 mm nad stołem. Na tej wysokości nie podłączysz kabla od dołu.
+> **Masz starszy plik korpusu doku?** Do 1 stycznia 2027, ok. 2:00 UTC, `korpus-doku.stl` miał błąd: cienka błona zasłaniała otwór wentylatora. Pobierz nowy korpus razem z nowym dnem, bo pasują tylko do siebie.
+
+- **Ładowarka Qi2:** przód ma jedną wysokość, a telefon stoi we wgłębieniu, 12 mm nad stołem. Tył oparcia jest równoległy do telefonu, a przewód idzie w środku. Na tej wysokości nie podłączysz kabla od dołu.
 - **Dok do monitora:** dół telefonu jest 28 mm nad stołem. Ma HDMI, dwa USB-C i jedno USB-A na dane, Ethernet, jack 3,5 mm, wejście zasilania USB-C i osobny port eGPU.
 - **Chłodzenie w doku:** wentylator 80 mm z tyłu chłodzi okolicę procesora przez radiator, a część powietrza kieruje na elektronikę portów.
 - **Podpórki w doku:** dwie podpórki nie dają telefonowi wpaść do środka. Mają okna, więc powietrze przechodzi dalej.
+- **Składanie doku:** 20 śrub na klucz imbusowy, pokazanych na [osobnym rysunku](obrazy/srubki-doku.png). Po odkręceniu 4 z nich dno wychodzi razem z całą elektroniką.
 
 Według obliczeń ładowarkę i dok można przechylić o ponad 40 stopni, zanim się przewrócą. Szczegóły są w [pełnym opisie](dokumentacja/projekt.md#akcesoria).
 
 ![Zbliżenia gniazd w doku i w skrzynce eGPU oraz małe pionowe logo na telefonie i etui](obrazy/gniazda-i-logo.png)
 
-Gniazda w modelach mają prawdziwe wymiary i kończą się równo ze ścianą. **Płytek z tymi gniazdami jeszcze nie ma**, musi je zaprojektować elektronik.
+Gniazda w modelach mają prawdziwe wymiary i kończą się równo ze ścianą. W doku wszystkie są na jednej płytce, a ich nazwy na tylnej ściance. **Tej płytki jeszcze nie ma**, musi ją zaprojektować elektronik.
 
 ## Skrzynka eGPU (koncepcja)
 

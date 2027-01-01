@@ -1,0 +1,19 @@
+partdown 3
+part "Śruba M4 x 35, łeb stożkowy" {
+  material "304 stainless"
+  color "#a9b0b4"
+  bought
+  // Trzyma osłonę i wentylator w korpusie, 7 mm w plastiku, klucz 2,5 mm. Gwint pominięty, w części wkręconej w plastik narysowany jest sam rdzeń
+  sketch head_plan on xy(0 mm) { a = circle(d: 7.6 mm) }
+  head = extrude(head_plan, 1.95 mm, down: true)
+  cone = chamfer(edges(head.end, head.sides), 1.8 mm)
+  sketch shank_plan on xy(-1.9 mm) { a = circle(d: 4 mm) }
+  shank = extrude(shank_plan, 25.4 mm, down: true)
+  sketch core_plan on xy(-27.25 mm) { a = circle(d: 3.3 mm) }
+  core = extrude(core_plan, 7.75 mm, down: true)
+  sketch key_plan on xy(1 mm) { a = polygon([[1.443 mm, 0.000 mm], [0.722 mm, 1.250 mm], [-0.722 mm, 1.250 mm], [-1.443 mm, 0.000 mm], [-0.722 mm, -1.250 mm], [0.722 mm, -1.250 mm]]) }
+  key = cut(key_plan, depth: 2.462 mm)
+  color key.floor "#2b3033"
+  color key.walls "#4a5257"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

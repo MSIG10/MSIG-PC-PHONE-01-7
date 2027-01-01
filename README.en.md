@@ -57,18 +57,21 @@ Print files and notes in Polish are in [podstawka-podrozna](podstawka-podrozna/)
 
 Both are shown in the first picture. The phone sits low in them so it is harder to tip over.
 
-![The dock and charging stand before and after the change: two supports with windows instead of one rib, and a level front with a recess for the phone; captions in Polish](obrazy/podporki-i-ladowarka.png)
+![The dock without the phone before and after the fix, with the fan now open, a section with the air path, and the charging stand from the side with and without the wedge; captions in Polish](obrazy/przelot-i-ladowarka.png)
 
-- **Qi2 charging stand:** the front has one height and the phone stands in a recess, 12 mm above the desk. At this height you cannot plug a cable in from below.
+> **Have an older dock body file?** Until about 2:00 UTC on 1 January 2027, `korpus-doku.stl` had a fault: a thin membrane covered the fan opening. Download the new body together with the new base (`dno-doku.stl`), because they only fit each other.
+
+- **Qi2 charging stand:** the front has one height and the phone stands in a recess, 12 mm above the desk. The back of the support is parallel to the phone, and the cable runs inside it. At this height you cannot plug a cable in from below.
 - **Monitor dock:** the bottom of the phone is 28 mm above the desk. It has HDMI, two USB-C and one USB-A data ports, Ethernet, a 3.5 mm jack, a USB-C power input and a separate eGPU port.
 - **Cooling in the dock:** an 80 mm fan at the back cools the processor area through a heatsink and sends some air to the port electronics.
 - **Supports in the dock:** two supports keep the phone from falling inside. They have windows, so air still passes through.
+- **Assembling the dock:** 20 hex socket screws, shown in a [separate drawing](obrazy/srubki-doku.png) with Polish captions. Undo 4 of them and the base comes out with all the electronics.
 
 By calculation, both can be tilted by more than 40 degrees before they fall over.
 
 ![Close-ups of the sockets in the dock and the eGPU box, and the small vertical logo on the phone and case; captions in Polish](obrazy/gniazda-i-logo.png)
 
-The sockets in the models have real dimensions and end flush with the wall. **The boards that carry them do not exist yet** and have to be designed by an electronics engineer.
+The sockets in the models have real dimensions and end flush with the wall. In the dock they are all on one board, with their names on the back wall. **That board does not exist yet** and has to be designed by an electronics engineer.
 
 ## eGPU box (concept)
 

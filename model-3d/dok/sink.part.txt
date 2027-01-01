@@ -29,5 +29,9 @@ part "Radiator za procesorem" {
   // Skos od strony wentylatora, powietrze nie uderza w krawędź płytki
   sketch nose_plan on yz(36 mm) { a = polygon([[10.105 mm, 104.728 mm], [8.225 mm, 105.412 mm], [11.233 mm, 107.829 mm]]) }
   nose = cut(nose_plan, depth: 72 mm)
+  frame m2_1 = place(origin: [-38.2000 mm, 9.7480 mm, 111.3490 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame m2_2 = place(origin: [-38.2000 mm, 22.7450 mm, 147.0570 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame m2_3 = place(origin: [38.2000 mm, 9.7480 mm, 111.3490 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame m2_4 = place(origin: [38.2000 mm, 22.7450 mm, 147.0570 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

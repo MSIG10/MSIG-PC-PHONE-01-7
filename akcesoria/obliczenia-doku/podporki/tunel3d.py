@@ -19,6 +19,22 @@ def edges(b,h):
     b=sorted(b); o=[b[0]]
     for a,c in zip(b,b[1:]): n=max(1,math.ceil((c-a)/h-1e-6)); o+=list(a+(c-a)*np.arange(1,n+1)/n)
     return np.array(o)
+def wbryle(f,wysrodkowany,X,V,N):
+    import trimesh
+    m=trimesh.load(f); P=m.vertices.copy()
+    if wysrodkowany: b=m.bounds; P+=np.array([0,20,0])-np.array([b.mean(0)[0],b.mean(0)[1],b[0][2]])
+    T=np.stack([P[:,0],(P[:,1]+22)*S+(P[:,2]-25)*C,-(P[:,1]+22)*C+(P[:,2]-25)*S],1)[m.faces]; I=np.zeros((len(X),len(V),len(N)),bool)
+    lo,hi=T[...,1:].min(1),T[...,1:].max(1); e=1.3e-4
+    for j,v in enumerate(V):
+        k0=(lo[:,0]<=v+e)&(hi[:,0]>=v+e); t0=T[k0]; l,h=lo[k0],hi[k0]
+        for k,n in enumerate(N):
+            q=t0[(l[:,1]<=n+e)&(h[:,1]>=n+e)]
+            if not len(q): continue
+            a,b,c=q[:,0],q[:,1],q[:,2]; p=np.array([v+e,n+e]); cr=lambda u,w:(w[:,1]-u[:,1])*(p[1]-u[:,2])-(w[:,2]-u[:,2])*(p[0]-u[:,1])
+            d1,d2,d3=cr(a,b),cr(b,c),cr(c,a); z=((d1>0)&(d2>0)&(d3>0))|((d1<0)&(d2<0)&(d3<0)); q=q[z]
+            if not len(q): continue
+            w=np.stack([d2[z],d3[z],d1[z]],1); w/=w.sum(1)[:,None]; xs=np.sort((w*q[:,:,0]).sum(1)); I[:,j,k]=(np.searchsorted(xs,X)%2)==1
+    return I
 def build(nm,case,H):
     for k in('system','constant','0'): os.makedirs(f'{nm}/{k}',exist_ok=True)
     p=[.5,1,3.8,5.4,6.3,7.3,12.2,13.1,14.1,15.4,19.9,20.9,22.2,23.8,26.7,27.7,31.4,33,33.5,34.5,36.5]
@@ -33,8 +49,16 @@ def build(nm,case,H):
         w=inp(NEW,VV,NN)
         for q in WIN: w&=~inp(q,VV,NN)
         sol|=(abs(abs(XX)-13.8)<1.6)&w; sol|=inp(BAR,VV,NN)
-    fl=~(sol|sink); ni,nj,nk=fl.shape
-    G=np.stack(np.meshgrid(x,v,n,indexing='ij'),-1); D=np.interp(G[...,1],[107,140],[TD,TE])/TD; G[...,2]=np.where(G[...,2]>=-TD,G[...,2]*D,G[...,2])
+    if case=='bryla': # wprost z plików STL gotowych części, a nie z założeń
+        sol=wbryle(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','korpus-doku.stl'),True,X,V,N); sink=wbryle('sink.stl',False,X,V,N)&~sol; 
+        sol|=(NN>-.3)&~sink&(VV>85.7)&(VV<136.3) # szczelina nad radiatorem, zamknięta przez podkładkę i plecki
+    fl=~(sol|sink)
+    if case=='bryla':
+        from scipy.ndimage import label
+        q,_=label(fl); fl=q==q[np.argmin(abs(X-5)),np.argmin(abs(V-60)),np.argmin(abs(N+12))]   # tylko tunel, bez zamkniętych komór obok
+        fl&=~((NN<-TD)&(VV<29)); q,_=label(fl); fl=q==q[np.argmin(abs(X-5)),np.argmin(abs(V-60)),np.argmin(abs(N+12))]
+    ni,nj,nk=fl.shape; print('wolny przekrój otworu przy kratce %.0f mm2, tunelu przy belce %.0f mm2'%(((fl[:,:,np.argmin(abs(N+23))]&((V>28)&(V<107)))*np.outer(np.diff(x),np.diff(v))).sum(),(fl[:,np.argmin(abs(V-83.5)),:]*np.outer(np.diff(x),-np.diff(n))).sum()),flush=True)
+    G=np.stack(np.meshgrid(x,v,n,indexing='ij'),-1); D=np.interp(G[...,1],[107,140],[TD,TE])/TD; G[...,2]=np.where((G[...,2]>=-TD)&(case!='bryla'),G[...,2]*D,G[...,2])
     pid=lambda i,j,k:(i*(nj+1)+j)*(nk+1)+k
     cid=-np.ones(fl.shape,int); cid[fl]=np.arange(fl.sum())
     own,nei,F=[],[],[]; B={k:([],[]) for k in('inlet','bottom','outlet','phone','sink','rear')}
@@ -53,7 +77,7 @@ def build(nm,case,H):
             t=idx[:,ax]; nm_=np.full(len(t),'rear',object); nm_[ss]='sink'
             if ax==1: nm_[t==0]='bottom'; nm_[t==nj]='outlet'
             if ax==2:
-                nm_[(t==0)&~ss]='phone'; r=np.hypot(X[idx[:,0]],V[idx[:,1]]-68); nm_[(t==nk)&(r>15)]='inlet'
+                nm_[(t==0)&~ss]='phone'; r=np.hypot(X[idx[:,0]],V[idx[:,1]]-68); nm_[(t==nk)&(r>15)&(r<38.6)]='inlet'
             for q in B: B[q][0].append(oo[nm_==q]); B[q][1].append(ff[nm_==q])
     # n maleje z indeksem, więc układ (x,v,n) jest lewoskrętny: wszystkie ściany odwracamy
     own=np.concatenate(own);nei=np.concatenate(nei);F=np.concatenate(F)[:,::-1]; o=np.lexsort((nei,own)); own,nei,F=own[o],nei[o],F[o]

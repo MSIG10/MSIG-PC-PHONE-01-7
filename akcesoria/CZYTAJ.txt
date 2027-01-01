@@ -34,13 +34,47 @@ i zbliżenia. Po naklejeniu szkła czujnik trzeba skalibrować.
 Zrób zdjęcie przednim aparatem przed naklejeniem i po nim. Jeśli będzie
 wyraźnie gorsze, zamów wersję z otworem 7 mm, środek 8 mm od górnej krawędzi.
 
+ŚRUBY DO DOKU (20 sztuk, wszystkie na klucz imbusowy)
+4 x M3 x 12, łeb stożkowy     dno do korpusu, od spodu, klucz 2 mm
+4 x M4 x 35, łeb stożkowy     osłona i wentylator, od tyłu, klucz 2,5 mm
+4 x M2 x 6, łeb stożkowy      radiator, od przodu, klucz 1,3 mm
+4 x M2,5 x 10, łeb kulisty    docisk i płytka wtyków, od spodu korpusu, 1,5 mm
+4 x M2,5 x 5, łeb kulisty     płytka portów na dnie, klucz 1,5 mm
+Śruby wkręca się prosto w plastik, otwory pod gwint są w wydruku (2,6 mm pod
+M3, 3,4 pod M4, 1,6 pod M2, 2,1 pod M2,5). Dokręcaj lekko, do oporu łba.
+
 CO SIĘ ZMIENIŁO
+Śruby w doku (1.01.2027, szósta zmiana tego dnia): kratka-wentylatora.stl ma
+stożkowe gniazda, więc łby śrub M4 chowają się równo z osłoną. W dno-doku.stl
+płytkę portów trzymają 4 wkręty M2,5 x 5 i 2 kołki, a nie same kołki.
+Korpus i docisk są bez zmian.
+Jedna płytka portów (1.01.2027, piąta zmiana tego dnia): wszystkie gniazda doku,
+także boczne USB-C i jack, są na jednej płytce 107 x 51 mm zamiast na trzech.
+korpus-doku.stl i dno-doku.stl są nowe i pasują tylko do siebie. Dzielą się na
+wysokości 9 mm, w połowie gniazd: z tyłu i z prawego boku dolna część ścianki
+należy do dna. Podpisy gniazd są na tylnej ściance. LAN nie ma podpisu, bo
+gniazdo jest za wysokie.
+Składanie: nałóż płytkę na 2 kołki dna i przykręć 4 wkrętami M2,5 x 5. Włóż stal
+w listwy na taśmie dwustronnej. Podłącz taśmy i przewód wentylatora, nasuń
+korpus prosto z góry i przykręć 4 śruby M3 x 12 od spodu.
+Taśmy potrzebują kilku centymetrów zapasu, żeby dało się je podłączyć.
+Ważne, otwór wentylatora w doku (1.01.2027, czwarta zmiana tego dnia): wszystkie
+wcześniejsze pliki korpus-doku.stl z wentylatorem z tyłu miały błąd. Otwór
+między wentylatorem a tunelem zasłaniała błona o zerowej grubości i powietrze
+mogło nie przechodzić. Nie drukuj tamtych plików. W obecnym błony nie ma,
+a kratka w tunelu ma 3 pręty zamiast 8 i szczeliny do 11,4 mm. Korpus ma 194 cm3.
+Przed drukiem obejrzyj warstwy w programie do cięcia: wentylator ma być widać
+na wylot od strony telefonu.
+Podstawka (1.01.2027, druga zmiana tego dnia): tył oparcia jest równoległy do
+telefonu, bez klina. Oparcie ma 12 mm grubości i łuk 10 mm przy podstawie.
+Przewód ładowarki idzie w środku oparcia, a potem rowkiem nad stalą, więc włóż
+go od spodu przed wklejeniem stali. Korpus ma 162 cm3 zamiast 210. Pozostałe
+części podstawki są bez zmian.
 Podpórki w doku (1.01.2027, trzecia zmiana tego dnia): korpus-doku.stl ma dwie
 podpórki telefonu zamiast jednego żebra, które wisiało bez oparcia. Mają 3,2 mm
 grubości i okna na powietrze. Stoją na skrzynce, trzymają się ścianek pod
 i nad wentylatorem, a u góry łączy je belka od ścianki do ścianki. Skosy mają
 ok. 48 stopni, więc drukują się bez podpór. Belka to mostek 21 do 25 mm.
-Korpus ma 197 cm3. Ten plik zastępuje korpus z tego samego dnia.
 Podstawka (1.01.2027): przód korpus-podstawki.stl ma tę samą wysokość co
 reszta, 13 mm, a telefon stoi w samym wgłębieniu. Podstawka jest z przodu
 o 4 mm dłuższa, żeby zmieścił się napis. Przednie nóżki są 4 mm bardziej
@@ -48,10 +82,7 @@ z przodu. Wkładkę do telefonu bez etui zakłada się teraz od góry.
 Zaślepka i wkładka są bez zmian.
 Gniazda w doku (1.01.2027, druga zmiana tego dnia): otwory w korpus-doku.stl
 pasują do prawdziwych gniazd LAN, USB-A, USB-C, HDMI i jack, które kończą się
-równo ze ścianką. dno-doku.stl ma teraz słupki z kołkami 2,4 mm, na które
-wchodzą płytki z gniazdami. Oba pliki drukuj razem, nie łącz ich ze starszymi.
-Składanie: najpierw włóż płytkę portów z boku, potem płytkę huba i płytkę eGPU,
-wsuń gniazda w otwory, a na końcu załóż dno.
+równo ze ścianką.
 Dok (1.01.2027): korpus-doku.stl ma ok. 27% mniej materiału (191 zamiast
 260 cm3). Nad wentylatorem został cienki komin ze ścianką 3 mm, a pod
 wentylatorem jest pusta komora otwarta do skrzynki. Tylna stopa tunelu dostała
@@ -83,7 +114,7 @@ ich nie ma. Na próbę przyklej naklejkę 13 x 13 mm w lewym dolnym rogu pleckó
 MATERIAŁ
 Etui: elastyczne TPU o twardości 90A lub 95A. Bardziej miękkie 85A gorzej
 chroni przy upadku na bok i na róg. Podstawka, dok i wkładki: PETG.
-Podpory są potrzebne pod oparciem podstawki i doku, w gnieździe wentylatora,
+Podpory są potrzebne pod oparciem podstawki (teraz na całym tyle) i doku, w gnieździe wentylatora,
 w komorze pod wentylatorem i pod wkładką doku. Osłonę i docisk drukuj na płasko, tak jak leżą.
 
 DO DOŁOŻENIA
@@ -92,13 +123,13 @@ Biegunowość magnesów sprawdź na ładowarce przed wklejeniem.
 Podstawka: ładowarka Qi2, mała płytka z gniazdem USB-C, stal 80 x 78 x 8 mm,
 4 gumowe nóżki.
 Dok: wentylator 80 x 80 x 25 mm na 5 V z regulacją obrotów (np. Noctua NF-A8
-5V PWM), 4 śruby M4 x 35 przez osłonę i wentylator w korpus, płytka huba,
+5V PWM), 4 śruby M4 x 35 przez osłonę i wentylator w korpus, płytka portów,
 stalowy płaskownik 50 x 12 x 110 mm (ok. 520 g), 4 gumowe nóżki o średnicy
 10 mm, 4 śruby M3 do dna.
 Wtyki USB-C: dwa co 15 mm na jednej płytce 54 x 14 mm. Od prawego idzie taśma
-do huba, od lewego taśma mikrokoncentryczna ok. 11 cm do małej płytki portu
-eGPU (11,7 x 45 mm) ze wzmacniaczem sygnału klasy Intel JHL8040R. Docisk
-trzymają 4 wkręty M2,5 x 10. Tych płytek i huba jeszcze nie zaprojektowano.
+do huba na płytce portów, od lewego taśma mikrokoncentryczna ok. 11 cm do
+wzmacniacza sygnału klasy Intel JHL8040R na tej samej płytce. Docisk
+trzymają 4 wkręty M2,5 x 10. Płytki portów jeszcze nie zaprojektowano.
 Do samej próby pasowania wystarczą dwa puste wtyki przyklejone do płytki.
 Port eGPU nie zasila karty i nie przyjmuje prądu.
 Radiator: frezowany z pliku STEP albo gotowy do 68 x 50 x 15 mm przyklejony
@@ -117,6 +148,6 @@ Telefon bez etui stawiaj w podstawce i w doku tylko z wkładką.
 Etui jest zrobione pod telefon z klapką 0,55 mm. Klapka z plików do druku
 próbnego jest grubsza o 0,45 mm, więc na próbnym wydruku etui będzie ciasne.
 Płytka z wtykami w doku powinna mieć luz około 0,5 mm w obie strony.
-Wymiary ładowarki Qi2 i płytki huba są założone. Sprawdź je przed drukiem.
+Wymiary ładowarki Qi2 i płytki portów są założone. Sprawdź je przed drukiem.
 Przed drukiem i użyciem projekt powinien sprawdzić konstruktor, a część
 z prądem elektronik. Odporność na upadki to szacunki, nic nie było testowane.

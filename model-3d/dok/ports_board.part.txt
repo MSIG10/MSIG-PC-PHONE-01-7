@@ -1,11 +1,11 @@
 partdown 3
-part "Płytka huba USB-C" {
+part "Płytka portów (jedna na wszystkie gniazda)" {
   material "Electronics" (density: 2200 kg/m3)
   color "#2b4fa3"
-  mass 42 g
+  mass 57 g
   bought
-  // rough: hub USB 3.2 z HDMI, portami danych, Ethernetem i przepustem zasilania, płytka na zamówienie, układy do dobrania, gabaryty założone. Gniazda w skali 1:1
-  sketch board_plan on xy(5 mm) { a = polygon([[-36 mm, 32 mm], [38 mm, 32 mm], [38 mm, 60 mm], [48 mm, 60 mm], [48 mm, 82.6 mm], [-36 mm, 82.6 mm]]) - circle(d: 2.8 mm, center: [-31 mm, 47 mm]) - circle(d: 2.8 mm, center: [24 mm, 64 mm]) - circle(d: 2.8 mm, center: [28 mm, 38 mm]) }
+  // rough: jedna płytka na zamówienie: hub USB 3.2 z HDMI, danymi, Ethernetem, dźwiękiem i przepustem zasilania, a osobno na tej samej płytce port eGPU ze wzmacniaczem sygnału klasy Intel JHL8040R, który nie zasila karty i nie przyjmuje prądu. Układy do dobrania, gabaryty założone. Gniazda w skali 1:1
+  sketch board_plan on xy(5 mm) { a = polygon([[-48.7 mm, 32 mm], [58.4 mm, 32 mm], [58.4 mm, 55.6 mm], [48.4 mm, 55.6 mm], [48.4 mm, 82.6 mm], [-48.7 mm, 82.6 mm]]) - circle(d: 2.8 mm, center: [-43 mm, 44 mm]) - circle(d: 2.8 mm, center: [-43 mm, 70 mm]) - circle(d: 2.8 mm, center: [42.5 mm, 37 mm]) - circle(d: 2.8 mm, center: [42.5 mm, 52.4 mm]) - circle(d: 2.8 mm, center: [24 mm, 64 mm]) - circle(d: 2.8 mm, center: [-8 mm, 36 mm]) }
   board = extrude(board_plan, 1.6 mm)
   sketch chip1_plan on xy(6.6 mm) { a = rect(12.00 mm, 12.00 mm, center: [-6.00 mm, 54.00 mm]) }
   chip1 = extrude(chip1_plan, 1 mm)
@@ -22,9 +22,37 @@ part "Płytka huba USB-C" {
   sketch ribbon_socket_plan on xy(6.6 mm) { a = rect(16.00 mm, 4.00 mm, center: [8.00 mm, 35.00 mm]) }
   ribbon_socket = extrude(ribbon_socket_plan, 1.8 mm)
   color ribbon_socket "#e8cf7a"
-  sketch side_link_plan on xy(6.6 mm) { a = rect(4.50 mm, 6.00 mm, center: [35.25 mm, 43.00 mm]) }
-  side_link = extrude(side_link_plan, 1.8 mm)
-  color side_link "#e8cf7a"
+  sketch retimer_plan on xy(6.6 mm) { a = rect(6.00 mm, 6.00 mm, center: [-43.00 mm, 59.00 mm]) }
+  retimer = extrude(retimer_plan, 0.9 mm)
+  color retimer "#1d2226"
+  sketch egpu_socket_plan on xy(6.6 mm) { a = rect(9.20 mm, 4.00 mm, center: [-43.00 mm, 35.60 mm]) }
+  egpu_socket = extrude(egpu_socket_plan, 1.8 mm)
+  color egpu_socket "#e8cf7a"
+  // Gniazdo USB-C
+  sketch egpu_plan on xz(-85.8 mm) { a0 = slot(from: [-46.87 mm, 8.2 mm], to: [-41.13 mm, 8.2 mm], width: 3.2 mm) }
+  egpu = extrude(egpu_plan, 9.5 mm)
+  color egpu "#c9ced1"
+  sketch egpu_in_plan on xz(-79.6 mm) { a0 = slot(from: [-46.89 mm, 8.2 mm], to: [-41.11 mm, 8.2 mm], width: 2.56 mm) }
+  egpu_in = cut(egpu_in_plan, depth: 7.2 mm)
+  color egpu_in.start "#1d2226"
+  color egpu_in.walls "#c9ced1"
+  sketch egpu_tongue_plan on xz(-84.8 mm) { a0 = rect(6.69 mm, 0.7 mm, center: [-44 mm, 8.2 mm]) }
+  egpu_tongue = extrude(egpu_tongue_plan, 5.3 mm)
+  color egpu_tongue "#1d2226"
+  sketch egpu_pins_plan on xz(-84.4 mm) { a0 = rect(0.28 mm, 0.8 mm, center: [-46.75 mm, 8.2 mm])
+    a1 = rect(0.28 mm, 0.8 mm, center: [-46.25 mm, 8.2 mm])
+    a2 = rect(0.28 mm, 0.8 mm, center: [-45.75 mm, 8.2 mm])
+    a3 = rect(0.28 mm, 0.8 mm, center: [-45.25 mm, 8.2 mm])
+    a4 = rect(0.28 mm, 0.8 mm, center: [-44.75 mm, 8.2 mm])
+    a5 = rect(0.28 mm, 0.8 mm, center: [-44.25 mm, 8.2 mm])
+    a6 = rect(0.28 mm, 0.8 mm, center: [-43.75 mm, 8.2 mm])
+    a7 = rect(0.28 mm, 0.8 mm, center: [-43.25 mm, 8.2 mm])
+    a8 = rect(0.28 mm, 0.8 mm, center: [-42.75 mm, 8.2 mm])
+    a9 = rect(0.28 mm, 0.8 mm, center: [-42.25 mm, 8.2 mm])
+    a10 = rect(0.28 mm, 0.8 mm, center: [-41.75 mm, 8.2 mm])
+    a11 = rect(0.28 mm, 0.8 mm, center: [-41.25 mm, 8.2 mm]) }
+  egpu_pins = extrude(egpu_pins_plan, 3.6 mm)
+  color egpu_pins "#e8cf7a"
   // Gniazdo USB-C
   sketch power_plan on xz(-85.8 mm) { a0 = slot(from: [-32.87 mm, 8.2 mm], to: [-27.13 mm, 8.2 mm], width: 3.2 mm) }
   power = extrude(power_plan, 9.5 mm)
@@ -143,5 +171,44 @@ part "Płytka huba USB-C" {
   sketch lan_led_b_plan on xz(-85.7 mm) { a0 = rect(2.8 mm, 1.8 mm, center: [45.5 mm, 17.65 mm]) }
   lan_led_b = extrude(lan_led_b_plan, 0.9 mm)
   color lan_led_b "#e0a030"
+  // Gniazdo USB-C
+  sketch side_usbc_plan on yz(52.3 mm) { a0 = slot(from: [37.53 mm, 8.2 mm], to: [43.27 mm, 8.2 mm], width: 3.2 mm) }
+  side_usbc = extrude(side_usbc_plan, 9.5 mm)
+  color side_usbc "#c9ced1"
+  sketch side_usbc_in_plan on yz(62.8 mm) { a0 = slot(from: [37.51 mm, 8.2 mm], to: [43.29 mm, 8.2 mm], width: 2.56 mm) }
+  side_usbc_in = cut(side_usbc_in_plan, depth: 7.2 mm)
+  color side_usbc_in.floor "#1d2226"
+  color side_usbc_in.walls "#c9ced1"
+  sketch side_usbc_tongue_plan on yz(55.5 mm) { a0 = rect(6.69 mm, 0.7 mm, center: [40.4 mm, 8.2 mm]) }
+  side_usbc_tongue = extrude(side_usbc_tongue_plan, 5.3 mm)
+  color side_usbc_tongue "#1d2226"
+  sketch side_usbc_pins_plan on yz(56.8 mm) { a0 = rect(0.28 mm, 0.8 mm, center: [37.65 mm, 8.2 mm])
+    a1 = rect(0.28 mm, 0.8 mm, center: [38.15 mm, 8.2 mm])
+    a2 = rect(0.28 mm, 0.8 mm, center: [38.65 mm, 8.2 mm])
+    a3 = rect(0.28 mm, 0.8 mm, center: [39.15 mm, 8.2 mm])
+    a4 = rect(0.28 mm, 0.8 mm, center: [39.65 mm, 8.2 mm])
+    a5 = rect(0.28 mm, 0.8 mm, center: [40.15 mm, 8.2 mm])
+    a6 = rect(0.28 mm, 0.8 mm, center: [40.65 mm, 8.2 mm])
+    a7 = rect(0.28 mm, 0.8 mm, center: [41.15 mm, 8.2 mm])
+    a8 = rect(0.28 mm, 0.8 mm, center: [41.65 mm, 8.2 mm])
+    a9 = rect(0.28 mm, 0.8 mm, center: [42.15 mm, 8.2 mm])
+    a10 = rect(0.28 mm, 0.8 mm, center: [42.65 mm, 8.2 mm])
+    a11 = rect(0.28 mm, 0.8 mm, center: [43.15 mm, 8.2 mm]) }
+  side_usbc_pins = extrude(side_usbc_pins_plan, 3.6 mm)
+  color side_usbc_pins "#e8cf7a"
+  // Gniazdo Jack 3,5 mm
+  sketch jack_body_plan on yz(48 mm) { a0 = rect(7 mm, 5 mm, center: [52 mm, 9.1 mm]) }
+  jack_body = extrude(jack_body_plan, 10.4 mm)
+  color jack_body "#1d2226"
+  sketch jack_plan on yz(57.9 mm) { a0 = circle(d: 5.6 mm, center: [52 mm, 9.1 mm]) }
+  jack = extrude(jack_plan, 3.9 mm)
+  color jack "#1d2226"
+  sketch jack_ring_plan on yz(60.8 mm) { a0 = circle(d: 4.6 mm, center: [52 mm, 9.1 mm]) }
+  jack_ring = extrude(jack_ring_plan, 1.15 mm)
+  color jack_ring "#c9ced1"
+  sketch jack_in_plan on yz(62.8 mm) { a0 = circle(d: 3.6 mm, center: [52 mm, 9.1 mm]) }
+  jack_in = cut(jack_in_plan, depth: 13 mm)
+  color jack_in.floor "#0b0d0f"
+  color jack_in.walls "#0b0d0f"
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

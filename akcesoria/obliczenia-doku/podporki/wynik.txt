@@ -15,3 +15,17 @@ pusty tunel           15,4 Pa                0,1436
 jedno żebro           16,1 Pa                0,1459
 dwie podpórki         15,6 Pa                0,1436
 Różnice do ok. 3% mieszczą się w dokładności obliczeń. Liczy się porównanie, nie wartości bezwzględne.
+
+Uzupełnienie z 1.01.2027 po poprawieniu otworu wentylatora
+Powyższe obliczenia zakładały otwarty otwór, a w modelu i w pliku STL zasłaniała go błona o zerowej grubości (blony.py ją znajduje).
+Poniżej siatka zrobiona wprost z gotowego pliku korpus-doku.stl i radiatora, kratka ma 3 pręty:
+gotowa bryła          16,1 Pa                0,1409 (do elektroniki 0,0180)
+Różnica wobec wcześniejszego wyniku ok. 3%.
+
+Wolny przekrój na drodze powietrza w gotowej bryle (mm2)
+otwór wentylatora     4619
+za kratką             3790 (wcześniej 0 przez błonę)
+tunel przy podpórkach 1487 do 1596 (bez podpórek 1606)
+przy belce            1396, najwęższe miejsce przed radiatorem (87% tunelu)
+między żeberkami      ok. 1270
+wylot                 1752 do 1862
