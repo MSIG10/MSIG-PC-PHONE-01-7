@@ -25,6 +25,23 @@ Projekt telefonu z ekranem 7 cali o proporcjach 19,5:9, zwykłym procesorem x86-
 - **Prosto przez USB-C:** monitor musi mieć wejście obrazu USB-C. Drugi port telefonu zostaje wolny.
 - **Przez dok:** obraz idzie kablem HDMI, a dok jest zasilany osobnym kablem USB-C.
 
+## Jedna Fedora 45, trzy tryby
+
+![Telefon z Plasma Mobile, monitor z Plasma Desktop i telewizor z Plasma Bigscreen](obrazy/trzy-tryby.jpg)
+
+*Wizualizacja zamierzonego działania. Ekrany są narysowane, a na tym telefonie nikt tego jeszcze nie sprawdził.*
+
+Fedora 45 dla zwykłych komputerów PC ma w pakietach trzy wersje KDE Plasma. Można więc dobrać wygląd systemu do ekranu:
+
+| Ekran | Tryb | Jak go zainstalować |
+| --- | --- | --- |
+| Telefon | [Plasma Mobile](https://fedoraproject.org/spins/kde-mobile/download/), duże ikony i obsługa dotykiem | gotowy obraz w wersji beta albo [pakiet](https://packages.fedoraproject.org/pkgs/plasma-mobile/plasma-mobile/) |
+| Monitor | [Plasma Desktop](https://fedoraproject.org/kde/download/), okna, klawiatura i mysz | gotowy obraz |
+| Telewizor | Plasma Bigscreen, duże kafelki i obsługa pilotem lub padem | [pakiet](https://packages.fedoraproject.org/pkgs/plasma-bigscreen/plasma-bigscreen/) doinstalowany do Fedory, [bez osobnego obrazu](https://plasma-bigscreen.org/get/) |
+
+- **Telefon nie przełącza trybu sam.** Między Mobile i Desktop trzeba się [wylogować i zalogować ponownie](https://discuss.kde.org/t/convergence-like-features-in-plasma-mobile-desktop/44526). Z Desktop do Bigscreen i z powrotem przełącza [osobna ikona w menu](https://github.com/KDE/plasma-bigscreen/blob/Plasma/6.8/bin/plasma-bigscreen-swap-session.desktop.cmake).
+- **Jeden tryb naraz.** Nie znaleźliśmy potwierdzenia, że Plasma Mobile na telefonie i Plasma Desktop na monitorze mogą działać jednocześnie.
+
 ## Gamepad
 
 ![Trzy widoki: telefon w rozsuniętym gamepadzie, złożony gamepad bez telefonu i telefon w gamepadzie od tyłu z dwiema aluminiowymi szynami](obrazy/gamepad.jpg)

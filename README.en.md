@@ -25,6 +25,23 @@ A concept design for a phone with a 7-inch 19.5:9 OLED screen (about 1280 x 2772
 - **Directly over USB-C:** the monitor needs a USB-C video input. The second phone port stays free.
 - **Through the dock:** video goes over HDMI, and the dock is powered by its own USB-C cable.
 
+## One Fedora 45, three modes
+
+![The phone with Plasma Mobile, a monitor with Plasma Desktop and a TV with Plasma Bigscreen](obrazy/trzy-tryby-en.jpg)
+
+*Rendering of the intended use. The screens are drawn, and nobody has tested this on the phone yet.*
+
+Fedora 45 for regular PCs packages three versions of KDE Plasma, so you can match the look of the system to the screen:
+
+| Screen | Mode | How to install it |
+| --- | --- | --- |
+| Phone | [Plasma Mobile](https://fedoraproject.org/spins/kde-mobile/download/), large icons and touch | ready-made beta image or a [package](https://packages.fedoraproject.org/pkgs/plasma-mobile/plasma-mobile/) |
+| Monitor | [Plasma Desktop](https://fedoraproject.org/kde/download/), windows, keyboard and mouse | ready-made image |
+| TV | Plasma Bigscreen, large tiles for a remote or gamepad | [package](https://packages.fedoraproject.org/pkgs/plasma-bigscreen/plasma-bigscreen/) added to Fedora, [no separate image](https://plasma-bigscreen.org/get/) |
+
+- **The phone does not switch modes by itself.** To move between Mobile and Desktop you [log out and back in](https://discuss.kde.org/t/convergence-like-features-in-plasma-mobile-desktop/44526). A [separate menu icon](https://github.com/KDE/plasma-bigscreen/blob/Plasma/6.8/bin/plasma-bigscreen-swap-session.desktop.cmake) switches from Desktop to Bigscreen and back.
+- **One mode at a time.** We found no confirmation that Plasma Mobile on the phone and Plasma Desktop on a monitor can run at the same time.
+
 ## Gamepad
 
 ![Three views: the phone in the extended gamepad, the folded gamepad without the phone, and the phone in the gamepad from the back with two aluminium rails](obrazy/gamepad-en.jpg)
