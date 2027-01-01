@@ -5,7 +5,9 @@ part "Taśma od wtyku do portu eGPU" {
   mass 3 g
   bought
   // rough: taśma mikrokoncentryczna ok. 11 cm, idzie nad stalą i lewą stroną do wzmacniacza przy porcie eGPU
-  sketch top_plan on xy(15.6 mm) { a = polygon([[-2 mm, -22.6 mm], [-2 mm, -13.6 mm], [-38.5 mm, -13.6 mm], [-38.5 mm, 32.6 mm], [-47.5 mm, 32.6 mm], [-47.5 mm, -22.6 mm]]) }
+  sketch up_plan on yz(-11.7 mm) { a = polygon([[-25.9 mm, 10.3 mm], [-22.4 mm, 10.3 mm], [-22.4 mm, 15.6 mm], [-20 mm, 15.6 mm], [-20 mm, 16.2 mm], [-23 mm, 16.2 mm], [-23 mm, 10.9 mm], [-25.9 mm, 10.9 mm]]) }
+  up = extrude(up_plan, 8.9 mm)
+  sketch top_plan on xy(15.6 mm) { a = polygon([[-2.8 mm, -20.5 mm], [-2.8 mm, -7.5 mm], [-38.5 mm, -7.5 mm], [-38.5 mm, 32.6 mm], [-47.5 mm, 32.6 mm], [-47.5 mm, -16.5 mm], [-11.7 mm, -16.5 mm], [-11.7 mm, -20.5 mm]]) }
   top = extrude(top_plan, 0.6 mm)
   sketch down_plan on xy(8.5 mm) { a = rect(9 mm, 0.6 mm, center: [-43 mm, 32.3 mm]) }
   down = extrude(down_plan, 7.4 mm)

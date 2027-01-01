@@ -172,27 +172,29 @@ w('pad','''part "Wkładka do telefonu bez etui" {
   bridge = extrude(bridge_plan, 2.75 mm)
 ''')
 # ---------------- dok
-w,fr,pt=mk('dock',20,-22,25)
+ZO=21.36 # telefon stoi tak nisko, że przednia krawędź dna wgłębienia jest równa z wierzchem skrzynki (z = 24), a tylna leży 5,8 mm niżej
+w,fr,pt=mk('dock',20,-22,ZO)
 TD,TE=22,26 # głębokość tunelu za telefonem: przy wentylatorze i u wylotu
 F0,F1=28,108 # wentylator z tyłu, od portów USB do procesora
 GR,FN=TD+7,TD+7+25 # tył pierścienia z kratką i tył wentylatora
 PY=lambda ps: ', '.join(f'[{round(y,3)} mm, {round(z,3)} mm]' for y,z in ps)
 phone('dock',w)
-low=pt(F0-3.5,-FN-2.5)
+low=pt(F0-2,-FN-2.5)
 NK=TD+3.4 # tył cienkiego komina nad wentylatorem: 3 mm ścianki za tunelem
-outer=[pt(-2.8,0),pt(140,0),pt(140,-TE-2.6),pt(F1+3.4,-NK-.2),pt(F1+3.4,-FN-2.5),low,(low[0]+5,23.7),(low[0]+5,21),(pt(-2.8,0)[0],21)]
+outer=[pt(-2.8,0),pt(140,0),pt(140,-TE-2.6),pt(F1+3.4,-NK-.2),pt(F1+3.4,-FN-2.5),low,(low[0]+5,23.7),(low[0]+5,21),(pt(-2.8,0)[0],15)]
 OC=[0,0,1,8,3,0,0,0,0] # promienie rogów: łagodne przejście komina w gniazdo wentylatora
 _y=pt(8,-TD)[0]+3; _v=(_y+22-(TD+3)*math.cos(math.radians(20)))/math.sin(math.radians(20)) # ścianka 3 mm za tunelem
 _d=pt(F0-3.4,-FN+.5)
 under=[(_y,20),pt(_v,-TD-3),pt(F0-3.4,-TD-3),_d,(low[0]-3,_d[1]-.8),(low[0]-3,20)] # komora pod wentylatorem, otwarta w dół do skrzynki
 inner=[pt(150,1),pt(-2.6,1),pt(-2.6,-1.6),(pt(-2.6,-1.6)[0],16),(pt(8,-TD)[0],16),pt(8,-TD),pt(F1-1,-TD),pt(150,-TE-.6)]
-shelf=[pt(-2.8,-1.6),pt(-2.8,15.4),(round(pt(-2.8,15.4)[0]-3,3),21),(pt(-2.8,-1.6)[0],21)]
+_k=pt(-10,13.6); _kz=lambda y: ZO-10*math.cos(math.radians(20))-(y+22+10*math.sin(math.radians(20)))*math.tan(math.radians(20)) # spód półki: 7,2 mm pod dnem wgłębienia
+keel=[_k,(-21.8,round(_kz(-21.8),3)),(-21.8,17.5),(_k[0],17.5)]
 # Dwie podpórki telefonu (obliczenia: podpora.py). Listwa z przodu stoi na skrzynce, listwa z tyłu trzyma się obu brzegów otworu wentylatora,
 # łączą je trzy skośne poprzeczki, a u góry belka od ścianki do ścianki, schowana pod dolną krawędzią radiatora
 RX,RT=13.8,3.2 # położenie takie jak dwóch prętów kratki, grubość
 RA,RP,RF,RB,RR=(16,42,68),5,5,TD-3,TD+5 # dolne końce poprzeczek, ich wysokość, grubość listwy z przodu, przód i tył listwy z tyłu
 rl=lambda a,n: a+12*(n+TD+1)/(TD+.6) # skos 48 stopni do stołu, drukuje się bez podpór
-rib=[(4,17.5),(-24,17.5),(-24,22.3),pt(-2.4,-.4),pt(85,-.4),pt(rl(RA[-1]+RP,-RB),-RB),pt(106,-RB),pt(112,-TD-1),pt(112,-RR),pt(28,-RR),pt(20,-TD-1),(4,24)]
+rib=[(4,17.5),(-10,17.5),(-10,15.5),(-24,15.5),(-24,18.6),pt(-2.4,-.4),pt(85,-.4),pt(rl(RA[-1]+RP,-RB),-RB),pt(106,-RB),pt(112,-TD-1),pt(112,-RR),pt(28,-RR),pt(20,-TD-1),(4,24)]
 RW=[[(-18.6,10),(-1.2,10),(-1.2,24),pt(rl(RA[0],-RB),-RB),pt(rl(RA[0],-.4-RF),-.4-RF),pt(3,-.4-RF)]]
 RW+=[[pt(rl(a+RP,-.4-RF),-.4-RF),pt(rl(b,-.4-RF),-.4-RF),pt(rl(b,-RB),-RB),pt(rl(a+RP,-RB),-RB)] for a,b in zip(RA,RA[1:])]
 RC=[pt(79.8,-.6),pt(85,-.6),pt(85,-3),pt(82.2,-3)]
@@ -216,15 +218,13 @@ w('body',"""part "Korpus doku" {
   // Oparcie z tunelem powietrza i miejscem na wentylator z tyłu. Nad wentylatorem zostaje tylko cienki komin
   sketch tower_plan on yz(-43.5 mm) { a = polygon(["""+PY(outer)+"""], corner: ["""+', '.join(f'{r} mm' for r in OC)+"""]) }
   tower = extrude(tower_plan, 87 mm)
-  // Półka podpiera całą dolną ściankę etui
-  sketch shelf_plan on yz(-44 mm) { a = polygon(["""+PY(shelf)+"""]) }
-  shelf = extrude(shelf_plan, 88 mm)
+  // Wgłębienie na telefon. Dno podpiera całą dolną ściankę etui, z przodu jest równe z wierzchem skrzynki, z tyłu 5,8 mm niżej
   frame shelf_top = place(origin: [0 mm, """+str(pt(-2.8,7.25)[0])+""" mm, """+str(pt(-2.8,7.25)[1])+""" mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
-  sketch clear_plan on yz(45 mm) { a = polygon(["""+PY([pt(-2.8,0),pt(-2.8,16),pt(30,16),pt(30,0)])+"""]) }
-  clear = cut(clear_plan, depth: 90 mm)
-  sketch sound_plan on shelf_top { a = rect(14.4 mm, 14 mm, center: [22.8 mm, -5 mm], corner: 1 mm)
-    b = rect(6.5 mm, 14 mm, center: [-16.7 mm, -5 mm], corner: 1 mm) }
-  sound = cut(sound_plan, depth: 3 mm)
+  sketch clear_plan on yz(43.2 mm) { a = polygon(["""+PY([pt(-2.8,0),pt(-2.8,16),pt(30,16),pt(30,0)])+"""]) }
+  clear = cut(clear_plan, depth: 86.4 mm)
+  sketch sound_plan on shelf_top { a = rect(14.4 mm, 12.75 mm, center: [22.8 mm, -4.375 mm], corner: 1 mm)
+    b = rect(6.5 mm, 12.75 mm, center: [-16.7 mm, -4.375 mm], corner: 1 mm) }
+  sound = cut(sound_plan, depth: 2.2 mm)
   // Otwory na kołki wkładki do telefonu bez etui
   sketch pin_plan on shelf_top { a = circle(d: 4.4 mm, center: [-34 mm, 0])
     b = circle(d: 4.4 mm, center: [34 mm, 0]) }
@@ -234,6 +234,13 @@ w('body',"""part "Korpus doku" {
   cavity = cut(cavity_plan, depth: 21 mm)
   sketch cavity_front_plan on xy(16.5 mm) { a = rect(118 mm, 126 mm, center: [0, 20 mm], corner: 11 mm) & rect(130 mm, 40 mm, center: [0, -40 mm]) }
   cavity_front = cut(cavity_front_plan, depth: 16.5 mm)
+  // Półka pod wgłębieniem ma 7,2 mm, w niej trzymają wkręty docisku wtyków. Dwa wycięcia z tyłu przepuszczają taśmy nad stal
+  sketch keel_plan on yz(-44 mm) { a = polygon(["""+PY(keel)+"""]) }
+  keel = extrude(keel_plan, 88 mm)
+  sketch tape_plan on yz(11.9 mm) { a = rect(3.9 mm, 7.4 mm, center: [-22.85 mm, 12.7 mm]) }
+  tape = cut(tape_plan, depth: 10.3 mm)
+  sketch tape_l_plan on yz(-2.4 mm) { a = rect(3.9 mm, 7.4 mm, center: [-22.85 mm, 12.7 mm]) }
+  tape_l = cut(tape_l_plan, depth: 9.7 mm)
   // Tunel: w górę przez radiator do wylotu, w dół do skrzynki z elektroniką
   sketch duct_plan on yz(36.5 mm) { a = polygon(["""+PY(inner)+"""]) }
   air_duct = cut(duct_plan, depth: 73 mm)
@@ -267,7 +274,7 @@ w('body',"""part "Korpus doku" {
 """+fr('sink_floor',-2.8)+"""  sketch sink_taps_plan on sink_floor { """+'\n    '.join(f't{i} = circle(d: 1.6 mm, center: [{x} mm, {v} mm])' for i,(x,v) in enumerate(SCR))+""" }
   sink_taps = cut(sink_taps_plan, depth: 6 mm)
   // Dwa wtyki USB-C przechodzą przez półkę: jeden do portów i zasilania, drugi do portu eGPU z tyłu
-"""+plugf('plug_frame',0)+plugf('plug_seat',-10)+plugf('plug_deep',-5.5)+"""  sketch plug_plan on plug_frame { a = rect(13 mm, 8.2 mm, corner: 2 mm)
+"""+plugf('plug_frame',0)+plugf('plug_seat',-10)+plugf('plug_deep',-5.8)+"""  sketch plug_plan on plug_frame { a = rect(13 mm, 8.2 mm, corner: 2 mm)
     b = rect(13 mm, 8.2 mm, center: [-15 mm, 0], corner: 2 mm) }
   plug_hole = cut(plug_plan, depth: 30 mm)
   sketch plug_seat_plan on plug_seat { a = rect(55 mm, 15 mm, center: [-7 mm, 0]) }
@@ -294,12 +301,13 @@ w('body',"""part "Korpus doku" {
   split_back = cut(split_back_plan, depth: 12 mm)
   sketch split_side_plan on xy(9 mm) { a = rect(6 mm, 26 mm, center: [61 mm, 45 mm]) }
   split_side = cut(split_side_plan, depth: 12 mm)
-  // Podpisy złączy na tylnej ściance, nad gniazdami. Gniazdo LAN jest za wysokie na podpis i widać, czym jest
-  sketch names_plan on box.back { a = text("eGPU", height: 2.6 mm, font: bold, at: [44 mm, 14.9 mm], align: center)
-    b = text("DC IN", height: 2.6 mm, font: bold, at: [30 mm, 14.9 mm], align: center)
-    c = text("HDMI", height: 2.6 mm, font: bold, at: [12 mm, 14.9 mm], align: center)
-    d = text("USB-C", height: 2.6 mm, font: bold, at: [-6 mm, 14.9 mm], align: center)
-    e = text("USB-A", height: 2.6 mm, font: bold, at: [-22 mm, 14.9 mm], align: center) }
+  // Podpisy złączy na tylnej ściance, nad gniazdami. USB4 / eGPU to drugi port telefonu: zwykłe USB-C, USB4, monitor albo skrzynka eGPU. Gniazdo LAN jest za wysokie na podpis i widać, czym jest
+  sketch names_plan on box.back { a = text("eGPU", height: 2.6 mm, font: bold, at: [44 mm, 14.1 mm], align: center)
+    a2 = text("USB4", height: 2.6 mm, font: bold, at: [44 mm, 17.4 mm], align: center)
+    b = text("DC IN", height: 2.6 mm, font: bold, at: [30 mm, 14.1 mm], align: center)
+    c = text("HDMI", height: 2.6 mm, font: bold, at: [12 mm, 14.1 mm], align: center)
+    d = text("USB-C", height: 2.6 mm, font: bold, at: [-6 mm, 14.1 mm], align: center)
+    e = text("USB-A", height: 2.6 mm, font: bold, at: [-22 mm, 14.1 mm], align: center) }
   names = cut(names_plan, depth: 0.4 mm)
   color names.floor "#5b5346"
   // Szczeliny po bokach i z tyłu: powietrze z tunelu przechodzi nad płytką portów i tędy wychodzi
@@ -401,10 +409,10 @@ def pcb(n,t,col,note,mass,outline,pins,ports,chips):
     s=f'part "{t}" {{\n  material {EL}\n  color "{col}"\n  mass {mass} g\n  bought\n  // rough: {note}\n  sketch board_plan on xy(5 mm) {{ a = {outline}'+''.join(f' - circle(d: 2.8 mm, center: [{x} mm, {y} mm])' for x,y in pins)+' }\n  board = extrude(board_plan, 1.6 mm)\n'
     for nm,x0,x1,y0,y1,h,c in chips: s+=f'  sketch {nm}_plan on xy(6.6 mm) {{ a = rect({x1-x0:.2f} mm, {y1-y0:.2f} mm, center: [{(x0+x1)/2:.2f} mm, {(y0+y1)/2:.2f} mm]) }}\n  {nm} = extrude({nm}_plan, {h} mm)\n  color {nm} "{c}"\n'
     w(n,s+ports)
-pcb('ports_board','Płytka portów (jedna na wszystkie gniazda)','#2b4fa3','jedna płytka na zamówienie: hub USB 3.2 z HDMI, danymi, Ethernetem, dźwiękiem i przepustem zasilania, a osobno na tej samej płytce port eGPU ze wzmacniaczem sygnału klasy Intel JHL8040R, który nie zasila karty i nie przyjmuje prądu. Układy do dobrania, gabaryty założone. Gniazda w skali 1:1',57,
+pcb('ports_board','Płytka portów (jedna na wszystkie gniazda)','#2b4fa3','jedna płytka na zamówienie: hub USB 3.2 z HDMI, danymi, Ethernetem, dźwiękiem i przepustem zasilania, a osobno na tej samej płytce port USB4 / eGPU, czyli drugi port telefonu przedłużony 1:1 (cztery pary szybkie, SBU, CC, USB 2.0). Układ odnawiający klasy Intel JHL9040R przepuszcza USB4, USB 3 i DisplayPort, a mały sterownik USB-C słucha linii CC i mówi mu, co podłączono. 5 V do 3 A daje dok przez klucz, który nie wpuszcza prądu z powrotem. Układy do dobrania, gabaryty założone. Gniazda w skali 1:1',57,
  'polygon([[-48.7 mm, 32 mm], [58.4 mm, 32 mm], [58.4 mm, 55.6 mm], [48.4 mm, 55.6 mm], [48.4 mm, 82.6 mm], [-48.7 mm, 82.6 mm]])',PINS,
  Yb.usb_c('egpu',-44,8.2)+Yb.usb_c('power',-30,8.2)+Yb.hdmi('hdmi',-12,9.37)+Yb.usb_c('usbc',6,8.2)+Yb.usb_a('usba',22,9.45)+Yb.lan('lan',40,13.35)+Xs.usb_c('side_usbc',40.4,8.2)+Xs.jack('jack',52,9.1),
- [('chip1',-12,0,48,60,1,BLK),('chip2',-34,-26,54,62,.9,BLK),('chip3',10,18,52,60,1,BLK),('chip4',29,35,48,54,.9,BLK),('ribbon_socket',0,16,33,37,1.8,GOLD),('retimer',-46,-40,56,62,.9,BLK),('egpu_socket',-47.6,-38.4,33.6,37.6,1.8,GOLD)])
+ [('chip1',-12,0,48,60,1,BLK),('chip2',-34,-26,54,62,.9,BLK),('chip3',10,18,52,60,1,BLK),('chip4',29,35,48,54,.9,BLK),('ribbon_socket',0,16,33,37,1.8,GOLD),('retimer',-46,-40,56,62,.9,BLK),('port_ctrl',-38.8,-35.3,57,60.5,.8,BLK),('egpu_socket',-47.6,-38.4,33.6,37.6,1.8,GOLD)])
 w('weight',"""part "Stalowy płaskownik 50 x 12 x 110" {
   material "1018 steel"
   color "#9aa3a8"
@@ -437,7 +445,7 @@ w('sink_pad','''part "Miękka podkładka termiczna 0,5 mm" {
 '''+fr('front',-.3)+'''  sketch plan on front { a = rect(71 mm, 48 mm, center: [0, 111 mm], corner: 1 mm) }
   pad = extrude(plan, 0.3 mm)
 ''')
-w('fan','part "Wentylator 80 x 80 x 25 mm" {\n  material "PBT GF30" (density: 700 kg/m3)\n  color "#b08d6a"\n  mass 90 g\n  bought\n  // rough: gabaryt Noctua NF-A8 5V PWM, śruby co 71,5 mm, dmucha na plecki telefonu\n'+fr('f',-FN)+f'  sketch plan on f {{ a = rect(80 mm, 80 mm, center: [0, {FC} mm], corner: 4 mm) - circle(d: 77 mm, center: [0, {FC} mm])'+''.join(f' - circle(d: 4.4 mm, center: [{x} mm, {v} mm])' for x,v in FS)+' }\n  frame_body = extrude(plan, 25 mm)\n'+fr('r',-FN+2)+f'  sketch rotor_plan on r {{ a = spin(rect(16 mm, 25 mm, center: [0, {FC+25.5} mm], corner: 6 mm), count: 7, about: [0, {FC} mm]) + circle(d: 30 mm, center: [0, {FC} mm]) }}\n  rotor = extrude(rotor_plan, 20 mm)\n  color rotor "#6b4a35"\n')
+w('fan','part "Wentylator Noctua NF-A8 5V PWM" {\n  material "PBT GF30" (density: 700 kg/m3)\n  color "#b08d6a"\n  mass 90 g\n  bought\n  // rough: Noctua NF-A8 5V PWM, 80 x 80 x 25 mm (wybór MSIG). Gabaryt i kolory, bez szczegółów, śruby co 71,5 mm, dmucha na plecki telefonu\n'+fr('f',-FN)+f'  sketch plan on f {{ a = rect(80 mm, 80 mm, center: [0, {FC} mm], corner: 4 mm) - circle(d: 77 mm, center: [0, {FC} mm])'+''.join(f' - circle(d: 4.4 mm, center: [{x} mm, {v} mm])' for x,v in FS)+' }\n  frame_body = extrude(plan, 25 mm)\n'+fr('r',-FN+2)+f'  sketch rotor_plan on r {{ a = spin(rect(16 mm, 25 mm, center: [0, {FC+25.5} mm], corner: 6 mm), count: 7, about: [0, {FC} mm]) + circle(d: 30 mm, center: [0, {FC} mm]) }}\n  rotor = extrude(rotor_plan, 20 mm)\n  color rotor "#6b4a35"\n')
 w('guard','part "Osłona wentylatora z tyłu" {\n  material "PETG"\n  color "#b7a78f"\n  made by print(process: "FDM")\n  // Rzadka kratka od strony wlotu, cztery śruby M4 x 35 przechodzą przez nią i przez wentylator\n'+fr('f',-FN-2.4)+f'  sketch plan on f {{ a = rect(80.4 mm, 80.4 mm, center: [0, {FC} mm], corner: 4 mm) - circle(d: 76 mm, center: [0, {FC} mm])\n    b = circle(d: 78 mm, center: [0, {FC} mm]) & (spin(rect(1.8 mm, 80 mm, center: [0, {FC} mm]), count: 6, about: [0, {FC} mm]) + '+' + '.join(f'(circle(d: {2*q+1.6:.1f} mm, center: [0, {FC} mm]) - circle(d: {2*q-1.6:.1f} mm, center: [0, {FC} mm]))' for q in (10,19.6,29.2))+') }\n  plate = extrude(plan, 2.4 mm)\n'+fr('g',-FN)+f'  sketch holes_plan on g {{ '+'\n    '.join(f'h{i} = circle(d: 4.4 mm, center: [{x} mm, {v} mm])' for i,(x,v) in enumerate(FS))+' }\n  holes = cut(holes_plan, depth: 4 mm)\n  // Stożkowe gniazda, łby śrub M4 chowają się równo z osłoną\n  heads = chamfer(edges(holes.walls, plate.start), 1.9 mm)\n'+SF['guard'])
 w('pad','''part "Wkładka do telefonu bez etui" {
   material "PETG"
@@ -468,17 +476,20 @@ w('plug',"""part "Dwa wtyki USB-C na jednej płytce" {
   board = extrude(board_plan, 1.6 mm, down: true)
   color board "#2b4fa3"
 """)
+up=[(-25.9,10.3),(-22.4,10.3),(-22.4,15.6),(-20,15.6),(-20,16.2),(-23,16.2),(-23,10.9),(-25.9,10.9)] # od płytki wtyków w górę nad stal
 w('ribbon',"""part "Taśma od wtyku do huba" {
   material """+EL+"""
   color "#e8cf7a"
   mass 3 g
   bought
-  // rough: krótka taśma koncentryczna, idzie nad stalą
-  sketch top_plan on xy(15.6 mm) { a = rect(12 mm, 54.6 mm, center: [8 mm, 4.7 mm]) }
+  // rough: krótka taśma koncentryczna, idzie za półką w górę i nad stalą
+  sketch up_plan on yz(2 mm) { a = polygon(["""+PY(up)+"""]) }
+  up = extrude(up_plan, 9.5 mm)
+  sketch top_plan on xy(15.6 mm) { a = rect(9.5 mm, 52.5 mm, center: [6.75 mm, 5.75 mm]) }
   top = extrude(top_plan, 0.6 mm)
-  sketch down_plan on xy(8.5 mm) { a = rect(12 mm, 0.6 mm, center: [8 mm, 32 mm]) }
+  sketch down_plan on xy(8.5 mm) { a = rect(9.5 mm, 0.6 mm, center: [6.75 mm, 32 mm]) }
   down = extrude(down_plan, 7.4 mm)
-  sketch end_plan on xy(8.5 mm) { a = rect(12 mm, 4 mm, center: [8 mm, 33.8 mm]) }
+  sketch end_plan on xy(8.5 mm) { a = rect(9.5 mm, 4 mm, center: [6.75 mm, 33.8 mm]) }
   end = extrude(end_plan, 0.6 mm)
 """)
 w('egpu_ribbon',"""part "Taśma od wtyku do portu eGPU" {
@@ -487,7 +498,9 @@ w('egpu_ribbon',"""part "Taśma od wtyku do portu eGPU" {
   mass 3 g
   bought
   // rough: taśma mikrokoncentryczna ok. 11 cm, idzie nad stalą i lewą stroną do wzmacniacza przy porcie eGPU
-  sketch top_plan on xy(15.6 mm) { a = polygon([[-2 mm, -22.6 mm], [-2 mm, -13.6 mm], [-38.5 mm, -13.6 mm], [-38.5 mm, 32.6 mm], [-47.5 mm, 32.6 mm], [-47.5 mm, -22.6 mm]]) }
+  sketch up_plan on yz(-11.7 mm) { a = polygon(["""+PY(up)+"""]) }
+  up = extrude(up_plan, 8.9 mm)
+  sketch top_plan on xy(15.6 mm) { a = polygon([[-2.8 mm, -20.5 mm], [-2.8 mm, -7.5 mm], [-38.5 mm, -7.5 mm], [-38.5 mm, 32.6 mm], [-47.5 mm, 32.6 mm], [-47.5 mm, -16.5 mm], [-11.7 mm, -16.5 mm], [-11.7 mm, -20.5 mm]]) }
   top = extrude(top_plan, 0.6 mm)
   sketch down_plan on xy(8.5 mm) { a = rect(9 mm, 0.6 mm, center: [-43 mm, 32.3 mm]) }
   down = extrude(down_plan, 7.4 mm)

@@ -4,12 +4,12 @@ part "Docisk wtyków USB-C" {
   color "#b7a78f"
   made by print(process: "FDM")
   // Od środka, cztery wkręty M2,5 x 10 po obu stronach wtyków. Przejmuje nacisk przy wkładaniu telefonu
-  frame f = place(origin: [7.5 mm, -32.797 mm, 16.532 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  frame f = place(origin: [7.5 mm, -32.797 mm, 12.892 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
   sketch plan on f { a = rect(54 mm, 14 mm, center: [-7 mm, 0], corner: 1 mm) - circle(d: 2.8 mm, center: [16 mm, -4.4 mm]) - circle(d: 2.8 mm, center: [16 mm, 4.4 mm]) - circle(d: 2.8 mm, center: [-30.5 mm, -4.4 mm]) - circle(d: 2.8 mm, center: [-30.5 mm, 4.4 mm]) }
   bar = extrude(plan, 4.5 mm, down: true)
-  frame m25_1 = place(origin: [23.5000 mm, -38.4706 mm, 13.8089 mm], z: [0, -0.342020, -0.939693], x: [1, 0, 0])
-  frame m25_2 = place(origin: [23.5000 mm, -30.2014 mm, 10.7991 mm], z: [0, -0.342020, -0.939693], x: [1, 0, 0])
-  frame m25_3 = place(origin: [-23.0000 mm, -38.4706 mm, 13.8089 mm], z: [0, -0.342020, -0.939693], x: [1, 0, 0])
-  frame m25_4 = place(origin: [-23.0000 mm, -30.2014 mm, 10.7991 mm], z: [0, -0.342020, -0.939693], x: [1, 0, 0])
+  frame m25_1 = place(origin: [23.5000 mm, -38.4706 mm, 10.1689 mm], z: [0, -0.342020, -0.939693], x: [1, 0, 0])
+  frame m25_2 = place(origin: [23.5000 mm, -30.2014 mm, 7.1591 mm], z: [0, -0.342020, -0.939693], x: [1, 0, 0])
+  frame m25_3 = place(origin: [-23.0000 mm, -38.4706 mm, 10.1689 mm], z: [0, -0.342020, -0.939693], x: [1, 0, 0])
+  frame m25_4 = place(origin: [-23.0000 mm, -30.2014 mm, 7.1591 mm], z: [0, -0.342020, -0.939693], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

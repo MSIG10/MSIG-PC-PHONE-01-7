@@ -4,7 +4,7 @@
 import numpy as np,os,sys,shutil,subprocess,re,math
 TD,TE=22,26; Q=20/3600; FS=.15
 rl=lambda a,n: a+12*(n+TD+1)/(TD+.6); S,C=math.sin(math.radians(20)),math.cos(math.radians(20))
-vn=lambda y,z: ((y+22)*S+(z-25)*C, -(y+22)*C+(z-25)*S)
+vn=lambda y,z: ((y+22)*S+(z-21.36)*C, -(y+22)*C+(z-21.36)*S)
 RA,RP,RF,RB,RR=(16,42,68),5,5,TD-3,TD+5
 NEW=[(-3,-.4),(85,-.4),(rl(RA[-1]+RP,-RB),-RB),(106,-RB),(112,-TD-1),(112,-RR),(28,-RR),(20,-TD-1),vn(4,17.5),vn(-24,17.5)]
 WIN=[[vn(-18.6,10),vn(-1.2,10),vn(-1.2,24),(rl(RA[0],-RB),-RB),(rl(RA[0],-.4-RF),-.4-RF),(3,-.4-RF)]]
@@ -23,7 +23,7 @@ def wbryle(f,wysrodkowany,X,V,N):
     import trimesh
     m=trimesh.load(f); P=m.vertices.copy()
     if wysrodkowany: b=m.bounds; P+=np.array([0,20,0])-np.array([b.mean(0)[0],b.mean(0)[1],b[0][2]])
-    T=np.stack([P[:,0],(P[:,1]+22)*S+(P[:,2]-25)*C,-(P[:,1]+22)*C+(P[:,2]-25)*S],1)[m.faces]; I=np.zeros((len(X),len(V),len(N)),bool)
+    T=np.stack([P[:,0],(P[:,1]+22)*S+(P[:,2]-21.36)*C,-(P[:,1]+22)*C+(P[:,2]-21.36)*S],1)[m.faces]; I=np.zeros((len(X),len(V),len(N)),bool)
     lo,hi=T[...,1:].min(1),T[...,1:].max(1); e=1.3e-4
     for j,v in enumerate(V):
         k0=(lo[:,0]<=v+e)&(hi[:,0]>=v+e); t0=T[k0]; l,h=lo[k0],hi[k0]

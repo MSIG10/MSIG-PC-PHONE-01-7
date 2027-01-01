@@ -4,7 +4,7 @@ part "Miękka podkładka termiczna 0,5 mm" {
   color "#8fa7b8"
   bought
   // rough: 71 x 48 mm, narysowana po ściśnięciu do 0,3 mm
-  frame front = place(origin: [0 mm, -21.7181 mm, 24.8974 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame front = place(origin: [0 mm, -21.7181 mm, 21.2574 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
   sketch plan on front { a = rect(71 mm, 48 mm, center: [0, 111 mm], corner: 1 mm) }
   pad = extrude(plan, 0.3 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

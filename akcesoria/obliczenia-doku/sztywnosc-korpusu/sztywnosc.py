@@ -2,8 +2,8 @@
 import gmsh,numpy as np,subprocess,math,sys,os
 S,C=math.sin(math.radians(20)),math.cos(math.radians(20))
 TU=os.path.dirname(os.path.abspath(__file__)); os.makedirs('ccx',exist_ok=True); os.chdir('ccx')   # użycie: sztywnosc.py nowy
-def pt(v,n): return np.array([0,-22+v*S-n*C,25+v*C+n*S])
-def loc(p): d=p-np.array([0,-22,25]); return d[:,1]*S+d[:,2]*C, -d[:,1]*C+d[:,2]*S   # v, n
+def pt(v,n): return np.array([0,-22+v*S-n*C,21.36+v*C+n*S])
+def loc(p): d=p-np.array([0,-22,21.36]); return d[:,1]*S+d[:,2]*C, -d[:,1]*C+d[:,2]*S   # v, n
 def go(k,h=3.):
     gmsh.initialize(); gmsh.option.setNumber('General.Terminal',0); gmsh.model.occ.importShapes(os.path.join(TU,k+'.step')); gmsh.model.occ.synchronize()
     gmsh.option.setNumber('Mesh.MeshSizeMax',h); gmsh.option.setNumber('Mesh.MeshSizeMin',1.); gmsh.option.setNumber('Mesh.ElementOrder',2); gmsh.option.setNumber('Mesh.HighOrderOptimize',0); gmsh.option.setNumber('Mesh.SecondOrderLinear',1)

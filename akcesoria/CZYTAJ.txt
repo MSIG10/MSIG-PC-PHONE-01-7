@@ -1,11 +1,11 @@
-Akcesoria do telefonu-PC, wersja próbna do wydruku (1.01.2027, lżejszy dok z portem eGPU)
+Akcesoria do telefonu-PC, wersja próbna do wydruku (1.01.2027, telefon we wgłębieniu doku)
 
 etui.stl               etui z osłoniętym dołem, 83,2 x 171,2 x 16,6 mm
                        (83,8 mm na przyciskach głośności)
 korpus-podstawki.stl   podstawka do ładowania bezprzewodowego, 100 x 142 x 91 mm
 zaslepka-gniazda.stl   zaślepka nad płytką USB-C w podstawce
 wkladka-podstawki.stl  wkładka na haczyki, tylko do telefonu BEZ etui
-korpus-doku.stl        dok do monitora, 124 x 132 x 157 mm
+korpus-doku.stl        dok do monitora, 124 x 132 x 153 mm
 dno-doku.stl           dno doku, 4 śruby M3
 kratka-wentylatora.stl osłona wentylatora z tyłu doku, 80 x 80 mm
 docisk-wtyczki.stl     trzyma płytkę z dwoma wtykami USB-C od środka, 54 x 14 x 4,5 mm
@@ -44,6 +44,12 @@ wyraźnie gorsze, zamów wersję z otworem 7 mm, środek 8 mm od górnej krawęd
 M3, 3,4 pod M4, 1,6 pod M2, 2,1 pod M2,5). Dokręcaj lekko, do oporu łba.
 
 CO SIĘ ZMIENIŁO
+Wgłębienie w doku (1.01.2027, siódma zmiana tego dnia): telefon stoi 3,6 mm
+niżej, we wgłębieniu. Przednia krawędź dna jest równa z wierzchem skrzynki,
+tylna leży 5,8 mm niżej. Radiator, podpórki i wentylator są niżej o tyle samo,
+a skrzynka się nie zmieniła. Nowy jest tylko plik korpus-doku.stl. Dno, osłona,
+docisk, radiator i wkładka pasują z poprzedniej zmiany. Taśmy od wtyków idą teraz w górę przez dwa wycięcia za półką
+i dalej nad stalą. Gniazdo eGPU ma podpis USB4 / eGPU.
 Śruby w doku (1.01.2027, szósta zmiana tego dnia): kratka-wentylatora.stl ma
 stożkowe gniazda, więc łby śrub M4 chowają się równo z osłoną. W dno-doku.stl
 płytkę portów trzymają 4 wkręty M2,5 x 5 i 2 kołki, a nie same kołki.
@@ -96,7 +102,8 @@ Napisy z przodu doku i podstawki są mniejsze, 3 mm, w lewym dolnym rogu, tak
 jak logo na telewizorach MSIG PC-TV. Dlatego zmienił się też
 korpus-podstawki.stl. Poprzednie pliki są w historii zmian.
 Podstawka i dok (30.12.2026): telefon stoi niżej. W podstawce
-12 mm nad stołem (było 28 mm), w doku 28 mm (było 69 mm). Wentylator doku
+12 mm nad stołem (było 28 mm), w doku 28 mm (było 69 mm, a od
+1.01.2027 jest 24 mm). Wentylator doku
 jest teraz z tyłu, między portami USB a procesorem, i dmucha też na
 elektronikę portów. Wszystkie starsze pliki podstawki i doku nie pasują.
 Bez zmian: radiator, etui i szkło.
@@ -122,16 +129,30 @@ Etui: pierścień magnesów Qi2 46-54 mm, grubość 0,5 mm, wklejany od środka.
 Biegunowość magnesów sprawdź na ładowarce przed wklejeniem.
 Podstawka: ładowarka Qi2, mała płytka z gniazdem USB-C, stal 80 x 78 x 8 mm,
 4 gumowe nóżki.
-Dok: wentylator 80 x 80 x 25 mm na 5 V z regulacją obrotów (np. Noctua NF-A8
-5V PWM), 4 śruby M4 x 35 przez osłonę i wentylator w korpus, płytka portów,
+Dok: wentylator Noctua NF-A8 5V PWM (80 x 80 x 25 mm, wybór MSIG; wersja na
+12 V nie pasuje do płytki), 4 śruby M4 x 35 przez osłonę i wentylator w korpus, płytka portów,
 stalowy płaskownik 50 x 12 x 110 mm (ok. 520 g), 4 gumowe nóżki o średnicy
 10 mm, 4 śruby M3 do dna.
 Wtyki USB-C: dwa co 15 mm na jednej płytce 54 x 14 mm. Od prawego idzie taśma
 do huba na płytce portów, od lewego taśma mikrokoncentryczna ok. 11 cm do
-wzmacniacza sygnału klasy Intel JHL8040R na tej samej płytce. Docisk
+układu odnawiającego sygnał klasy Intel JHL9040R na tej samej płytce. Docisk
 trzymają 4 wkręty M2,5 x 10. Płytki portów jeszcze nie zaprojektowano.
 Do samej próby pasowania wystarczą dwa puste wtyki przyklejone do płytki.
-Port eGPU nie zasila karty i nie przyjmuje prądu.
+
+PORT USB4 / eGPU
+To drugi port USB-C telefonu wyprowadzony na tył doku. Jest pomyślany do:
+- zwykłych urządzeń USB-C: pendrive, dysk, hub (USB 3 do 10 Gb/s),
+- urządzeń USB4, do 40 Gb/s,
+- monitora z wejściem USB-C (DisplayPort przez USB-C),
+- skrzynki eGPU.
+Naraz działa jedno z nich, chyba że podłączysz stację lub hub USB4.
+Port ma dawać 5 V do 3 A z zasilania doku. Nie zasila karty graficznej i nie
+ładuje telefonu, do tego jest DC IN. Nie ładuje też laptopa.
+Płytka potrzebuje do tego trzech rzeczy: układu odnawiającego sygnał, małego
+sterownika USB-C, który mówi mu, co podłączono, oraz klucza 5 V, który nie
+wpuszcza prądu z powrotem. Linie CC, SBU i USB 2.0 idą prosto do telefonu.
+To założenia z kart producentów, toru nikt jeszcze nie sprawdził.
+
 Radiator: frezowany z pliku STEP albo gotowy do 68 x 50 x 15 mm przyklejony
 klejem termicznym do płytki aluminiowej 80,8 x 50 x 2,5 mm. Do tego 4 wkręty
 M2 x 6 z łbem stożkowym i podkładka termiczna 71 x 48 x 0,5 mm na wierzch.

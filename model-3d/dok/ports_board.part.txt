@@ -4,7 +4,7 @@ part "Płytka portów (jedna na wszystkie gniazda)" {
   color "#2b4fa3"
   mass 57 g
   bought
-  // rough: jedna płytka na zamówienie: hub USB 3.2 z HDMI, danymi, Ethernetem, dźwiękiem i przepustem zasilania, a osobno na tej samej płytce port eGPU ze wzmacniaczem sygnału klasy Intel JHL8040R, który nie zasila karty i nie przyjmuje prądu. Układy do dobrania, gabaryty założone. Gniazda w skali 1:1
+  // rough: jedna płytka na zamówienie: hub USB 3.2 z HDMI, danymi, Ethernetem, dźwiękiem i przepustem zasilania, a osobno na tej samej płytce port USB4 / eGPU, czyli drugi port telefonu przedłużony 1:1 (cztery pary szybkie, SBU, CC, USB 2.0). Układ odnawiający klasy Intel JHL9040R przepuszcza USB4, USB 3 i DisplayPort, a mały sterownik USB-C słucha linii CC i mówi mu, co podłączono. 5 V do 3 A daje dok przez klucz, który nie wpuszcza prądu z powrotem. Układy do dobrania, gabaryty założone. Gniazda w skali 1:1
   sketch board_plan on xy(5 mm) { a = polygon([[-48.7 mm, 32 mm], [58.4 mm, 32 mm], [58.4 mm, 55.6 mm], [48.4 mm, 55.6 mm], [48.4 mm, 82.6 mm], [-48.7 mm, 82.6 mm]]) - circle(d: 2.8 mm, center: [-43 mm, 44 mm]) - circle(d: 2.8 mm, center: [-43 mm, 70 mm]) - circle(d: 2.8 mm, center: [42.5 mm, 37 mm]) - circle(d: 2.8 mm, center: [42.5 mm, 52.4 mm]) - circle(d: 2.8 mm, center: [24 mm, 64 mm]) - circle(d: 2.8 mm, center: [-8 mm, 36 mm]) }
   board = extrude(board_plan, 1.6 mm)
   sketch chip1_plan on xy(6.6 mm) { a = rect(12.00 mm, 12.00 mm, center: [-6.00 mm, 54.00 mm]) }
@@ -25,6 +25,9 @@ part "Płytka portów (jedna na wszystkie gniazda)" {
   sketch retimer_plan on xy(6.6 mm) { a = rect(6.00 mm, 6.00 mm, center: [-43.00 mm, 59.00 mm]) }
   retimer = extrude(retimer_plan, 0.9 mm)
   color retimer "#1d2226"
+  sketch port_ctrl_plan on xy(6.6 mm) { a = rect(3.50 mm, 3.50 mm, center: [-37.05 mm, 58.75 mm]) }
+  port_ctrl = extrude(port_ctrl_plan, 0.8 mm)
+  color port_ctrl "#1d2226"
   sketch egpu_socket_plan on xy(6.6 mm) { a = rect(9.20 mm, 4.00 mm, center: [-43.00 mm, 35.60 mm]) }
   egpu_socket = extrude(egpu_socket_plan, 1.8 mm)
   color egpu_socket "#e8cf7a"

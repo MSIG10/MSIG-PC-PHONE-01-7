@@ -29,3 +29,8 @@ tunel przy podpórkach 1487 do 1596 (bez podpórek 1606)
 przy belce            1396, najwęższe miejsce przed radiatorem (87% tunelu)
 między żeberkami      ok. 1270
 wylot                 1752 do 1862
+
+Telefon we wgłębieniu, 3,64 mm niżej (1.01.2027)
+Symulacja na gotowej bryle: 15,9 Pa przy 20 m3/h (wcześniej 16,1), ciepło odebrane 0,1401 + 0,0179 (wcześniej 0,1409 + 0,0180)
+Wolny przekrój za kratką 3790 mm2, najwęziej 1396 mm2 (bez zmian)
+Jedna podpórka, zapas do 15 MPa: 15 N w dolne okno 2,8; w górne okno 3,4; u góry 3,0; 5 N z boku w okno 1,4; 10 N z boku u góry 2,9

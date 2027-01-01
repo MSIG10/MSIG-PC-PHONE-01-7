@@ -1,14 +1,14 @@
 partdown 3
-part "Wentylator 80 x 80 x 25 mm" {
+part "Wentylator Noctua NF-A8 5V PWM" {
   material "PBT GF30" (density: 700 kg/m3)
   color "#b08d6a"
   mass 90 g
   bought
-  // rough: gabaryt Noctua NF-A8 5V PWM, śruby co 71,5 mm, dmucha na plecki telefonu
-  frame f = place(origin: [0 mm, 28.7434 mm, 6.5309 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  // rough: Noctua NF-A8 5V PWM, 80 x 80 x 25 mm (wybór MSIG). Gabaryt i kolory, bez szczegółów, śruby co 71,5 mm, dmucha na plecki telefonu
+  frame f = place(origin: [0 mm, 28.7434 mm, 2.8909 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
   sketch plan on f { a = rect(80 mm, 80 mm, center: [0, 68.0 mm], corner: 4 mm) - circle(d: 77 mm, center: [0, 68.0 mm]) - circle(d: 4.4 mm, center: [-35.75 mm, 32.25 mm]) - circle(d: 4.4 mm, center: [-35.75 mm, 103.75 mm]) - circle(d: 4.4 mm, center: [35.75 mm, 32.25 mm]) - circle(d: 4.4 mm, center: [35.75 mm, 103.75 mm]) }
   frame_body = extrude(plan, 25 mm)
-  frame r = place(origin: [0 mm, 26.8640 mm, 7.2150 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame r = place(origin: [0 mm, 26.8640 mm, 3.5750 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
   sketch rotor_plan on r { a = spin(rect(16 mm, 25 mm, center: [0, 93.5 mm], corner: 6 mm), count: 7, about: [0, 68.0 mm]) + circle(d: 30 mm, center: [0, 68.0 mm]) }
   rotor = extrude(rotor_plan, 20 mm)
   color rotor "#6b4a35"

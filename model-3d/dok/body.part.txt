@@ -9,17 +9,15 @@ part "Korpus doku" {
   box = extrude(box_plan, 24 mm)
   box_soft = fillet(edges(box.top, box.sides), 3 mm)
   // Oparcie z tunelem powietrza i miejscem na wentylator z tyłu. Nad wentylatorem zostaje tylko cienki komin
-  sketch tower_plan on yz(-43.5 mm) { a = polygon([[-22.958 mm, 22.369 mm], [25.883 mm, 156.557 mm], [52.758 mm, 146.775 mm], [40.157 mm, 120.926 mm], [69.194 mm, 110.358 mm], [39.472 mm, 28.698 mm], [44.472 mm, 23.7 mm], [44.472 mm, 21 mm], [-22.958 mm, 21 mm]], corner: [0 mm, 0 mm, 1 mm, 8 mm, 3 mm, 0 mm, 0 mm, 0 mm, 0 mm]) }
+  sketch tower_plan on yz(-43.5 mm) { a = polygon([[-22.958 mm, 18.729 mm], [25.883 mm, 152.917 mm], [52.758 mm, 143.135 mm], [40.157 mm, 117.286 mm], [69.194 mm, 106.718 mm], [39.985 mm, 26.468 mm], [44.985 mm, 23.7 mm], [44.985 mm, 21 mm], [-22.958 mm, 15 mm]], corner: [0 mm, 0 mm, 1 mm, 8 mm, 3 mm, 0 mm, 0 mm, 0 mm, 0 mm]) }
   tower = extrude(tower_plan, 87 mm)
-  // Półka podpiera całą dolną ściankę etui
-  sketch shelf_plan on yz(-44 mm) { a = polygon([[-21.454 mm, 21.822 mm], [-37.429 mm, 27.636 mm], [-40.429 mm, 21 mm], [-21.454 mm, 21 mm]]) }
-  shelf = extrude(shelf_plan, 88 mm)
-  frame shelf_top = place(origin: [0 mm, -29.77 mm, 24.849 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
-  sketch clear_plan on yz(45 mm) { a = polygon([[-22.958 mm, 22.369 mm], [-37.993 mm, 27.841 mm], [-26.774 mm, 58.663 mm], [-11.739 mm, 53.191 mm]]) }
-  clear = cut(clear_plan, depth: 90 mm)
-  sketch sound_plan on shelf_top { a = rect(14.4 mm, 14 mm, center: [22.8 mm, -5 mm], corner: 1 mm)
-    b = rect(6.5 mm, 14 mm, center: [-16.7 mm, -5 mm], corner: 1 mm) }
-  sound = cut(sound_plan, depth: 3 mm)
+  // Wgłębienie na telefon. Dno podpiera całą dolną ściankę etui, z przodu jest równe z wierzchem skrzynki, z tyłu 5,8 mm niżej
+  frame shelf_top = place(origin: [0 mm, -29.77 mm, 21.209 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  sketch clear_plan on yz(43.2 mm) { a = polygon([[-22.958 mm, 18.729 mm], [-37.993 mm, 24.201 mm], [-26.774 mm, 55.023 mm], [-11.739 mm, 49.551 mm]]) }
+  clear = cut(clear_plan, depth: 86.4 mm)
+  sketch sound_plan on shelf_top { a = rect(14.4 mm, 12.75 mm, center: [22.8 mm, -4.375 mm], corner: 1 mm)
+    b = rect(6.5 mm, 12.75 mm, center: [-16.7 mm, -4.375 mm], corner: 1 mm) }
+  sound = cut(sound_plan, depth: 2.2 mm)
   // Otwory na kołki wkładki do telefonu bez etui
   sketch pin_plan on shelf_top { a = circle(d: 4.4 mm, center: [-34 mm, 0])
     b = circle(d: 4.4 mm, center: [34 mm, 0]) }
@@ -29,21 +27,28 @@ part "Korpus doku" {
   cavity = cut(cavity_plan, depth: 21 mm)
   sketch cavity_front_plan on xy(16.5 mm) { a = rect(118 mm, 126 mm, center: [0, 20 mm], corner: 11 mm) & rect(130 mm, 40 mm, center: [0, -40 mm]) }
   cavity_front = cut(cavity_front_plan, depth: 16.5 mm)
+  // Półka pod wgłębieniem ma 7,2 mm, w niej trzymają wkręty docisku wtyków. Dwa wycięcia z tyłu przepuszczają taśmy nad stal
+  sketch keel_plan on yz(-44 mm) { a = polygon([[-38.2 mm, 16.615 mm], [-21.8 mm, 10.645 mm], [-21.8 mm, 17.5 mm], [-38.2 mm, 17.5 mm]]) }
+  keel = extrude(keel_plan, 88 mm)
+  sketch tape_plan on yz(11.9 mm) { a = rect(3.9 mm, 7.4 mm, center: [-22.85 mm, 12.7 mm]) }
+  tape = cut(tape_plan, depth: 10.3 mm)
+  sketch tape_l_plan on yz(-2.4 mm) { a = rect(3.9 mm, 7.4 mm, center: [-22.85 mm, 12.7 mm]) }
+  tape_l = cut(tape_l_plan, depth: 9.7 mm)
   // Tunel: w górę przez radiator do wylotu, w dół do skrzynki z elektroniką
-  sketch duct_plan on yz(36.5 mm) { a = polygon([[28.363 mm, 166.296 mm], [-23.829 mm, 22.899 mm], [-21.386 mm, 22.01 mm], [-21.386 mm, 16 mm], [1.409 mm, 16 mm], [1.409 mm, 24.993 mm], [35.269 mm, 118.023 mm], [54.299 mm, 156.856 mm]]) }
+  sketch duct_plan on yz(36.5 mm) { a = polygon([[28.363 mm, 162.656 mm], [-23.829 mm, 19.259 mm], [-21.386 mm, 18.37 mm], [-21.386 mm, 16 mm], [1.409 mm, 16 mm], [1.409 mm, 21.353 mm], [35.269 mm, 114.383 mm], [54.299 mm, 153.216 mm]]) }
   air_duct = cut(duct_plan, depth: 73 mm)
   // Żebro pod wierzchem skrzynki, pod tylną stopą tunelu: tam naprężenia są największe
   sketch foot_plan on xy(17 mm) { a = rect(100 mm, 8 mm, center: [0, 40.5 mm]) }
   foot_rib = extrude(foot_plan, 4.5 mm)
   // Pod wentylatorem jest pusto: dwie komory otwarte do skrzynki, żebro 3 mm pośrodku
-  sketch under_plan on yz(40.5 mm) { a = polygon([[4.409 mm, 20 mm], [4.409 mm, 24.463 mm], [9.906 mm, 39.566 mm], [36.687 mm, 29.818 mm], [36.472 mm, 29.018 mm], [36.472 mm, 20 mm]]) }
+  sketch under_plan on yz(40.5 mm) { a = polygon([[4.409 mm, 20 mm], [4.409 mm, 20.823 mm], [9.906 mm, 35.926 mm], [36.687 mm, 26.178 mm], [36.985 mm, 25.378 mm], [36.985 mm, 20 mm]]) }
   under_right = cut(under_plan, depth: 39 mm)
-  sketch under_l_plan on yz(-1.5 mm) { a = polygon([[4.409 mm, 20 mm], [4.409 mm, 24.463 mm], [9.906 mm, 39.566 mm], [36.687 mm, 29.818 mm], [36.472 mm, 29.018 mm], [36.472 mm, 20 mm]]) }
+  sketch under_l_plan on yz(-1.5 mm) { a = polygon([[4.409 mm, 20 mm], [4.409 mm, 20.823 mm], [9.906 mm, 35.926 mm], [36.687 mm, 26.178 mm], [36.985 mm, 25.378 mm], [36.985 mm, 20 mm]]) }
   under_left = cut(under_l_plan, depth: 39 mm)
-  frame fan_front = place(origin: [0 mm, -1.3268 mm, 17.4756 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
-  frame fan_open = place(origin: [0 mm, -5.0855 mm, 18.8436 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
-  frame fan_seat = place(origin: [0 mm, 5.2511 mm, 15.0814 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
-  frame fan_deep = place(origin: [0 mm, -3.2061 mm, 18.1596 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame fan_front = place(origin: [0 mm, -1.3268 mm, 13.8356 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame fan_open = place(origin: [0 mm, -5.0855 mm, 15.2036 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame fan_seat = place(origin: [0 mm, 5.2511 mm, 11.4414 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame fan_deep = place(origin: [0 mm, -3.2061 mm, 14.5196 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
   // Gniazdo wentylatora od tyłu, cztery śruby M4 trzymają go razem z osłoną
   sketch fan_plan on fan_seat { a = rect(80.8 mm, 80.8 mm, center: [0, 68.0 mm], corner: 4 mm) }
   fan_pocket = cut(fan_plan, depth: 40 mm)
@@ -56,11 +61,11 @@ part "Korpus doku" {
   grid = extrude(grid_plan, 2 mm, down: true)
   // Dwie podpórki: telefon odłożony krzywo nie wpada do tunelu. Stoją na skrzynce i trzymają się obu brzegów otworu wentylatora,
   // a u góry łączy je belka od ścianki do ścianki. Powietrze przechodzi przez okna i po obu stronach
-  sketch support_right_plan on yz(12.20 mm) { a = polygon([[4 mm, 17.5 mm], [-24 mm, 17.5 mm], [-24 mm, 22.3 mm], [-22.445 mm, 22.608 mm], [7.448 mm, 104.737 mm], [21.548 mm, 89.095 mm], [32.108 mm, 118.109 mm], [37.919 mm, 122.379 mm], [41.678 mm, 121.011 mm], [12.948 mm, 42.077 mm], [6.453 mm, 35.927 mm], [4 mm, 24 mm]]) - polygon([[-6.547 mm, 51.668 mm], [0.635 mm, 71.402 mm], [10.945 mm, 59.965 mm], [3.763 mm, 40.231 mm]], corner: 2 mm) - polygon([[2.346 mm, 76.1 mm], [9.528 mm, 95.834 mm], [19.838 mm, 84.397 mm], [12.656 mm, 64.663 mm]], corner: 2 mm) - polygon([[-18.6 mm, 10 mm], [-1.2 mm, 10 mm], [-1.2 mm, 24 mm], [2.053 mm, 35.533 mm], [-8.257 mm, 46.97 mm], [-15.9 mm, 25.972 mm]]) }
+  sketch support_right_plan on yz(12.20 mm) { a = polygon([[4 mm, 17.5 mm], [-10 mm, 17.5 mm], [-10 mm, 15.5 mm], [-24 mm, 15.5 mm], [-24 mm, 18.6 mm], [-22.445 mm, 18.968 mm], [7.448 mm, 101.097 mm], [21.548 mm, 85.455 mm], [32.108 mm, 114.469 mm], [37.919 mm, 118.739 mm], [41.678 mm, 117.371 mm], [12.948 mm, 38.437 mm], [6.453 mm, 32.287 mm], [4 mm, 24 mm]]) - polygon([[-6.547 mm, 48.028 mm], [0.635 mm, 67.762 mm], [10.945 mm, 56.325 mm], [3.763 mm, 36.591 mm]], corner: 2 mm) - polygon([[2.346 mm, 72.46 mm], [9.528 mm, 92.194 mm], [19.838 mm, 80.757 mm], [12.656 mm, 61.023 mm]], corner: 2 mm) - polygon([[-18.6 mm, 10 mm], [-1.2 mm, 10 mm], [-1.2 mm, 24 mm], [2.053 mm, 31.893 mm], [-8.257 mm, 43.33 mm], [-15.9 mm, 22.332 mm]]) }
   support_right = extrude(support_right_plan, 3.2 mm)
-  sketch support_left_plan on yz(-15.40 mm) { a = polygon([[4 mm, 17.5 mm], [-24 mm, 17.5 mm], [-24 mm, 22.3 mm], [-22.445 mm, 22.608 mm], [7.448 mm, 104.737 mm], [21.548 mm, 89.095 mm], [32.108 mm, 118.109 mm], [37.919 mm, 122.379 mm], [41.678 mm, 121.011 mm], [12.948 mm, 42.077 mm], [6.453 mm, 35.927 mm], [4 mm, 24 mm]]) - polygon([[-6.547 mm, 51.668 mm], [0.635 mm, 71.402 mm], [10.945 mm, 59.965 mm], [3.763 mm, 40.231 mm]], corner: 2 mm) - polygon([[2.346 mm, 76.1 mm], [9.528 mm, 95.834 mm], [19.838 mm, 84.397 mm], [12.656 mm, 64.663 mm]], corner: 2 mm) - polygon([[-18.6 mm, 10 mm], [-1.2 mm, 10 mm], [-1.2 mm, 24 mm], [2.053 mm, 35.533 mm], [-8.257 mm, 46.97 mm], [-15.9 mm, 25.972 mm]]) }
+  sketch support_left_plan on yz(-15.40 mm) { a = polygon([[4 mm, 17.5 mm], [-10 mm, 17.5 mm], [-10 mm, 15.5 mm], [-24 mm, 15.5 mm], [-24 mm, 18.6 mm], [-22.445 mm, 18.968 mm], [7.448 mm, 101.097 mm], [21.548 mm, 85.455 mm], [32.108 mm, 114.469 mm], [37.919 mm, 118.739 mm], [41.678 mm, 117.371 mm], [12.948 mm, 38.437 mm], [6.453 mm, 32.287 mm], [4 mm, 24 mm]]) - polygon([[-6.547 mm, 48.028 mm], [0.635 mm, 67.762 mm], [10.945 mm, 56.325 mm], [3.763 mm, 36.591 mm]], corner: 2 mm) - polygon([[2.346 mm, 72.46 mm], [9.528 mm, 92.194 mm], [19.838 mm, 80.757 mm], [12.656 mm, 61.023 mm]], corner: 2 mm) - polygon([[-18.6 mm, 10 mm], [-1.2 mm, 10 mm], [-1.2 mm, 24 mm], [2.053 mm, 31.893 mm], [-8.257 mm, 43.33 mm], [-15.9 mm, 22.332 mm]]) }
   support_left = extrude(support_left_plan, 3.2 mm)
-  sketch support_bar_plan on yz(-37 mm) { a = polygon([[5.857 mm, 99.782 mm], [7.636 mm, 104.669 mm], [9.891 mm, 103.848 mm], [8.933 mm, 101.217 mm]]) }
+  sketch support_bar_plan on yz(-37 mm) { a = polygon([[5.857 mm, 96.142 mm], [7.636 mm, 101.029 mm], [9.891 mm, 100.208 mm], [8.933 mm, 97.577 mm]]) }
   support_bar = extrude(support_bar_plan, 74 mm)
   sketch fan_taps_plan on fan_deep { t0 = circle(d: 3.4 mm, center: [-35.75 mm, 32.25 mm])
     t1 = circle(d: 3.4 mm, center: [-35.75 mm, 103.75 mm])
@@ -71,19 +76,19 @@ part "Korpus doku" {
   sketch lead_plan on xy(40 mm) { a = rect(8 mm, 6 mm, center: [30 mm, 29.61 mm], corner: 1 mm) }
   lead = cut(lead_plan, depth: 22 mm)
   // Gniazdo radiatora za procesorem, 4 wkręty M2
-  frame rest = place(origin: [0 mm, -22.0000 mm, 25.0000 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame rest = place(origin: [0 mm, -22.0000 mm, 21.3600 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
   sketch sink_plan on rest { a = rect(81.4 mm, 50.6 mm, center: [0, 111 mm], corner: 1 mm) }
   sink_seat = cut(sink_plan, depth: 2.8 mm)
-  frame sink_floor = place(origin: [0 mm, -19.3689 mm, 24.0423 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
+  frame sink_floor = place(origin: [0 mm, -19.3689 mm, 20.4023 mm], z: [0, -0.939693, 0.342020], x: [1, 0, 0])
   sketch sink_taps_plan on sink_floor { t0 = circle(d: 1.6 mm, center: [-38.2 mm, 92 mm])
     t1 = circle(d: 1.6 mm, center: [-38.2 mm, 130 mm])
     t2 = circle(d: 1.6 mm, center: [38.2 mm, 92 mm])
     t3 = circle(d: 1.6 mm, center: [38.2 mm, 130 mm]) }
   sink_taps = cut(sink_taps_plan, depth: 6 mm)
   // Dwa wtyki USB-C przechodzą przez półkę: jeden do portów i zasilania, drugi do portu eGPU z tyłu
-  frame plug_frame = place(origin: [7.5 mm, -28.813 mm, 27.48 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
-  frame plug_seat = place(origin: [7.5 mm, -32.233 mm, 18.083 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
-  frame plug_deep = place(origin: [7.5 mm, -30.694 mm, 22.311 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  frame plug_frame = place(origin: [7.5 mm, -28.813 mm, 23.84 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  frame plug_seat = place(origin: [7.5 mm, -32.233 mm, 14.443 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  frame plug_deep = place(origin: [7.5 mm, -30.796 mm, 18.389 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
   sketch plug_plan on plug_frame { a = rect(13 mm, 8.2 mm, corner: 2 mm)
     b = rect(13 mm, 8.2 mm, center: [-15 mm, 0], corner: 2 mm) }
   plug_hole = cut(plug_plan, depth: 30 mm)
@@ -111,12 +116,13 @@ part "Korpus doku" {
   split_back = cut(split_back_plan, depth: 12 mm)
   sketch split_side_plan on xy(9 mm) { a = rect(6 mm, 26 mm, center: [61 mm, 45 mm]) }
   split_side = cut(split_side_plan, depth: 12 mm)
-  // Podpisy złączy na tylnej ściance, nad gniazdami. Gniazdo LAN jest za wysokie na podpis i widać, czym jest
-  sketch names_plan on box.back { a = text("eGPU", height: 2.6 mm, font: bold, at: [44 mm, 14.9 mm], align: center)
-    b = text("DC IN", height: 2.6 mm, font: bold, at: [30 mm, 14.9 mm], align: center)
-    c = text("HDMI", height: 2.6 mm, font: bold, at: [12 mm, 14.9 mm], align: center)
-    d = text("USB-C", height: 2.6 mm, font: bold, at: [-6 mm, 14.9 mm], align: center)
-    e = text("USB-A", height: 2.6 mm, font: bold, at: [-22 mm, 14.9 mm], align: center) }
+  // Podpisy złączy na tylnej ściance, nad gniazdami. USB4 / eGPU to drugi port telefonu: zwykłe USB-C, USB4, monitor albo skrzynka eGPU. Gniazdo LAN jest za wysokie na podpis i widać, czym jest
+  sketch names_plan on box.back { a = text("eGPU", height: 2.6 mm, font: bold, at: [44 mm, 14.1 mm], align: center)
+    a2 = text("USB4", height: 2.6 mm, font: bold, at: [44 mm, 17.4 mm], align: center)
+    b = text("DC IN", height: 2.6 mm, font: bold, at: [30 mm, 14.1 mm], align: center)
+    c = text("HDMI", height: 2.6 mm, font: bold, at: [12 mm, 14.1 mm], align: center)
+    d = text("USB-C", height: 2.6 mm, font: bold, at: [-6 mm, 14.1 mm], align: center)
+    e = text("USB-A", height: 2.6 mm, font: bold, at: [-22 mm, 14.1 mm], align: center) }
   names = cut(names_plan, depth: 0.4 mm)
   color names.floor "#5b5346"
   // Szczeliny po bokach i z tyłu: powietrze z tunelu przechodzi nad płytką portów i tędy wychodzi
@@ -144,6 +150,6 @@ part "Korpus doku" {
   front_name = cut(front_name_plan, depth: 0.4 mm)
   color front_name.floor "#22292d"
   // Miejsce telefonu w etui, plecki etui leżą na oparciu
-  frame seat = place(origin: [0 mm, -28.813 mm, 27.48 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  frame seat = place(origin: [0 mm, -28.813 mm, 23.84 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -40,6 +40,7 @@ Fedora 45 for regular PCs packages three versions of KDE Plasma, so you can matc
 | TV | Plasma Bigscreen, large tiles for a remote or gamepad | [package](https://packages.fedoraproject.org/pkgs/plasma-bigscreen/plasma-bigscreen/) added to Fedora, [no separate image](https://plasma-bigscreen.org/get/) |
 
 - **The phone does not switch modes by itself.** To move between Mobile and Desktop you [log out and back in](https://discuss.kde.org/t/convergence-like-features-in-plasma-mobile-desktop/44526). A [separate menu icon](https://github.com/KDE/plasma-bigscreen/blob/Plasma/6.8/bin/plasma-bigscreen-swap-session.desktop.cmake) switches from Desktop to Bigscreen and back.
+- **Phone without the bottom bar.** The Plasma Mobile settings let you [turn off the button bar](https://github.com/KDE/plasma-mobile/blob/Plasma/6.8/kcms/navigation/ui/main.qml) and use gestures only.
 - **One mode at a time.** We found no confirmation that Plasma Mobile on the phone and Plasma Desktop on a monitor can run at the same time.
 
 ## Gamepad
@@ -81,8 +82,9 @@ Both are shown in the first picture. The phone sits low in them so it is harder 
 > **Have an older dock body file?** Until about 2:00 UTC on 1 January 2027, `korpus-doku.stl` had a fault: a thin membrane covered the fan opening. Download the new body together with the new base (`dno-doku.stl`), because they only fit each other.
 
 - **Qi2 charging stand:** the front has one height and the phone stands in a recess, 12 mm above the desk. The back of the support is parallel to the phone, and the cable runs inside it. At this height you cannot plug a cable in from below.
-- **Monitor dock:** the bottom of the phone is 28 mm above the desk. It has HDMI, two USB-C and one USB-A data ports, Ethernet, a 3.5 mm jack, a USB-C power input and a separate eGPU port.
-- **Cooling in the dock:** an 80 mm fan at the back cools the processor area through a heatsink and sends some air to the port electronics.
+- **Monitor dock:** the phone stands in a recess, about 24 mm above the desk, with nothing sticking out below it. The dock has HDMI, two USB-C and one USB-A data ports, Ethernet, a 3.5 mm jack, a USB-C power input and a USB4 / eGPU port.
+- **USB4 / eGPU port:** this is the second port of the phone, brought out to the back of the dock. It is meant for regular USB-C, a USB4 device, a USB-C monitor or the eGPU box, one at a time. It gives 5 V to small devices but does not charge the phone or a laptop. These are design assumptions that nobody has tested yet.
+- **Cooling in the dock:** a Noctua NF-A8 5V PWM fan (80 mm) at the back cools the processor area through a heatsink and sends some air to the port electronics.
 - **Supports in the dock:** two supports keep the phone from falling inside. They have windows, so air still passes through.
 - **Assembling the dock:** 20 hex socket screws, shown in a [separate drawing](obrazy/srubki-doku.png) with Polish captions. Undo 4 of them and the base comes out with all the electronics.
 

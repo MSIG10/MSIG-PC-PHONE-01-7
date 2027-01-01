@@ -40,6 +40,7 @@ Fedora 45 dla zwykłych komputerów PC ma w pakietach trzy wersje KDE Plasma. Mo
 | Telewizor | Plasma Bigscreen, duże kafelki i obsługa pilotem lub padem | [pakiet](https://packages.fedoraproject.org/pkgs/plasma-bigscreen/plasma-bigscreen/) doinstalowany do Fedory, [bez osobnego obrazu](https://plasma-bigscreen.org/get/) |
 
 - **Telefon nie przełącza trybu sam.** Między Mobile i Desktop trzeba się [wylogować i zalogować ponownie](https://discuss.kde.org/t/convergence-like-features-in-plasma-mobile-desktop/44526). Z Desktop do Bigscreen i z powrotem przełącza [osobna ikona w menu](https://github.com/KDE/plasma-bigscreen/blob/Plasma/6.8/bin/plasma-bigscreen-swap-session.desktop.cmake).
+- **Telefon bez dolnej belki.** W ustawieniach Plasma Mobile [można wyłączyć belkę z przyciskami](https://github.com/KDE/plasma-mobile/blob/Plasma/6.8/kcms/navigation/ui/main.qml) i używać samych gestów.
 - **Jeden tryb naraz.** Nie znaleźliśmy potwierdzenia, że Plasma Mobile na telefonie i Plasma Desktop na monitorze mogą działać jednocześnie.
 
 ## Gamepad
@@ -81,8 +82,9 @@ Obie podstawki widać na pierwszym obrazie. Telefon stoi w nich nisko, żeby tru
 > **Masz starszy plik korpusu doku?** Do 1 stycznia 2027, ok. 2:00 UTC, `korpus-doku.stl` miał błąd: cienka błona zasłaniała otwór wentylatora. Pobierz nowy korpus razem z nowym dnem, bo pasują tylko do siebie.
 
 - **Ładowarka Qi2:** przód ma jedną wysokość, a telefon stoi we wgłębieniu, 12 mm nad stołem. Tył oparcia jest równoległy do telefonu, a przewód idzie w środku. Na tej wysokości nie podłączysz kabla od dołu.
-- **Dok do monitora:** dół telefonu jest 28 mm nad stołem. Ma HDMI, dwa USB-C i jedno USB-A na dane, Ethernet, jack 3,5 mm, wejście zasilania USB-C i osobny port eGPU.
-- **Chłodzenie w doku:** wentylator 80 mm z tyłu chłodzi okolicę procesora przez radiator, a część powietrza kieruje na elektronikę portów.
+- **Dok do monitora:** telefon stoi we wgłębieniu, ok. 24 mm nad stołem, i nic pod nim nie wystaje. Ma HDMI, dwa USB-C i jedno USB-A na dane, Ethernet, jack 3,5 mm, wejście zasilania USB-C i port USB4 / eGPU.
+- **Port USB4 / eGPU:** to drugi port telefonu wyprowadzony na tył doku. Ma obsłużyć zwykłe USB-C, urządzenie USB4, monitor przez USB-C albo skrzynkę eGPU, po jednym naraz. Daje 5 V małym urządzeniom, ale nie ładuje telefonu ani laptopa. To założenia, których nikt jeszcze nie sprawdził.
+- **Chłodzenie w doku:** wentylator Noctua NF-A8 5V PWM (80 mm) z tyłu chłodzi okolicę procesora przez radiator, a część powietrza kieruje na elektronikę portów.
 - **Podpórki w doku:** dwie podpórki nie dają telefonowi wpaść do środka. Mają okna, więc powietrze przechodzi dalej.
 - **Składanie doku:** 20 śrub na klucz imbusowy, pokazanych na [osobnym rysunku](obrazy/srubki-doku.png). Po odkręceniu 4 z nich dno wychodzi razem z całą elektroniką.
 

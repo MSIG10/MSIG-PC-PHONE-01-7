@@ -562,11 +562,11 @@ Jest pięć akcesoriów dopasowanych do telefonu: etui, podstawka do ładowania 
 | Cecha | Etui | Podstawka | Dok do monitora |
 | --- | --- | --- | --- |
 | Model 3D | [Etui](../model-3d/etui/) | [Podstawka Qi2](../model-3d/podstawka/) | [Dok z wentylatorem](../model-3d/dok/) |
-| Wymiary | 83,2 x 171,2 x 16,6 mm | 100 x 142 x 91 mm | 124 x 132 x 157 mm |
+| Wymiary | 83,2 x 171,2 x 16,6 mm | 100 x 142 x 91 mm | 124 x 132 x 153 mm |
 | Masa bez telefonu | ok. 30 g | ok. 0,5 kg | ok. 0,9 kg |
-| Złącza | Dół osłonięty, otwory na dwie wtyczki USB-C, głośnik i mikrofon | USB-C na dole z tyłu | HDMI, 2x USB-C i 1x USB-A na dane, USB-C zasilanie, eGPU, Ethernet, Jack 3,5 |
+| Złącza | Dół osłonięty, otwory na dwie wtyczki USB-C, głośnik i mikrofon | USB-C na dole z tyłu | HDMI, 2x USB-C i 1x USB-A na dane, USB-C zasilanie, USB4 / eGPU, Ethernet, Jack 3,5 |
 | Główne części | TPU 90A, magnesy Qi2 46–54 mm | Moduł ładowarki Qi2 15 W, klasa [NuVolta Nu222](https://en.prnasia.com/releases/global/nuvolta-qi2-mpp-module-global-debut-431358.shtml) | Płytka huba z HDMI 4K 60 Hz, na przykład z układem [Parade PS188](https://www.paradetech.com/zh-hant/%E7%94%A2%E5%93%81%E4%BB%8B%E7%B4%B9/ps188/) |
-| Chłodzenie | Brak | Brak | Wentylator 80 x 80 x 25 mm z tyłu, na przykład [Noctua NF-A8 5V PWM](https://www.noctua.at/en/products/nf-a8-5v-pwm/specifications), najwyżej 17,7 dB(A) według producenta |
+| Chłodzenie | Brak | Brak | Wentylator 80 x 80 x 25 mm z tyłu, Noctua [NF-A8 5V PWM](https://www.noctua.at/en/products/nf-a8-5v-pwm/specifications), najwyżej 17,7 dB(A) według producenta |
 | Stalowy ciężarek | Brak | 80 x 78 x 8 mm | 50 x 12 x 110 mm |
 | Próba w symulacji | Leży stabilnie przy nacisku 3 N na róg ekranu | Stoi przy nacisku 3 N na górę ekranu | Stoi przy nacisku 4 N na górę ekranu |
 
@@ -589,14 +589,14 @@ Każde akcesorium ma nazwę. Z przodu jest tylko małe logo w lewym dolnym rogu,
 
 ### Stabilność ładowarki i doku
 
-Ładowarka trzyma telefon 12 mm nad stołem, a dok 28 mm. Oba zestawy można według obliczeń przechylić o ponad 40 stopni, zanim się przewrócą.
+Ładowarka trzyma telefon 12 mm nad stołem, a dok 24 mm. Oba zestawy można według obliczeń przechylić o ponad 40 stopni, zanim się przewrócą.
 
 | Siła, przy której zestaw zaczyna się przewracać | Dok | Ładowarka |
 | --- | --- | --- |
-| Do przodu | 3,8 N | 3,4 N |
-| Do tyłu | 5,1 N | 4,3 N |
-| W bok | 4,1 N | 2,6 N |
-| Na skos do tyłu | 5,8 N | 3,7 N |
+| Do przodu | 3,9 N | 3,4 N |
+| Do tyłu | 5,2 N | 4,3 N |
+| W bok | 4,2 N | 2,6 N |
+| Na skos do tyłu | 6,0 N | 3,7 N |
 
 Siłę liczono w górnej części ekranu, 150 mm od dołu telefonu.
 
@@ -655,11 +655,22 @@ Port USB-C jest na dole z tyłu, więc przewód nie przechodzi obok telefonu. Ty
 
 *Dok do monitora: widok z ukosa, tył z podpisanymi gniazdami i przekrój z drogą powietrza i podpórkami telefonu*
 
+**Telefon stoi we wgłębieniu.** Jego dół jest ok. 24 mm nad stołem. Przednia krawędź dna wgłębienia jest równa z wierzchem skrzynki, tylna leży 5,8 mm niżej, więc pod telefonem nic nie wystaje. Niżej zejść się nie da bez podwyższania skrzynki, bo łby wkrętów pod wtykami USB-C są już ok. 2 mm nad dnem.
+
 ![Zbliżenia gniazd w doku i w skrzynce eGPU oraz małe pionowe logo na telefonie i etui](../obrazy/gniazda-i-logo.png)
 
 *Zbliżenia gniazd w doku i w skrzynce eGPU oraz małe pionowe logo na telefonie i etui*
 
-Gniazda w modelu mają prawdziwe wymiary i kończą się równo ze ścianą, więc wtyczka wchodzi do końca. Z tyłu są LAN, USB-A, USB-C, HDMI, DC IN i eGPU, a z boku USB-C i jack 3,5 mm. Wszystkie są na jednej płytce 107 x 51 mm. Nazwy gniazd są na tylnej ściance, tylko LAN nie ma podpisu, bo gniazdo jest za wysokie. Korpus i dno dzielą się w połowie wysokości gniazd, dlatego płytkę wyjmuje się razem z dnem po odkręceniu 4 śrub. Płytkę trzymają 4 wkręty i 2 kołki w dnie, które przejmują nacisk przy wkładaniu wtyczki. Samej płytki jeszcze nie zaprojektowano.
+Gniazda w modelu mają prawdziwe wymiary i kończą się równo ze ścianą, więc wtyczka wchodzi do końca. Z tyłu są LAN, USB-A, USB-C, HDMI, DC IN i USB4 / eGPU, a z boku USB-C i jack 3,5 mm. Wszystkie są na jednej płytce 107 x 51 mm. Nazwy gniazd są na tylnej ściance, tylko LAN nie ma podpisu, bo gniazdo jest za wysokie. Korpus i dno dzielą się w połowie wysokości gniazd, dlatego płytkę wyjmuje się razem z dnem po odkręceniu 4 śrub. Płytkę trzymają 4 wkręty i 2 kołki w dnie, które przejmują nacisk przy wkładaniu wtyczki. Samej płytki jeszcze nie zaprojektowano.
+
+**Port USB4 / eGPU** to drugi port USB-C telefonu wyprowadzony na tył doku. Ma obsłużyć każde z tych urządzeń, po jednym naraz:
+
+- **Zwykłe USB-C:** pendrive, dysk albo hub, USB 3 do 10 Gb/s.
+- **USB4:** stacja lub szybki dysk, do 40 Gb/s.
+- **Monitor przez USB-C:** obraz DisplayPort, obok monitora na HDMI. Procesor [obsługuje trzy ekrany](https://www.intel.com/content/www/us/en/products/sku/240960/intel-core-ultra-5-processor-226v-8m-cache-up-to-4-50-ghz/specifications.html), licząc z ekranem telefonu.
+- **eGPU:** osobna skrzynka z kartą graficzną.
+
+Port ma dawać 5 V do 3 A z zasilania doku, przez klucz, który nie wpuszcza prądu z powrotem. Nie ładuje telefonu ani laptopa i nie zasila karty graficznej. Na płytce jest też mały sterownik USB-C, który mówi układowi odnawiającemu sygnał, co podłączono. To założenia z kart producentów, więc elektronik musi sprawdzić cały tor na próbnej płytce.
 
 ![Jedna płytka z wszystkimi gniazdami doku, podpisy na tylnej ściance i korpus nasuwany z góry na dno](../obrazy/jedna-plytka-portow.png)
 
@@ -671,19 +682,19 @@ Dok skręca 20 śrub na klucz imbusowy: 4 x M3 x 12 łączą dno z korpusem, 4 x
 
 *Wszystkie śruby doku: od spodu, z tyłu, z przodu, na dnie, w korpusie i w przekroju*
 
-Telefon w etui wsuwa się na dwa wtyki USB-C obok siebie. Pierwszy daje porty i ładowanie, tak jak dotąd. Drugi prowadzi do portu eGPU z tyłu doku, do którego podłącza się osobną skrzynkę z kartą graficzną. Telefon bez etui stoi na wkładce, dzięki której trafia na wtyki na tej samej wysokości. Z tyłu są po kolei Ethernet, USB-A, USB-C, HDMI, zasilanie USB-C (DC IN) i eGPU. Drugi port USB-C na dane i Jack 3,5 są z prawej strony, żeby łatwo było po nie sięgnąć.
+Telefon w etui wsuwa się na dwa wtyki USB-C obok siebie. Pierwszy daje porty i ładowanie, tak jak dotąd. Drugi prowadzi do portu USB4 / eGPU z tyłu doku, do którego podłącza się skrzynkę z kartą graficzną, monitor albo inne urządzenie USB-C. Telefon bez etui stoi na wkładce, dzięki której trafia na wtyki na tej samej wysokości. Z tyłu są po kolei Ethernet, USB-A, USB-C, HDMI, zasilanie USB-C (DC IN) i USB4 / eGPU. Drugi port USB-C na dane i Jack 3,5 są z prawej strony, żeby łatwo było po nie sięgnąć.
 
-Wentylator 80 mm jest teraz z tyłu, na wysokości od portów USB do procesora. Dmucha prosto na plecki telefonu, a potem powietrze się dzieli. Większa część idzie w górę przez radiator przy procesorze i wychodzi górą. Reszta schodzi do podstawy, chłodzi elektronikę portów i wychodzi szczelinami po bokach.
+Wentylator Noctua NF-A8 5V PWM (80 mm) jest z tyłu, na wysokości od portów USB do procesora. Dmucha prosto na plecki telefonu, a potem powietrze się dzieli. Większa część idzie w górę przez radiator przy procesorze i wychodzi górą. Reszta schodzi do podstawy, chłodzi elektronikę portów i wychodzi szczelinami po bokach.
 
 | Szacunek przy 8 W, telefon w etui | Wartość |
 | --- | --- |
 | Plecki przy procesorze, pełne obroty (2200 obr/min) | ok. 19 °C ponad pokój |
-| Cicho, ok. 1550 obr/min | ok. 20 °C ponad pokój |
-| Słaby styk etui z radiatorem | ok. 21 °C ponad pokój |
+| Cicho, ok. 1550 obr/min | ok. 20 °C |
+| Słaby styk etui z radiatorem | ok. 21 °C |
 | Powietrze przez radiator | ok. 17 m³/h |
 | Powietrze przez elektronikę portów | ok. 4 m³/h |
 
-- **Korpus:** nad wentylatorem jest cienki komin, a pod wentylatorem pusta komora. Tylna stopa jest wzmocniona i według obliczeń przy nacisku 30 N ma zapas 3,1. Nie było prób na wydruku.
+- **Korpus:** nad wentylatorem jest cienki komin, a pod wentylatorem pusta komora. Tylna stopa jest wzmocniona i według obliczeń przy nacisku 30 N ma zapas 2,9. Nie było prób na wydruku.
 - **Radiator:** aluminiowa płytka 80,8 x 50 x 2,5 mm z 11 żeberkami 1 x 14 mm, około 47 g, 4 wkręty M2. Między nim a etui jest miękka podkładka termiczna 71 x 48 x 0,5 mm. Bez radiatora plecki byłyby cieplejsze o około 4 °C.
 - **Otwór wentylatora:** do 1 stycznia 2027 w modelu i w pliku do druku zasłaniała go błona o zerowej grubości. To był błąd modelu, zauważony przez MSIG. Teraz otwór jest wolny, a kratka ma 3 pręty zamiast 8. Zmierzony na gotowej bryle wolny przekrój to ok. 3790 mm² za kratką i 1396 mm² w najwęższym miejscu przed radiatorem, przy belce. Symulacja na tej samej bryle daje chłodzenie takie jak wcześniejsze szacunki, z różnicą do ok. 3%. Starszych plików korpusu nie drukuj.
 - **Podpórki:** dwie podpórki po 3,2 mm sprawiają, że telefon odłożony krzywo nie wpada do środka. Stoją na skrzynce, trzymają się ścianek pod i nad wentylatorem, a u góry łączy je belka. Według obliczeń wytrzymują razem 30 N z zapasem ok. 3. Słabsze są na nacisk z boku w sam środek: przy 5 N zapas wynosi 1,3. Powietrze przechodzi przez okna i po obu stronach.
@@ -763,7 +774,7 @@ W pociągu lepsze są ustawienia 35 i 50 stopni, bo przy 20 stopniach telefon na
 
 ### Osobna skrzynka eGPU
 
-Karta graficzna i zasilacz są w osobnej skrzynce, którą z małym dokiem łączy jeden przewód USB-C. Telefon stoi w doku na dwóch wtykach. Pierwszy daje porty i ładowanie, a drugi prowadzi tylko do portu eGPU z tyłu doku. Karta ma więc całe złącze 40 Gb/s dla siebie, a dok zostaje mały. [Model 3D skrzynki eGPU](../model-3d/skrzynka-egpu/) pokazuje układ. To koncepcja, bez plików do druku.
+Karta graficzna i zasilacz są w osobnej skrzynce, którą z małym dokiem łączy jeden przewód USB-C. Telefon stoi w doku na dwóch wtykach. Pierwszy daje porty i ładowanie, a drugi prowadzi tylko do portu USB4 / eGPU z tyłu doku. Karta ma więc całe złącze 40 Gb/s dla siebie, a dok zostaje mały. [Model 3D skrzynki eGPU](../model-3d/skrzynka-egpu/) pokazuje układ. To koncepcja, bez plików do druku.
 
 ![Skrzynka eGPU z gniazdami w skali 1:1: USB-C, wyjścia karty i gniazdo 230 V z wyłącznikiem, połączona jednym przewodem z dokiem telefonu albo ze stacją mini PC](../obrazy/skrzynka-egpu.png)
 
@@ -782,9 +793,9 @@ Zasilacz stoi 12 mm wyżej na drukowanej listwie, a pod nim leży płytka eGPU z
 | Z mini PC z kasety | przez port eGPU w stacji z projektu [MSIG PC-TV](https://github.com/MSIG10/MSIG-PC-TV), tylko z kasetą 2 (Ryzen 5 7640U), bo kaseta 1 (N100) nie ma USB4 |
 | Stabilność | w symulacji stoi przy nacisku 8 N z boku na górną krawędź |
 
-- **Wzmacniacz sygnału w doku:** przy 40 Gb/s przewód może stracić [najwyżej 7,5 dB](https://www.usb.org/sites/default/files/D2T2-2%20-%20USB4%20Cable%20and%20System.pdf) sygnału. Droga przez dok zabiera według szacunku ok. 2 do 2,5 dB, więc razem z przewodem nie zostaje zapas. Dlatego dok ma mały układ odnawiający sygnał, na przykład [Intel JHL8040R](https://www.intel.com/content/www/us/en/products/sku/186251/intel-jhl8040r-thunderbolt-4-retimer/specifications.html) (6 x 6 mm, ok. 3 USD).
+- **Układ odnawiający sygnał w doku:** przy 40 Gb/s przewód może stracić [najwyżej 7,5 dB](https://www.usb.org/sites/default/files/D2T2-2%20-%20USB4%20Cable%20and%20System.pdf) sygnału. Droga przez dok zabiera według szacunku ok. 2 do 2,5 dB, więc razem z przewodem nie zostaje zapas. Dlatego na płytce portów jest układ klasy [Intel JHL9040R](https://www.intel.com/content/www/us/en/products/sku/211299/intel-jhl9040r-thunderbolt-4-retimer/specifications.html) (6 x 6 mm, ok. 3,5 USD), ten sam co w telefonie. Przepuszcza też USB 3 do 10 Gb/s i DisplayPort.
 - **Przewód:** najlepiej 0,5 m z certyfikatem 40 Gb/s. Bez wbudowanej elektroniki nie powinien być dłuższy niż ok. 0,8 m.
-- **Port eGPU przenosi tylko dane:** nie ładuje telefonu i nie zasila karty.
+- **Prąd:** port USB4 / eGPU ma dawać 5 V do 3 A małym urządzeniom, ale nie ładuje telefonu i nie zasila karty.
 - **Tania próba:** pomysł można sprawdzić przed budową doku. Wystarczą laptop z prototypu, płytka eGPU i półmetrowy [przedłużacz USB4](https://www.amazon.com/Cable-Matters-40Gbps-USB-C-Extension/dp/B0CP9WH1BV).
 - **Odłączanie:** najpierw odłącz kartę w systemie, a dopiero potem zdejmij telefon z doku albo wyjmij przewód.
 - **Niepewne:** nic jeszcze nie zmierzono. W stacji mini PC sygnał przechodzi dodatkowo przez złącze kasety i to jest tam największe ryzyko. Miejsce gniazda USB-C na gotowej płytce eGPU (ok. 220 x 65 mm) jest założone, więc przed drukiem trzeba je zmierzyć. Między kartą grubości 45 mm a ścianką zostaje ok. 10 mm na powietrze. Nie policzono też temperatury w skrzynce ani nie zaprojektowano włączania zasilacza razem z komputerem.
