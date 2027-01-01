@@ -198,6 +198,7 @@ rib=[(4,17.5),(-10,17.5),(-10,15.5),(-24,15.5),(-24,18.6),pt(-2.4,-.4),pt(85,-.4
 RW=[[(-18.6,10),(-1.2,10),(-1.2,24),pt(rl(RA[0],-RB),-RB),pt(rl(RA[0],-.4-RF),-.4-RF),pt(3,-.4-RF)]]
 RW+=[[pt(rl(a+RP,-.4-RF),-.4-RF),pt(rl(b,-.4-RF),-.4-RF),pt(rl(b,-RB),-RB),pt(rl(a+RP,-RB),-RB)] for a,b in zip(RA,RA[1:])]
 RC=[pt(79.8,-.6),pt(85,-.6),pt(85,-3),pt(82.2,-3)]
+SP,SPH=[(-42,-21.8),(31.2,42)],9.4 # miękkie podkładki we wgłębieniu: zakres x i szerokość, omijają wtyki, głośnik i mikrofon
 SCR=[(x,v) for x in(-38.2,38.2) for v in(92,130)] # wkręty radiatora
 FS=[(x,v) for x in(-35.75,35.75) for v in((F0+F1)/2-35.75,(F0+F1)/2+35.75)] # śruby wentylatora co 71,5 mm
 FC=(F0+F1)/2
@@ -225,6 +226,9 @@ w('body',"""part "Korpus doku" {
   sketch sound_plan on shelf_top { a = rect(14.4 mm, 12.75 mm, center: [22.8 mm, -4.375 mm], corner: 1 mm)
     b = rect(6.5 mm, 12.75 mm, center: [-16.7 mm, -4.375 mm], corner: 1 mm) }
   sound = cut(sound_plan, depth: 2.2 mm)
+  // Dwie płytkie kieszenie na miękkie podkładki TPU. Podkładka wystaje 0,2 mm, więc etui dotyka tylko jej
+  sketch soft_plan on shelf_top { """+'\n    '.join(f'a{i} = rect({x1-x0+.4:.2f} mm, {SPH+.4} mm, center: [{(x0+x1)/2:.2f} mm, 0], corner: 1.7 mm)' for i,(x0,x1) in enumerate(SP))+""" }
+  soft_seat = cut(soft_plan, depth: 0.6 mm)
   // Otwory na kołki wkładki do telefonu bez etui
   sketch pin_plan on shelf_top { a = circle(d: 4.4 mm, center: [-34 mm, 0])
     b = circle(d: 4.4 mm, center: [34 mm, 0]) }
@@ -383,6 +387,10 @@ w('lid',"""part "Dno doku" {
   sketch side_io_plan on yz(63 mm) { usb_c = rect(9.8 mm, 4 mm, center: [40.4 mm, 8.2 mm], corner: 1.9 mm)
     jack = circle(d: 6.4 mm, center: [52 mm, 9.1 mm]) }
   side_io = cut(side_io_plan, depth: 5 mm)
+  // Krawędź płytki wchodzi 0,4 mm w ściankę, żeby nóżki gniazd trzymały się laminatu. Ścianka ma tam 2,2 mm
+  sketch edge_plan on xy(9 mm) { a = rect(99.4 mm, 1.8 mm, center: [0, 82.9 mm])
+    b = rect(1.7 mm, 30 mm, center: [58.85 mm, 45 mm]) }
+  board_edge = cut(edge_plan, depth: 4.1 mm)
   // Listwy ustalają stalowy płaskownik
   sketch rail_plan on plate.top { a = rect(100 mm, 2 mm, center: [0, -22.4 mm])
     b = rect(100 mm, 2 mm, center: [0, 30.4 mm]) }
@@ -409,10 +417,19 @@ def pcb(n,t,col,note,mass,outline,pins,ports,chips):
     s=f'part "{t}" {{\n  material {EL}\n  color "{col}"\n  mass {mass} g\n  bought\n  // rough: {note}\n  sketch board_plan on xy(5 mm) {{ a = {outline}'+''.join(f' - circle(d: 2.8 mm, center: [{x} mm, {y} mm])' for x,y in pins)+' }\n  board = extrude(board_plan, 1.6 mm)\n'
     for nm,x0,x1,y0,y1,h,c in chips: s+=f'  sketch {nm}_plan on xy(6.6 mm) {{ a = rect({x1-x0:.2f} mm, {y1-y0:.2f} mm, center: [{(x0+x1)/2:.2f} mm, {(y0+y1)/2:.2f} mm]) }}\n  {nm} = extrude({nm}_plan, {h} mm)\n  color {nm} "{c}"\n'
     w(n,s+ports)
-pcb('ports_board','Płytka portów (jedna na wszystkie gniazda)','#2b4fa3','jedna płytka na zamówienie: hub USB 3.2 z HDMI, danymi, Ethernetem, dźwiękiem i przepustem zasilania, a osobno na tej samej płytce port USB4 / eGPU, czyli drugi port telefonu przedłużony 1:1 (cztery pary szybkie, SBU, CC, USB 2.0). Układ odnawiający klasy Intel JHL9040R przepuszcza USB4, USB 3 i DisplayPort, a mały sterownik USB-C słucha linii CC i mówi mu, co podłączono. 5 V do 3 A daje dok przez klucz, który nie wpuszcza prądu z powrotem. Układy do dobrania, gabaryty założone. Gniazda w skali 1:1',57,
- 'polygon([[-48.7 mm, 32 mm], [58.4 mm, 32 mm], [58.4 mm, 55.6 mm], [48.4 mm, 55.6 mm], [48.4 mm, 82.6 mm], [-48.7 mm, 82.6 mm]])',PINS,
- Yb.usb_c('egpu',-44,8.2)+Yb.usb_c('power',-30,8.2)+Yb.hdmi('hdmi',-12,9.37)+Yb.usb_c('usbc',6,8.2)+Yb.usb_a('usba',22,9.45)+Yb.lan('lan',40,13.35)+Xs.usb_c('side_usbc',40.4,8.2)+Xs.jack('jack',52,9.1),
- [('chip1',-12,0,48,60,1,BLK),('chip2',-34,-26,54,62,.9,BLK),('chip3',10,18,52,60,1,BLK),('chip4',29,35,48,54,.9,BLK),('ribbon_socket',0,16,33,37,1.8,GOLD),('retimer',-46,-40,56,62,.9,BLK),('port_ctrl',-38.8,-35.3,57,60.5,.8,BLK),('egpu_socket',-47.6,-38.4,33.6,37.6,1.8,GOLD)])
+sys.path[:0]=[__file__.rsplit('/',1)[0]+'/../../plytka-doku/zrodlo']; import parts as PB # ta sama lista części co schemat i płytka w KiCad
+def _chips():
+    o=[]
+    for c in PB.P:
+        if c['fp'] and c['ref'] not in('J11','J12') or c['z']<.3: continue
+        r=c['ref']; col='#4b5257' if r[0]=='L' else '#b9a06b' if r[0] in 'CY' else '#efe8d6' if r in('J11','J12') else GOLD if r in('J1','J2') else BLK
+        h=1.8 if r in('J1','J2') else c['z']
+        o.append((r.lower(),c['x']-c['w']/2,c['x']+c['w']/2,c['y']-c['h']/2,c['y']+c['h']/2,h,col))
+    return o
+pcb('ports_board','Płytka portów (jedna na wszystkie gniazda)','#2b4fa3','płytka na zamówienie, rozmieszczenie i połączenia w plikach KiCad (plytka-doku). Hub USB 10 Gb/s, obraz na HDMI, LAN, dźwięk, zasilanie 5 V i ładowanie telefonu do 45 W, sterownik wentylatora. Osobno port USB4 / eGPU, czyli drugi port telefonu przez układ odnawiający. 5 V do 3 A daje dok przez klucz, który nie wpuszcza prądu z powrotem. Gabaryty układów z kart producentów, drobnica uproszczona, bez ścieżek. Gniazda w skali 1:1',60,
+ 'polygon(['+', '.join(f'[{x} mm, {y} mm]' for x,y in PB.OUT)+'])',PINS,
+ Yb.usb_c('egpu',-44,8.2)+Yb.usb_c('power',-30,8.2)+Yb.hdmi('hdmi',-12,9.37,10.5)+Yb.usb_c('usbc',6,8.2)+Yb.usb_a('usba',22,9.45)+Yb.lan('lan',40,13.35)+Xs.usb_c('side_usbc',40.4,8.2)+Xs.jack('jack',52,9.1),_chips())
+assert [q[:2] for q in PB.HOLES]==PINS
 w('weight',"""part "Stalowy płaskownik 50 x 12 x 110" {
   material "1018 steel"
   color "#9aa3a8"
@@ -459,6 +476,14 @@ w('pad','''part "Wkładka do telefonu bez etui" {
   sketch pin_plan on xy(-6.5 mm) { a = circle(d: 3.8 mm, center: [-34 mm, 0])
     b = circle(d: 3.8 mm, center: [34 mm, 0]) }
   pins = extrude(pin_plan, 4 mm)
+''')
+w('soft_pad','''part "Miękkie podkładki we wgłębieniu" {
+  material "TPU 95A"
+  color "#2b3033"
+  made by print(process: "FDM")
+  // 0,8 mm TPU, cztery warstwy po 0,2 mm, wklejone w kieszenie 0,6 mm. Wycięcia przepuszczają kołki wkładki do telefonu bez etui
+'''+f'  frame seat = place(origin: [0 mm, {pt(-3.4,7.25)[0]:.4f} mm, {pt(-3.4,7.25)[1]:.4f} mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])\n'+'''  sketch plan on seat { '''+'\n    '.join(f'a{i} = rect({x1-x0:.2f} mm, {SPH} mm, center: [{(x0+x1)/2:.2f} mm, 0], corner: 1.5 mm)'+(' - circle(d: 5 mm, center: [-34 mm, 0])' if x0<0 else ' - rect(5 mm, 5 mm, center: [34 mm, 0], corner: 1 mm) - rect(3 mm, 5 mm, center: [32 mm, 0])') for i,(x0,x1) in enumerate(SP))+''' }
+  pads = extrude(plan, 0.8 mm)
 ''')
 w('plug',"""part "Dwa wtyki USB-C na jednej płytce" {
   material """+EL+"""
@@ -522,7 +547,7 @@ screw('screw_m2','Wkręt M2 x 6, łeb stożkowy',2,6,1.5,2.5,3.5,1.3,True,'Trzym
 screw('screw_m25','Wkręt M2,5 x 10, łeb kulisty',2.5,10,2,6.15,4.7,1.5,False,'Trzyma docisk i płytkę wtyków w korpusie, klucz 1,5 mm.')
 screw('screw_pcb','Wkręt M2,5 x 5, łeb kulisty',2.5,5,2,1.6,4.7,1.5,False,'Trzyma płytkę portów na dnie, klucz 1,5 mm.')
 SCREWS=[(f'{f}_{i}',p,o) for f,p,o in(('m3','screw_m3','lid'),('pcb','screw_pcb','lid'),('m4','screw_m4','guard'),('m2','screw_m2','sink'),('m25','screw_m25','plug_clip')) for i in(1,2,3,4)]
-asm('dock','Dok do monitora',[(p,p) for p in('body','lid','sink','sink_pad','ports_board','weight','fan','guard','plug','ribbon','egpu_ribbon','plug_clip','feet')+tuple(PH)],'lid')
+asm('dock','Dok do monitora',[(p,p) for p in('body','soft_pad','lid','sink','sink_pad','ports_board','weight','fan','guard','plug','ribbon','egpu_ribbon','plug_clip','feet')+tuple(PH)],'lid')
 _p=katalog('dok')+'main.asm.txt'; _s=open(_p).read()
 _s=_s.replace('  check no_collisions','  // Śruby: 4 w dnie, 4 w płytce portów, 4 w wentylatorze, 4 w radiatorze, 4 w docisku wtyków\n'+''.join(f'  use s_{f} = part("{p}.part")\n  joint j_s_{f} = fixed({o}.{f}, s_{f}.home, same_way: true)\n' for f,p,o in SCREWS)+'  check no_collisions',1); open(_p,'w').write(_s)
 lab.sticker(katalog('dok')+'qr_label.part.txt',26)

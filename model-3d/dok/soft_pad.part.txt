@@ -1,0 +1,12 @@
+partdown 3
+part "Miękkie podkładki we wgłębieniu" {
+  material "TPU 95A"
+  color "#2b3033"
+  made by print(process: "FDM")
+  // 0,8 mm TPU, cztery warstwy po 0,2 mm, wklejone w kieszenie 0,6 mm. Wycięcia przepuszczają kołki wkładki do telefonu bez etui
+  frame seat = place(origin: [0 mm, -29.9760 mm, 20.6450 mm], z: [0, 0.342020, 0.939693], x: [1, 0, 0])
+  sketch plan on seat { a0 = rect(20.20 mm, 9.4 mm, center: [-31.90 mm, 0], corner: 1.5 mm) - circle(d: 5 mm, center: [-34 mm, 0])
+    a1 = rect(10.80 mm, 9.4 mm, center: [36.60 mm, 0], corner: 1.5 mm) - rect(5 mm, 5 mm, center: [34 mm, 0], corner: 1 mm) - rect(3 mm, 5 mm, center: [32 mm, 0]) }
+  pads = extrude(plan, 0.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

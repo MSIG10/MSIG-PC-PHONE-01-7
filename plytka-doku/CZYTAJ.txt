@@ -1,0 +1,77 @@
+MSIG Dock: płytka portów, wersja A (1.01.2027)
+Projekt połączeń, lista części i rozmieszczenie. Nic nie kupiono i nic nie działa jeszcze na stole.
+NIE nadaje się do zamówienia płytki. Dalej potrzebny jest elektronik.
+
+CO JEST W FOLDERZE
+schemat-blokowy.png          cała płytka na jednym rysunku
+rozmieszczenie.png           gdzie leży który układ
+schemat-1.pdf                zasilanie
+schemat-2.pdf                USB i porty USB
+schemat-3.pdf                HDMI, LAN i dźwięk
+schemat-4.pdf                USB4 / eGPU, sterownik i wentylator
+lista-czesci.csv             71 pozycji z typami, wymiarami i źródłami (średnik, otwiera się w Excelu)
+plytka-portow.kicad_pcb      płytka w KiCad 7, plytka-portow.pdf do podglądu
+schemat-*.kicad_sch          schematy w KiCad 7
+przeglad-polaczen.txt        wynik sprawdzenia połączeń i bilans zasilania
+wentylator/                  program sterujący wentylatorem w C, symulacja i wynik
+zrodlo/                      skrypty, z których to wszystko powstaje. parts.py to wspólna lista części,
+                             z niej bierze też dane model 3D doku
+
+NAJWAŻNIEJSZE UKŁADY
+Telefon, port A: TI TUSB1064 rozdziela USB i obraz. TPD6S300A chroni linie CC i SBU.
+Hub: Microchip USB7216C, USB 3.2 do 10 Gb/s. Z niego idą: USB-C z tyłu, USB-C z boku (przez
+TI HD3SS3220), USB-A, LAN (ASIX AX88179B, 1 Gb/s), dźwięk (C-Media HS-100B) i sterownik.
+HDMI: Parade PS186 zamienia obraz z telefonu na HDMI 2.0.
+Port USB4 / eGPU: Intel JHL9040R odnawia sygnał, dalej prosto do gniazda.
+Zasilanie: TI TPS25730D bierze 20 V z DC IN, TPS56A37 robi 5 V do 10 A, TPS55289 ładuje telefon
+napięciem od 5 do 20 V, do 45 W. Siedem kluczy i zabezpieczeń portów: TI TPS25947 i AP2331.
+Sterownik: ST STM32G0B1. Uzgadnia USB-C z telefonem, włącza napięcia po kolei, steruje wentylatorem.
+Program do niego trzeba napisać. Gotowa i sprawdzona w symulacji jest tylko część od wentylatora.
+
+ZASILANIE, SZACUNEK
+Sama elektronika doku bierze ok. 6 W. Z trzema portami po 1,5 A i portem USB4 / eGPU 3 A jest to
+ok. 44 W. Do tego do 45 W na ładowanie telefonu.
+Zasilacz 100 W wystarcza na wszystko naraz. Przy 65 W telefon dostaje 45 W, gdy porty są puste,
+a ok. 16 W, gdy wszystkie są mocno obciążone. Bez zasilacza dok działa z 5 V telefonu.
+
+OGRANICZENIE OBRAZU
+Gdy telefon daje naraz szybkie USB i obraz, na obraz zostają dwie pary przewodów. To za mało na
+pełne 4K 60 Hz w standardowym trybie telewizora (potrzeba ok. 14,3 Gb/s, jest 13,0 Gb/s).
+Dok pokaże wtedy 4K 60 Hz z uproszczonym kolorem 4:2:2 albo ze skróconymi przerwami obrazu.
+Pełne 4K 60 Hz jest możliwe na czterech parach, ale wtedy porty USB zwalniają do USB 2.0.
+Monitor na porcie USB4 / eGPU nie ma tego ograniczenia.
+
+WENTYLATOR STAJE PRZY CHŁODNYM PROCESORZE
+Czujnik NTC 10 k przyklejony do radiatora. Start przy 38 °C, zatrzymanie przy 33 °C, pełne obroty
+przy 52 °C. Jeśli system poda temperaturę procesora przez USB, liczy się też ona: 75 i 60 °C.
+Najkrótsza praca i postój to 60 s, więc wentylator nie włącza się co chwilę.
+Zatrzymanie to 0% PWM. Według opisu PWM od Noctua większość ich wentylatorów wtedy staje.
+Dla NF-A8 5V PWM trzeba to sprawdzić na sztuce.
+Gdy czujnik się odłączy albo sterownik przestanie działać, wentylator kręci się na pełnych obrotach.
+Symulacja w pokoju 25 °C: przy lekkiej pracy (ok. 2 W) wentylator nie włącza się wcale, przy stałych
+10 W rusza po kilku minutach i pracuje na ok. 50%. To uproszczony model, nie pomiar.
+
+CO SPRAWDZONO PROGRAMEM
+- 246 połączeń jest takich samych na schemacie, na płytce i na liście.
+- 36 szybkich par ma po jednym nadajniku i odbiorniku, bez zamiany plusa z minusem.
+- 17 funkcji doku ma komplet połączeń, każdy układ ma masę i zasilanie.
+- KiCad nie zgłasza kolizji ani zbyt bliskich pól. Zgłasza brak ścieżek, bo ich tu celowo nie ma.
+- W modelu 3D płytka mieści się w doku i da się go złożyć prosto z góry.
+
+CZEGO NIE POTWIERDZONO
+- Numerów nóżek układów. Na schemacie są nazwy funkcji. Gniazda mają prawdziwe numery styków.
+- Kolejności styków gniazda LAN Würth 7499111446.
+- Pól gniazda USB4 / eGPU. Są zastępcze, bo biblioteka nie ma gniazda klasy USB4 Gen 3.
+- Prędkości 10 Gb/s gniazd CNC Tech, mocy PS186 i JHL9040R oraz dostępności obu układów.
+- Gniazda USB-A bez kołnierza. Wersja Würth w KiCad ma kołnierz szerszy niż otwór w doku.
+- Czy przetwornica 5 V nie cofa prądu, gdy dok działa bez zasilacza z 5 V telefonu.
+- Czy pamięci programu i licencja na program PS186 i JHL9040R są dostępne bez umowy z producentem.
+- Sygnału USB4 40 Gb/s przez wtyk, przewód i płytkę. Wymaga symulacji i pomiaru.
+
+MECHANIKA
+Płytka 109 x 51 mm, 1,6 mm, 6 warstw, wszystko po górnej stronie, 4 wkręty M2,5 i 2 kołki.
+Tylna krawędź wchodzi 0,4 mm w ściankę dna, żeby nóżki gniazd trzymały się laminatu.
+Wentylator ma na płytce małe złącze JST PH, bo zwykły wtyk jest za wysoki. Wystarczy przeciąć
+przedłużacz NA-EC1 z pudełka Noctua i dać mu wtyczkę PHR-4.
+
+Licencja jak w projekcie: sprzęt CERN-OHL-S-2.0, program MIT.

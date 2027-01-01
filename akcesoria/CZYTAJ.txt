@@ -1,4 +1,4 @@
-Akcesoria do telefonu-PC, wersja próbna do wydruku (1.01.2027, telefon we wgłębieniu doku)
+Akcesoria do telefonu-PC, wersja próbna do wydruku (1.01.2027, podkładki w doku i mała próbka)
 
 etui.stl               etui z osłoniętym dołem, 83,2 x 171,2 x 16,6 mm
                        (83,8 mm na przyciskach głośności)
@@ -9,6 +9,7 @@ korpus-doku.stl        dok do monitora, 124 x 132 x 153 mm
 dno-doku.stl           dno doku, 4 śruby M3
 kratka-wentylatora.stl osłona wentylatora z tyłu doku, 80 x 80 mm
 docisk-wtyczki.stl     trzyma płytkę z dwoma wtykami USB-C od środka, 54 x 14 x 4,5 mm
+podkladki-tpu-doku.stl dwie miękkie podkładki do wgłębienia doku, TPU 0,8 mm
 radiator-doku.step     radiator za procesorem, aluminium, do frezowania (nie do druku)
 wkladka-doku.stl       wkładka na półkę doku, tylko do telefonu BEZ etui
 szklo-hartowane.dxf    obrys szkła dla dostawcy, ciąć tylko warstwę CIECIE
@@ -16,6 +17,8 @@ szklo-hartowane.step   szkło 0,33 mm ze szlifem krawędzi (nie do druku)
 szklo-probne.stl       atrapa szkła 0,6 mm z PETG, do sprawdzenia pasowania
 ramka-do-szkla.stl     ramka do równego naklejenia szkła, PETG lub PLA
 naklejki-qr.pdf        naklejki z kodem QR w skali 1:1 do wszystkich akcesoriów
+proba-doku/            mała próbka: czy telefon dobrze siedzi i czy wtyki trafiają.
+                       Wydrukuj ją przed całym dokiem, instrukcja jest w środku
 
 SZKŁO HARTOWANE NA EKRAN
 Szkło 76 x 163 mm, rogi 6 mm, grubość 0,33 mm, tolerancja +0 / -0,2 mm.
@@ -44,6 +47,14 @@ wyraźnie gorsze, zamów wersję z otworem 7 mm, środek 8 mm od górnej krawęd
 M3, 3,4 pod M4, 1,6 pod M2, 2,1 pod M2,5). Dokręcaj lekko, do oporu łba.
 
 CO SIĘ ZMIENIŁO
+Podkładki i płytka w doku (1.01.2027, ósma zmiana tego dnia): we wgłębieniu są
+dwie płytkie kieszenie na miękkie podkładki z TPU, żeby etui się nie rysowało.
+Podkładka ma 0,8 mm, wystaje 0,2 mm, a telefon stoi na tej samej wysokości co
+wcześniej. Przyklej ją cienką warstwą kleju do TPU. Ścianka dna ma od środka
+wybranie 0,8 mm na krawędź zaprojektowanej płytki portów, która ma teraz
+109 x 51 mm. Nowe pliki: korpus-doku.stl, dno-doku.stl, podkladki-tpu-doku.stl.
+Osłona, docisk, radiator i wkładka bez zmian. Poprzednie dwa pliki są
+w historii zmian.
 Wgłębienie w doku (1.01.2027, siódma zmiana tego dnia): telefon stoi 3,6 mm
 niżej, we wgłębieniu. Przednia krawędź dna jest równa z wierzchem skrzynki,
 tylna leży 5,8 mm niżej. Radiator, podpórki i wentylator są niżej o tyle samo,
@@ -121,6 +132,7 @@ ich nie ma. Na próbę przyklej naklejkę 13 x 13 mm w lewym dolnym rogu pleckó
 MATERIAŁ
 Etui: elastyczne TPU o twardości 90A lub 95A. Bardziej miękkie 85A gorzej
 chroni przy upadku na bok i na róg. Podstawka, dok i wkładki: PETG.
+Podkładki do doku: TPU 95A, 4 warstwy po 0,2 mm.
 Podpory są potrzebne pod oparciem podstawki (teraz na całym tyle) i doku, w gnieździe wentylatora,
 w komorze pod wentylatorem i pod wkładką doku. Osłonę i docisk drukuj na płasko, tak jak leżą.
 
@@ -136,8 +148,11 @@ stalowy płaskownik 50 x 12 x 110 mm (ok. 520 g), 4 gumowe nóżki o średnicy
 Wtyki USB-C: dwa co 15 mm na jednej płytce 54 x 14 mm. Od prawego idzie taśma
 do huba na płytce portów, od lewego taśma mikrokoncentryczna ok. 11 cm do
 układu odnawiającego sygnał klasy Intel JHL9040R na tej samej płytce. Docisk
-trzymają 4 wkręty M2,5 x 10. Płytki portów jeszcze nie zaprojektowano.
-Do samej próby pasowania wystarczą dwa puste wtyki przyklejone do płytki.
+trzymają 4 wkręty M2,5 x 10. Projekt płytki portów, schemat i lista części są
+w folderze plytka-doku. To jeszcze nie są pliki do zamówienia.
+Wentylator: czujnik NTC 10 k przyklejony do radiatora. Przy chłodnym procesorze
+wentylator ma stać, program i symulacja są w plytka-doku/wentylator.
+Do samej próby pasowania jest puste-wtyki.stl w folderze proba-doku.
 
 PORT USB4 / eGPU
 To drugi port USB-C telefonu wyprowadzony na tył doku. Jest pomyślany do:

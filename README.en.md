@@ -92,7 +92,23 @@ By calculation, both can be tilted by more than 40 degrees before they fall over
 
 ![Close-ups of the sockets in the dock and the eGPU box, and the small vertical logo on the phone and case; captions in Polish](obrazy/gniazda-i-logo.png)
 
-The sockets in the models have real dimensions and end flush with the wall. In the dock they are all on one board, with their names on the back wall. **That board does not exist yet** and has to be designed by an electronics engineer.
+The sockets in the models have real dimensions and end flush with the wall. In the dock they are all on one board, with their names on the back wall.
+
+### Dock port board
+
+![Block diagram of the port board: from the phone and the power supply, through the splitter, hub and power stages, to the sockets; captions in Polish](plytka-doku/schemat-blokowy.png)
+
+There is now a preliminary design of the board: schematic, a list of 71 parts and their placement in KiCad, in [plytka-doku](plytka-doku/). **Do not order it.** It has no traces and the chip pins are only named, so an electronics engineer has to finish it.
+
+- **The fan is meant to stop while the processor is cool.** The program and a simulation are ready, but nobody has tried them on a real fan yet.
+- **Video:** HDMI is meant to give 4K 60 Hz. While fast USB is in use, colour is reduced to 4:2:2.
+- **Power supply:** by estimate, 100 W is enough for the ports and for charging the phone at up to 45 W.
+
+### Print the small sample first
+
+![The dock recess with two soft pads, and the exploded print sample: phone bottom, body section, dummy plugs and clamp; captions in Polish](obrazy/proba-doku.png)
+
+Before printing the whole dock, print the [small sample](akcesoria/proba-doku/), about 60 g of PETG. It shows whether the phone sits well and whether the plugs meet the ports. The recess also has soft TPU pads so the case does not get scratched.
 
 ## eGPU box (concept)
 
@@ -157,12 +173,14 @@ Touch, cameras, modem, sound and sleep will have to be checked separately in eve
 
 ## GPS and navigation
 
-The design assumes a 5G modem of the Quectel RM520N-GL class. The position receiver is inside the modem, so no separate chip is needed. Nobody has tested it in this phone yet.
+![Top of the phone from the back with the two upper antennas, and the board from the screen side with the 5G and GPS modem; captions in Polish](obrazy/gps-w-telefonie.png)
 
-- **Satellite systems:** [GPS, Galileo, GLONASS, BeiDou and QZSS](<https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7133/Quectel_RM520N_Series_5G_Specification_V1.3.pdf>). The maker lists this as an option, so the version with the receiver has to be ordered.
-- **Antennas:** the modem receives position signals [through two of the four 5G antennas](<https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/rm520_5F00_modem_5F00_datasheet.pdf>), one for the L1 band and one for L5. Sensitivity inside the case and in the hand has to be measured.
-- **Linux:** ModemManager [supports position data from a modem](<https://freedesktop.org/software/ModemManager/api/latest/gdbus-org.freedesktop.ModemManager1.Modem.Location.html>), and GeoClue can pass it to apps. It has to be checked with this modem, because one user saw satellites [in Windows but not in Linux](<https://forums.quectel.com/t/rm520n-gl-raspberry-fails-gnss-but-windows-works-with-everything-equal/63032>).
-- **Windows:** the same user got an accurate position in Windows. Whether Maps and other apps get it on their own depends on the driver and has to be checked with the modem supplier.
+The receiver is inside the 5G modem of the Quectel RM520N-GL class, so no separate chip is needed. Nobody has tested it in this phone yet.
+
+- **Satellite systems:** [GPS, Galileo, GLONASS, BeiDou and QZSS](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7133/Quectel_RM520N_Series_5G_Specification_V1.3.pdf). The maker lists this as an option, so the version with the receiver has to be ordered.
+- **Antennas:** the upper section of the frame receives GPS, because the hand covers it less often than the bottom. The first version relies on the L1 band alone. The modem [also has an input for the L5 band](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/rm520_5F00_modem_5F00_datasheet.pdf), but the corner antenna is too small for it today.
+- **Linux:** [ModemManager](https://freedesktop.org/software/ModemManager/api/latest/gdbus-org.freedesktop.ModemManager1.Modem.Location.html) can report the position from a modem. This has to be checked, because over PCIe this modem [does not send continuous GPS data](https://forums.quectel.com/t/rm520-gl-no-nmea-output/44083).
+- **Windows:** maps get the position only if the modem supplier provides a [GNSS driver](https://learn.microsoft.com/en-my/Windows-hardware/drivers/gnss/gnss-driver-architecture).
 
 ## Games
 
@@ -181,7 +199,8 @@ The full documentation is in Polish: [dokumentacja/projekt.md](dokumentacja/proj
 | --- | --- |
 | `model-3d` | STEP assemblies, text sources and Python generators for the phone, case, stand, dock, gamepad, travel stand and the eGPU box concept; the generators need Python 3 and `segno` |
 | `plytka-drukowana` | KiCad 7 block-level placement and schematics, parts list |
-| `druk-probny`, `akcesoria` | STL files for test prints, heatsink in STEP, QR code stickers |
+| `plytka-doku` | preliminary dock port board in KiCad 7, fan control program and simulation |
+| `druk-probny`, `akcesoria` | STL files for test prints, heatsink in STEP, QR code stickers, small dock sample |
 | `gamepad` | STL files for the sliding gamepad, two rails in DXF and STEP; no electronics |
 | `podstawka-podrozna` | STL files and calculations for the folding travel stand |
 | `obliczenia-ramy` | frame strength calculations |

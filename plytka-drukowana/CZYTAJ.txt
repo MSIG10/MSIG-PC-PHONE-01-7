@@ -1,4 +1,4 @@
-PC-PHONE 01, płytki drukowane, rev M
+PC-PHONE 01, płytki drukowane, rev N
 
 To jest projekt wstępny: rozmieszczenie układów i połączenia blokowe.
 NIE WYSYŁAJ tych plików do produkcji. Nie ma w nich ścieżek ani prawdziwych pól lutowniczych.
@@ -6,9 +6,9 @@ NIE WYSYŁAJ tych plików do produkcji. Nie ma w nich ścieżek ani prawdziwych 
 plyta-glowna.kicad_pcb   płyta główna 73 x 62,3 mm z ramieniem, kształt L, 0,8 mm, 12 warstw (KiCad 7 lub nowszy)
 plytka-dolna.kicad_pcb   płytka dolna z portami USB-C, 6 warstw
 schemat-1..3             schemat blokowy: zasilanie; procesor, dysk, łączność; USB i ekran
-lista-elementow.csv      96 elementów z położeniem i wymiarami
+lista-elementow.csv      99 elementów z położeniem i wymiarami
 rozmieszczenie-*.png     rysunki rozmieszczenia
-przeglad-funkcji.txt     przegląd 24 funkcji w rev M, ułożony przez Claude, nie zastępuje sprawdzenia przez elektronika
+przeglad-funkcji.txt     przegląd 25 funkcji w rev N, ułożony przez Claude, nie zastępuje sprawdzenia przez elektronika
 
 Jedno pole lub jedna linia oznacza całą grupę sygnałów, a nie pojedynczą nóżkę.
 Dopisek "gabaryt zalozony" oznacza, że wymiar trzeba sprawdzić w dokumentacji producenta.
@@ -27,3 +27,5 @@ Rev L: osobny układ TPM 2.0 (Infineon SLB 9672, U58) obok pamięci UEFI, na szy
 Wymagania dla dostawcy UEFI: start z NVMe i z pendrive'a na obu portach bez klawiatury; TPM w procesorze włączony domyślnie, U58 do wyboru; Secure Boot z certyfikatami Microsoftu z 2023 roku, w tym dla programów rozruchowych Linuksa; możliwość wyłączenia Secure Boot i wgrania własnych kluczy; zasilanie + ściszanie otwiera BIOS, zasilanie + pogłaśnianie uruchamia pendrive; aktualizacja z Windows i Linuksa; naprawa przez pola serwisowe J17.
 Rev M: czujnik światła i zbliżenia ams OSRAM TMD3721 (4,65 x 1,86 x 0,9 mm, 1,8 V, I2C) na taśmie aparatów, pod ekranem, obok przedniego aparatu. Na płycie zmieniły się tylko J5 (stałe 1,8 V, przerwanie i sygnał VSYNC ekranu dla czujnika) i J3 (wyjście VSYNC z ekranu). Czujnik ma zasilanie poza suwakiem prywatności, więc działa też przy wyłączonych aparatach. Liczba elementów na płytach i obrys bez zmian.
 Do ustalenia dla czujnika: karta katalogowa TMD3721 z układem nóżek (publiczna strona podaje tylko główne dane), dostępność, przepuszczalność panelu dla światła i podczerwieni 940 nm, okienko 5,4 x 2,6 mm bez folii i grafitu z tyłu panelu (środek 7,5 mm w prawo od osi i 10,6 mm od górnej krawędzi telefonu, patrząc na ekran), czy ekran podaje VSYNC, obsługa w programie koncentratora czujników procesora (standard HID). Zapas: TCS3720 z osobnym nadajnikiem.
+Rev N: GPS. Odbiornik GNSS (GPS, Galileo, GLONASS, BeiDou, QZSS) jest w modemie klasy Quectel RM520N-GL, więc nie ma osobnego układu. Według karty katalogowej pasmo L1 wchodzi gniazdem ANT3, a L5 gniazdem ANT1, oba razem z odbiorem 5G. Podłączono je do górnych anten (górny odcinek ramy i antena w rogu), bo dłoń zasłania je rzadziej, a gniazda nadawcze ANT0 i ANT2 zostały na dole, tam gdzie czujnik zbliżenia dłoni. Doszły złącza kabelków J20 i styki anten J21 i J22 na ramieniu płyty. Kabelek koncentryczny zamiast długiej ścieżki, bo każdy 1 dB straty przed odbiornikiem osłabia sygnał GPS. Nowa linia GPS_WYLACZNIK z procesora do modemu (nóżka 26, W_DISABLE2#, stan niski wyłącza odbiornik). Obrys płyty bez zmian.
+Do ustalenia dla GPS: wersja modemu z odbiornikiem GNSS przy zamówieniu; antena bierna (modem nie jest przewidziany do anteny ze wzmacniaczem); antena w rogu ma 6,5 x 6,5 mm, za mało dla L5 (1176 MHz), więc powiększyć ją albo używać samego L1; zakłócenia od płyty, dysku i USB w paśmie 1559-1609 MHz; w trybie PCIe modem nie wysyła ciągłych danych NMEA po USB (forum Quectel), więc położenie trzeba czytać poleceniem albo przełączyć modem na USB; sterownik GNSS dla Windows od dostawcy modemu.

@@ -248,3 +248,13 @@ c['U1']['pins'].update({'TPM CS':'TPM_CS','TPM przerw.':'TPM_PRZERWANIE'})
 c['J5']['name']='Zlacze tasmy aparatow, mikrofonu i czujnika swiatla'
 c['J5']['pins'].update({'Czujnik 1V8':'V1V8','Czujnik przerw.':'PRZERWANIA_CZUJNIKOW','Czujnik VSYNC':'VSYNC_EKRANU'})
 c['J3']['pins']['VSYNC']='VSYNC_EKRANU'
+
+# --- wersja N: GPS. Odbiornik jest w modemie (zamówić wersję z GNSS): L1 wchodzi gniazdem ANT3, L5 gniazdem ANT1. Oba idą do górnych anten, dwa nadajniki (ANT0, ANT2) zostają na dole ---
+G1,G5='RF_5G_1_GPS_L1','RF_5G_3_GPS_L5'
+c['J4']['name']='Gniazdo M.2 klucz B, modem 5G z odbiornikiem GPS'
+pin('J4',GPS='GPS_WYLACZNIK'); pin('U1',GPS='GPS_WYLACZNIK')
+a('J20','Zlacza koncentryczne modemu, gorne anteny 2x',M,'F',2.6,7.1,150.3,152.3,0.9,'Z',{'ANT3 5G i GPS L1':G1,'ANT1 5G i GPS L5':G5,'GND':'GND'})
+a('J21','Styk gornej anteny, 5G i GPS L1',M,'R',-2.2,-0.2,158.0,159.6,0.2,'Z',{'Antena':G1,'GND':'GND'})
+a('J22','Styk anteny w rogu, 5G i GPS L5',M,'R',8.0,10.0,152.3,153.8,0.2,'Z',{'Antena':G5,'GND':'GND'})
+c={q['ref']:q for q in C}
+c['J18']['name']='Zlacza koncentryczne modemu, dolne anteny 2x (ANT0, ANT2)'

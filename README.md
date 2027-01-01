@@ -92,7 +92,23 @@ Według obliczeń ładowarkę i dok można przechylić o ponad 40 stopni, zanim 
 
 ![Zbliżenia gniazd w doku i w skrzynce eGPU oraz małe pionowe logo na telefonie i etui](obrazy/gniazda-i-logo.png)
 
-Gniazda w modelach mają prawdziwe wymiary i kończą się równo ze ścianą. W doku wszystkie są na jednej płytce, a ich nazwy na tylnej ściance. **Tej płytki jeszcze nie ma**, musi ją zaprojektować elektronik.
+Gniazda w modelach mają prawdziwe wymiary i kończą się równo ze ścianą. W doku wszystkie są na jednej płytce, a ich nazwy na tylnej ściance.
+
+### Płytka portów doku
+
+![Schemat blokowy płytki portów: od telefonu i zasilacza, przez rozdzielacz, hub i zasilanie, do gniazd](plytka-doku/schemat-blokowy.png)
+
+Jest już wstępny projekt płytki: schemat, lista 71 części i ich rozmieszczenie w KiCad, w katalogu [plytka-doku](plytka-doku/). **Nie zamawiaj jej.** Nie ma ścieżek, a nóżki układów są tylko nazwane, więc musi ją dokończyć elektronik.
+
+- **Wentylator ma stać, gdy procesor jest chłodny.** Program i symulacja są gotowe, ale nikt nie sprawdził ich jeszcze na prawdziwym wentylatorze.
+- **Obraz:** HDMI ma dawać 4K 60 Hz. Gdy jednocześnie działa szybkie USB, kolor jest uproszczony (4:2:2).
+- **Zasilacz:** według szacunku 100 W wystarcza na porty i ładowanie telefonu do 45 W.
+
+### Najpierw mała próbka
+
+![Wgłębienie doku z dwiema miękkimi podkładkami oraz rozłożona próbka do wydruku: dół telefonu, wycinek korpusu, puste wtyki i docisk](obrazy/proba-doku.png)
+
+Przed drukiem całego doku wydrukuj [małą próbkę](akcesoria/proba-doku/), ok. 60 g PETG. Pokaże, czy telefon dobrze siedzi i czy wtyki trafiają w porty. We wgłębieniu są też miękkie podkładki z TPU, żeby etui się nie rysowało.
 
 ## Skrzynka eGPU (koncepcja)
 
@@ -187,12 +203,14 @@ Pojemność, moc ładowania, temperatury i wytrzymałość to obliczenia i szacu
 
 ### GPS i nawigacja
 
-Projekt zakłada modem klasy Quectel RM520N-GL. Odbiornik pozycji jest w modemie, więc nie potrzeba osobnego układu. Na tym telefonie nikt tego jeszcze nie sprawdził.
+![Góra telefonu od tyłu z dwiema górnymi antenami oraz płyta od strony ekranu z modemem 5G i GPS](obrazy/gps-w-telefonie.png)
 
-- **Systemy satelitarne:** [GPS, Galileo, GLONASS, BeiDou i QZSS](<https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7133/Quectel_RM520N_Series_5G_Specification_V1.3.pdf>). Producent podaje tę funkcję jako opcję, więc trzeba zamówić wersję z odbiornikiem.
-- **Anteny:** modem odbiera pozycję [przez dwie z czterech anten 5G](<https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/rm520_5F00_modem_5F00_datasheet.pdf>), jedną w paśmie L1, drugą w L5. Czułość w obudowie i w dłoni trzeba zmierzyć.
-- **Linux:** ModemManager ma [obsługę pozycji z modemu](<https://freedesktop.org/software/ModemManager/api/latest/gdbus-org.freedesktop.ModemManager1.Modem.Location.html>), a GeoClue może ją podawać aplikacjom. Z tym modemem trzeba to sprawdzić, bo jeden z użytkowników miał satelity [w Windows, ale nie w Linuksie](<https://forums.quectel.com/t/rm520n-gl-raspberry-fails-gnss-but-windows-works-with-everything-equal/63032>).
-- **Windows:** ten sam użytkownik uzyskał w Windows dokładną pozycję. Czy Mapy i inne aplikacje dostaną ją same, zależy od sterownika, do sprawdzenia z dostawcą modemu.
+Odbiornik jest w modemie 5G klasy Quectel RM520N-GL, więc nie potrzeba osobnego układu. Na tym telefonie nikt tego jeszcze nie sprawdził.
+
+- **Systemy satelitarne:** [GPS, Galileo, GLONASS, BeiDou i QZSS](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7133/Quectel_RM520N_Series_5G_Specification_V1.3.pdf). Producent podaje tę funkcję jako opcję, więc trzeba zamówić wersję z odbiornikiem.
+- **Anteny:** GPS odbiera górny odcinek ramy, bo dłoń zasłania go rzadziej niż dół. Pierwsza wersja liczy na samo pasmo L1. Modem [ma też wejście dla pasma L5](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/rm520_5F00_modem_5F00_datasheet.pdf), ale antena w rogu jest na nie dziś za mała.
+- **Linux:** pozycję z modemu może podawać [ModemManager](https://freedesktop.org/software/ModemManager/api/latest/gdbus-org.freedesktop.ModemManager1.Modem.Location.html). Trzeba to sprawdzić, bo przy połączeniu PCIe ten modem [nie wysyła ciągłych danych GPS](https://forums.quectel.com/t/rm520-gl-no-nmea-output/44083).
+- **Windows:** mapy dostaną pozycję tylko wtedy, gdy dostawca modemu da [sterownik GNSS](https://learn.microsoft.com/en-my/Windows-hardware/drivers/gnss/gnss-driver-architecture).
 
 ## Co jest w repozytorium
 
@@ -201,9 +219,10 @@ Projekt zakłada modem klasy Quectel RM520N-GL. Odbiornik pozycji jest w modemie
 | [dokumentacja](dokumentacja/projekt.md) | pełny opis projektu, źródła danych, ryzyka i plan testów |
 | [specyfikacja procesora](dokumentacja/procesor.md) | dane Intela i osobno założenia projektu |
 | [model-3d](model-3d/) | modele telefonu, etui, podstawki, doku, gamepada, podstawki podróżnej i koncepcja skrzynki eGPU: pliki STEP, źródła i generatory |
-| [plytka-drukowana](plytka-drukowana/) | rozmieszczenie i schematy blokowe w KiCad 7, lista 96 elementów |
+| [plytka-drukowana](plytka-drukowana/) | rozmieszczenie i schematy blokowe w KiCad 7, lista 99 elementów |
+| [plytka-doku](plytka-doku/) | wstępny projekt płytki portów doku w KiCad 7, program i symulacja wentylatora |
 | [druk-probny](druk-probny/) | pliki STL do sprawdzenia kształtu telefonu |
-| [akcesoria](akcesoria/) | pliki STL etui, podstawki Qi2 i doku, szkło hartowane na ekran (DXF i STEP), radiator w STEP, naklejki z kodami QR |
+| [akcesoria](akcesoria/) | pliki STL etui, podstawki Qi2 i doku, szkło hartowane na ekran (DXF i STEP), radiator w STEP, naklejki z kodami QR, mała próbka doku |
 | [gamepad](gamepad/) | pliki STL rozsuwanego gamepada, dwie szyny w DXF i STEP, opis złożenia; bez elektroniki |
 | [podstawka-podrozna](podstawka-podrozna/) | pliki STL składanej podstawki, lista kołków i nóżek, obliczenia |
 | [obliczenia-ramy](obliczenia-ramy/) | obliczenia wytrzymałości ramy i ich wyniki |

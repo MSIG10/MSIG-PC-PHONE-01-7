@@ -51,7 +51,7 @@ Co daje i co kosztuje ten wybór:
 | Ekran | OLED 7,0 cala, 19,5:9, ok. 1280 x 2772, 120 Hz | Panel na zamówienie; gotowy [panel 7 cali 1080 x 1920](https://www.displaymodule.com/products/7-0inch-amoled-display-1080x1920-dmkdo0700fhca) kosztuje 149 USD, ale ma 89 mm szerokości |
 | Mostek ekranu | Lontium LT7911EXC, eDP na MIPI DSI | Procesor wyprowadza eDP, a panele telefonów używają MIPI |
 | Łączność 5G | Moduł klasy [Quectel RM520N](https://www.quectel.com/product/5g-rm520n-series/), 30 x 52 x 2,3 mm | Sterownik Windows x64 trzeba dobrać razem z dostawcą |
-| GPS i nawigacja | Odbiornik w tym samym modemie: GPS, Galileo, GLONASS, BeiDou, QZSS, przez dwie z czterech anten 5G (L1 i L5) | Trzeba zamówić wersję modemu z odbiornikiem i sprawdzić sterowniki. [Szczegóły](../README.md#gps-i-nawigacja) |
+| GPS i nawigacja | Odbiornik w modemie 5G: GPS, Galileo, GLONASS, BeiDou i QZSS | Zamówić wersję modemu z odbiornikiem. Sygnał łapią górne anteny |
 | eSIM | Osobny układ eUICC w obudowie MFF2 | Bez tacki SIM |
 | Wi-Fi i Bluetooth | Wi-Fi 7 i Bluetooth, moduł [Intel BE201](https://www.intel.com/content/www/us/en/products/sku/230079/intel-wi-fi-7-be201.html) | Moduł do wlutowania 12 x 16 x 1,7 mm |
 | Bateria | 2 ogniwa po ok. 4800 mAh połączone szeregowo, krzemowo-węglowe, razem ok. 37,5 Wh | Pakiet na zamówienie. Ma tyle energii, co jedno ogniwo ok. 9600 mAh |
@@ -70,7 +70,7 @@ Nie ma gniazda Jack 3,5 mm, tacki SIM ani czytnika kart.
 
 Źródła modelu są w katalogu [model-3d](../model-3d/).
 
-Model ma 121 części w skali 1:1, które się nie przenikają. Układ od góry: aparaty z ramieniem płyty głównej, płyta główna z procesorem, dwa ogniwa baterii obok siebie, a na dole płytka z dwoma portami USB-C i głośnikiem. Porty, przyciski, głośniki i mikrofony leżą w jednej linii na środku grubości telefonu. Na klapce w kremowym kolorze akcesoriów są kod QR i nazwa MSIG PC-PHØNE 01. Ekran pokazuje menu w stylu Fedora KDE Plasma Mobile; ikony są uproszczone.
+Model ma 121 części w skali 1:1, które się nie przenikają. Układ od góry: aparaty z ramieniem płyty głównej, płyta główna z procesorem, dwa ogniwa baterii obok siebie, a na dole płytka z dwoma portami USB-C i głośnikiem. Porty, przyciski, głośniki i mikrofony leżą w jednej linii na środku grubości telefonu. Na klapce w kremowym kolorze akcesoriów są kod QR i nazwa MSIG PC-PHØNE 01. Ekran pokazuje menu w stylu Fedora KDE Plasma Mobile bez dolnej belki z przyciskami; ikony są uproszczone.
 
 Rogi obrazu mają promień 5,2 mm zamiast 9,2 mm, a rogi obudowy 8 mm zamiast 12 mm. Zaokrąglenia zasłaniają teraz łącznie około 23 mm² obrazu zamiast 73 mm², a elektronika ma więcej miejsca w narożach. Porty USB-C są osadzone w wycięciach płytki dolnej, dzięki czemu trafiają na środek grubości.
 
@@ -284,6 +284,22 @@ Liczby o cieple pochodzą z uproszczonego obliczenia i trzeba je zmierzyć.
 - **Szczelność:** jest miejsce na uszczelki ekranu, tylnej klapki i aparatu oraz membrany głośników. Porty USB-C, przyciski i mikrofony potrzebują jeszcze uszczelnionych wersji. Klasę wodoodporności można podać dopiero po badaniu.
 - **Wytrzymałość:** rama dobrze znosi zginanie, ale upadek na beton bez etui płasko na krawędź może ją uszkodzić. Liczby są w części „Wytrzymałość ramy”.
 
+### GPS i nawigacja
+
+Telefon ma GPS. Odbiornik jest w modemie 5G klasy Quectel RM520N-GL i korzysta z satelitów GPS, Galileo, GLONASS, BeiDou i QZSS. Nie trzeba więc osobnego układu, a wymiary telefonu i bateria są bez zmian. Kompas i czujniki ruchu, potrzebne do kierunku na mapie, były na płycie już wcześniej.
+
+![Góra telefonu od tyłu z zaznaczonymi dwiema antenami GPS oraz płyta od strony ekranu z modemem 5G i GPS](../obrazy/gps-w-telefonie.png)
+
+*Góra telefonu od tyłu z zaznaczonymi dwiema antenami GPS oraz płyta od strony ekranu z modemem 5G i GPS*
+
+- **Anteny:** modem odbiera GPS [dwoma z czterech gniazd antenowych](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/rm520_5F00_modem_5F00_datasheet.pdf). Podłączyłem je do górnych anten, bo dłoń zasłania je rzadziej. Główne pasmo L1 idzie do górnego odcinka ramy.
+- **Dokładniejsze pasmo L5:** antena w rogu jest dziś na nie za mała. Musi ją powiększyć i dostroić inżynier radiowy. Bez tego GPS działa na samym L1.
+- **Wyłączanie:** system może wyłączyć odbiornik osobnym sygnałem, bez wyłączania 5G.
+- **Linux:** położenie z modemu podaje program [ModemManager](https://freedesktop.org/software/ModemManager/api/latest/gdbus-org.freedesktop.ModemManager1.Modem.Location.html). Działanie z tym modelem trzeba sprawdzić, bo przy połączeniu PCIe modem [nie wysyła ciągłych danych GPS](https://forums.quectel.com/t/rm520-gl-no-nmea-output/44083).
+- **Windows:** mapy dostaną położenie tylko wtedy, gdy dostawca modemu da [sterownik GNSS](https://learn.microsoft.com/en-my/Windows-hardware/drivers/gnss/gnss-driver-architecture). Trzeba o niego zapytać przed zakupem.
+
+Dokładność i czas łapania sygnału można podać dopiero po pomiarze na prototypie.
+
 ### Czujnik światła i zbliżenia
 
 Pod ekranem, obok przedniego aparatu, jest jeden mały układ z dwoma czujnikami. Czujnik światła dobiera jasność ekranu, a czujnik zbliżenia pozwala zgasić ekran przy uchu. Z zewnątrz go nie widać, a wymiary telefonu, bateria i front są bez zmian.
@@ -420,18 +436,18 @@ Wydruk nie nadaje się do prób upadku, szczelności ani temperatury. Nie wkład
 
 ## Płytka drukowana
 
-Wszystkie układy mieszczą się na dwóch płytkach: głównej w kształcie L (73 x 62,3 mm z ramieniem) i małej dolnej z portami USB-C. To projekt wstępny, wersja M, z 96 elementami i 133 grupami połączeń. Nie ma jeszcze ścieżek ani prawdziwych pól lutowniczych, więc plików nie wolno wysłać do produkcji.
+Wszystkie układy mieszczą się na dwóch płytkach: głównej w kształcie L (73 x 62,3 mm z ramieniem) i małej dolnej z portami USB-C. To projekt wstępny, wersja N, z 99 elementami i 136 grupami połączeń. Nie ma jeszcze ścieżek ani prawdziwych pól lutowniczych, więc plików nie wolno wysłać do produkcji.
 
 ### Przegląd przed wersją finalną
 
-Płyta nie jest jeszcze gotowa do wersji finalnej. Przejrzałem ją układ po układzie i porównałem z kartami producentów. Braki, które dało się usunąć w projekcie, są usunięte w wersji K. W wersji L doszedł zapasowy układ TPM 2.0, a w wersji M podłączenie czujnika światła i zbliżenia. Resztę muszą zrobić firmy z drugiej tabeli.
+Płyta nie jest jeszcze gotowa do wersji finalnej. Przejrzałem ją układ po układzie i porównałem z kartami producentów. Braki, które dało się usunąć w projekcie, są usunięte w wersji K. W wersji L doszedł zapasowy układ TPM 2.0, w wersji M podłączenie czujnika światła i zbliżenia, a w wersji N złącza górnych anten dla 5G i GPS. Resztę muszą zrobić firmy z drugiej tabeli.
 
 | Obszar | Było w porządku | Poprawione w wersji K |
 | --- | --- | --- |
 | Dźwięk | Osobny wzmacniacz górnego i dolnego głośnika, dwa mikrofony, suwak odcina mikrofony. Słuchawki przez USB-C lub Bluetooth | Wzmacniacze z listy, którą Linux obsługuje na tym procesorze: [CS35L56](https://docs.kernel.org/6.18/sound/codecs/cs35l56.html) lub RT1320 |
 | BIOS i przyciski | Przyciski idą do kontrolera EC, więc działają przed startem systemu | Stałe zasilanie EC, sygnały startu procesora, wymuszone wyłączenie, pola serwisowe do naprawy BIOS-u |
 | USB i pendrive | Linie danych obu portów idą prosto do procesora | 5 V dla pendrive’a i klawiatury na obu portach, także gdy drugi port ładuje. Sterowanie układów USB4 i ochrona linii danych |
-| Modem i anteny | Cztery anteny 5G, z których dwie odbierają też GPS, dwie anteny Wi-Fi i antena NFC | Droga do trzech dolnych anten, włączanie i reset modemu, [czujnik zbliżenia dłoni](https://www.digikey.ca/en/products/detail/semtech-corporation/SX9324ICSTRT/16212738), który zmniejsza moc nadawania |
+| Modem i anteny | Cztery anteny 5G, z których dwie górne odbierają też GPS, dwie anteny Wi-Fi i antena NFC | Droga do trzech dolnych anten, włączanie i reset modemu, [czujnik zbliżenia dłoni](https://www.digikey.ca/en/products/detail/semtech-corporation/SX9324ICSTRT/16212738), który zmniejsza moc nadawania |
 | Zasilanie | Bateria, ładowanie i zasilanie procesora | Kolejność włączania, reset układów, trzy czujniki temperatury |
 | Ekran, aparaty, czujniki | Obraz, dotyk, trzy aparaty, czytnik palca, NFC | Sterowanie mostka ekranu i aparatów, sterownik lampy LED, kompas odsunięty od cewek i magnesów |
 | Dysk | SSD NVMe na czterech liniach PCIe | Reset dysku |
@@ -469,9 +485,9 @@ Mikrofony i aparaty · 2 mikrofony, 3 aparaty
 
 Procesor, dysk SSD, układy ładowania i NFC leżą od strony tylnej klapki, przy komorze parowej. Zasilanie procesora leży od strony ekranu, a układ, który obniża dla niego napięcie dwóch ogniw, tuż nad procesorem od strony klapki. Na ramieniu są złącze aparatów, eSIM, wzmacniacz górnego głośnika, kompas i sterownik lampy. Przetwornica 5 V dla portów leży od strony ekranu, obok gniazda modemu. Oba układy JHL9040R są na płytce dolnej, tuż przy portach.
 
-![Rozmieszczenie elementów na płycie głównej z obu stron, wersja M, z układem TPM 2.0 obok pamięci UEFI](../plytka-drukowana/rozmieszczenie-plyta-glowna.png)
+![Rozmieszczenie elementów na płycie głównej z obu stron, wersja N, ze złączami górnych anten dla 5G i GPS](../plytka-drukowana/rozmieszczenie-plyta-glowna.png)
 
-*Rozmieszczenie elementów na płycie głównej z obu stron, wersja M, z układem TPM 2.0 obok pamięci UEFI*
+*Rozmieszczenie elementów na płycie głównej z obu stron, wersja N, ze złączami górnych anten dla 5G i GPS*
 
 ![Rozmieszczenie elementów po obu stronach płytki dolnej, wersja K, z ochroną linii USB4 i czujnikiem zbliżenia dłoni](../plytka-drukowana/rozmieszczenie-plytka-dolna.png)
 
@@ -518,8 +534,8 @@ Największe ryzyko to dostęp do procesora i jego dokumentacji oraz praca przy 5
 ### Co sprawdziłem
 
 - **Rozmieszczenie:** KiCad nie znalazł kolizji ani zbyt małych odstępów. Połączenia są celowo niepoprowadzone.
-- **Schemat:** wszystkie 132 grupy połączeń zgadzają się z listą elementów.
-- **Przegląd funkcji:** skrypt szuka 107 potrzebnych połączeń w 24 funkcjach i w wersji M znajduje wszystkie. W wersji J, przed poprawkami, brakowało 49 z 99. Listę potrzebnych połączeń ułożyłem sam, więc nie zastępuje ona sprawdzenia przez elektronika.
+- **Schemat:** wszystkie 136 grup połączeń zgadza się z listą elementów.
+- **Przegląd funkcji:** skrypt szuka 111 potrzebnych połączeń w 25 funkcjach i w wersji N znajduje wszystkie. W wersji J, przed poprawkami, brakowało 49 z 99. Listę potrzebnych połączeń ułożyłem sam, więc nie zastępuje ona sprawdzenia przez elektronika.
 - **Model 3D:** żadne części nie zachodzą na siebie. Nad najwyższą cewką zostaje 0,55 mm do karty modemu.
 - **Niesprawdzone:** nagrzewanie się układów zasilania pod modemem, zakłócenia i jakość sygnału, zwłaszcza w długich taśmach USB4, którymi idą też tory dolnych anten.
 
@@ -658,11 +674,17 @@ Port USB-C jest na dole z tyłu, więc przewód nie przechodzi obok telefonu. Ty
 
 **Telefon stoi we wgłębieniu.** Jego dół jest ok. 24 mm nad stołem. Przednia krawędź dna wgłębienia jest równa z wierzchem skrzynki, tylna leży 5,8 mm niżej, więc pod telefonem nic nie wystaje. Niżej zejść się nie da bez podwyższania skrzynki, bo łby wkrętów pod wtykami USB-C są już ok. 2 mm nad dnem.
 
+**Miękkie podkładki i próbny wydruk.** We wgłębieniu są dwie wklejane podkładki z TPU o grubości 0,8 mm. Wystają 0,2 mm, więc dół etui leży tylko na nich i się nie rysuje, a wysokość telefonu się nie zmienia. Przed drukiem całego doku warto wydrukować małą próbkę, ok. 60 g PETG: wycinek z wgłębieniem, dół telefonu w etui i puste wtyki. Pokaże, czy telefon dobrze siedzi i czy wtyki trafiają w porty. Pliki i lista kontrolna są w katalogu [akcesoria/proba-doku](../akcesoria/proba-doku/).
+
+![Wgłębienie doku z dwiema miękkimi podkładkami oraz rozłożona próbka do wydruku: dół telefonu, wycinek korpusu, puste wtyki i docisk](../obrazy/proba-doku.png)
+
+*Wgłębienie doku z dwiema miękkimi podkładkami oraz rozłożona próbka do wydruku: dół telefonu, wycinek korpusu, puste wtyki i docisk*
+
 ![Zbliżenia gniazd w doku i w skrzynce eGPU oraz małe pionowe logo na telefonie i etui](../obrazy/gniazda-i-logo.png)
 
 *Zbliżenia gniazd w doku i w skrzynce eGPU oraz małe pionowe logo na telefonie i etui*
 
-Gniazda w modelu mają prawdziwe wymiary i kończą się równo ze ścianą, więc wtyczka wchodzi do końca. Z tyłu są LAN, USB-A, USB-C, HDMI, DC IN i USB4 / eGPU, a z boku USB-C i jack 3,5 mm. Wszystkie są na jednej płytce 107 x 51 mm. Nazwy gniazd są na tylnej ściance, tylko LAN nie ma podpisu, bo gniazdo jest za wysokie. Korpus i dno dzielą się w połowie wysokości gniazd, dlatego płytkę wyjmuje się razem z dnem po odkręceniu 4 śrub. Płytkę trzymają 4 wkręty i 2 kołki w dnie, które przejmują nacisk przy wkładaniu wtyczki. Samej płytki jeszcze nie zaprojektowano.
+Gniazda w modelu mają prawdziwe wymiary i kończą się równo ze ścianą, więc wtyczka wchodzi do końca. Z tyłu są LAN, USB-A, USB-C, HDMI, DC IN i USB4 / eGPU, a z boku USB-C i jack 3,5 mm. Wszystkie są na jednej płytce 109 x 51 mm. Nazwy gniazd są na tylnej ściance, tylko LAN nie ma podpisu, bo gniazdo jest za wysokie. Korpus i dno dzielą się w połowie wysokości gniazd, dlatego płytkę wyjmuje się razem z dnem po odkręceniu 4 śrub. Płytkę trzymają 4 wkręty i 2 kołki w dnie, które przejmują nacisk przy wkładaniu wtyczki. Projekt płytki jest opisany niżej.
 
 **Port USB4 / eGPU** to drugi port USB-C telefonu wyprowadzony na tył doku. Ma obsłużyć każde z tych urządzeń, po jednym naraz:
 
@@ -676,6 +698,30 @@ Port ma dawać 5 V do 3 A z zasilania doku, przez klucz, który nie wpuszcza pr�
 ![Jedna płytka z wszystkimi gniazdami doku, podpisy na tylnej ściance i korpus nasuwany z góry na dno](../obrazy/jedna-plytka-portow.png)
 
 *Jedna płytka z wszystkimi gniazdami doku, podpisy na tylnej ściance i korpus nasuwany z góry na dno*
+
+**Projekt płytki portów.** Gotowy jest schemat połączeń, lista 71 części i ich rozmieszczenie na płytce w KiCad. Program sprawdził, że wszystkie 246 połączeń zgadza się na schemacie i na płytce, a części się nie stykają. To jeszcze nie jest plik do zamówienia: nie ma ścieżek, a nóżki układów są tylko nazwane. Dokończyć musi to elektronik.
+
+![Schemat blokowy płytki portów: od telefonu i zasilacza, przez rozdzielacz, hub i zasilanie, do gniazd](../plytka-doku/schemat-blokowy.png)
+
+*Schemat blokowy płytki portów: od telefonu i zasilacza, przez rozdzielacz, hub i zasilanie, do gniazd*
+
+![Rozmieszczenie układów na płytce portów, widok z góry](../plytka-doku/rozmieszczenie.png)
+
+*Rozmieszczenie układów na płytce portów, widok z góry*
+
+| Część | Układ | Co daje |
+| --- | --- | --- |
+| Hub | Microchip USB7216C | porty USB do 10 Gb/s |
+| Obraz | TI TUSB1064 i Parade PS186 | HDMI 4K 60 Hz |
+| Ethernet | ASIX AX88179B | 1 Gb/s |
+| Dźwięk | C-Media HS-100B | słuchawki i mikrofon na jacku |
+| Zasilanie | TI TPS25730D, TPS56A37, TPS55289 | 5 V do 10 A dla portów, do 45 W dla telefonu |
+| USB4 / eGPU | Intel JHL9040R | odnowiony sygnał drugiego portu telefonu |
+| Sterownik | ST STM32G0B1 | uzgadnianie USB-C i wentylator, program trzeba napisać |
+
+- **Zasilacz:** 100 W wystarcza na wszystko naraz. Przy 65 W telefon dostaje 45 W, gdy porty są puste, a ok. 16 W, gdy wszystkie są mocno obciążone. To szacunek.
+- **Obraz na HDMI:** gdy jednocześnie działa szybkie USB, 4K 60 Hz ma uproszczony kolor 4:2:2. Pełny kolor wymaga przełączenia portów na wolniejsze USB 2.0 albo monitora podłączonego do portu USB4 / eGPU.
+- **Do potwierdzenia:** dostępność układów Parade i Intel, kolejność styków gniazda LAN oraz sygnał USB4 przez całą drogę.
 
 Dok skręca 20 śrub na klucz imbusowy: 4 x M3 x 12 łączą dno z korpusem, 4 x M4 x 35 trzymają osłonę i wentylator, 4 x M2 x 6 radiator, 4 x M2,5 x 10 docisk wtyków, a 4 x M2,5 x 5 płytkę portów. Łby M3, M4 i M2 są stożkowe i chowają się równo z powierzchnią.
 
@@ -694,6 +740,12 @@ Wentylator Noctua NF-A8 5V PWM (80 mm) jest z tyłu, na wysokości od portów US
 | Słaby styk etui z radiatorem | ok. 21 °C |
 | Powietrze przez radiator | ok. 17 m³/h |
 | Powietrze przez elektronikę portów | ok. 4 m³/h |
+
+**Wentylator staje, gdy procesor jest chłodny.** Czujnik na radiatorze włącza go przy 38 °C i zatrzymuje przy 33 °C. W symulacji dla pokoju 25 °C przy lekkiej pracy nie włącza się wcale, a przy stałych 10 W rusza po kilku minutach i pracuje na mniej więcej połowie obrotów. Gdy czujnik się odłączy albo sterownik przestanie działać, wentylator kręci się na pełnych obrotach. To uproszczony model, a postój przy zerowym sygnale trzeba sprawdzić na prawdziwym wentylatorze.
+
+![Symulacja dwóch godzin pracy: przez pierwsze 40 minut wentylator stoi, przy 10 W rusza, a po powrocie do lekkiej pracy znów staje](../plytka-doku/wentylator/wentylator-postoj.png)
+
+*Symulacja dwóch godzin pracy: przez pierwsze 40 minut wentylator stoi, przy 10 W rusza, a po powrocie do lekkiej pracy znów staje*
 
 - **Korpus:** nad wentylatorem jest cienki komin, a pod wentylatorem pusta komora. Tylna stopa jest wzmocniona i według obliczeń przy nacisku 30 N ma zapas 2,9. Nie było prób na wydruku.
 - **Radiator:** aluminiowa płytka 80,8 x 50 x 2,5 mm z 11 żeberkami 1 x 14 mm, około 47 g, 4 wkręty M2. Między nim a etui jest miękka podkładka termiczna 71 x 48 x 0,5 mm. Bez radiatora plecki byłyby cieplejsze o około 4 °C.
@@ -817,7 +869,7 @@ Przykładowa karta w modelu to Arc B580: [280 x 115 x 45 mm](https://techpowerup
 
 ### Co trzeba jeszcze zrobić
 
-- Sprawdź wymiary kupionej ładowarki i płytki huba przed drukiem, bo gniazda w modelach są na nie dopasowane.
+- Sprawdź wymiary kupionej ładowarki przed drukiem, bo gniazdo w modelu jest na nią dopasowane. Projekt płytki portów do doku musi dokończyć elektronik.
 - Wydrukuj podstawkę, dok i wkładki z PETG, z podporami, a etui z elastycznego TPU 90A lub 95A. Bez stalowych ciężarków podstawka i dok mogą się przewracać.
 - Wydrukuj atrapę szkła i ramkę do naklejania, sprawdź pasowanie z etui, a dopiero potem zamów szkło.
 - Radiator zamów jako frezowany z pliku STEP. Tańsza wersja to gotowy radiator do 68 x 50 x 15 mm przyklejony klejem termicznym do aluminiowej płytki 80,8 x 50 x 2,5 mm. Bez radiatora dok też działa, ale chłodzi słabiej, a telefon trzymają tylko dwie podpórki i boki tunelu.

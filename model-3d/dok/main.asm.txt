@@ -1,6 +1,7 @@
 partdown 3
 assembly "Dok do monitora" {
   use body = part("body.part")
+  use soft_pad = part("soft_pad.part")
   use lid = part("lid.part")
   use sink = part("sink.part")
   use sink_pad = part("sink_pad.part")
@@ -19,6 +20,7 @@ assembly "Dok do monitora" {
   use case = part("case.part")
   use case_magnets = part("case_magnets.part")
   joint base = fixed(world, body.home, same_way: true)
+  joint j_soft_pad = fixed(body.home, soft_pad.home, same_way: true)
   joint j_lid = fixed(body.home, lid.home, same_way: true)
   joint j_sink = fixed(body.home, sink.home, same_way: true)
   joint j_sink_pad = fixed(body.home, sink_pad.home, same_way: true)

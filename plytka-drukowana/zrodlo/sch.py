@@ -2,14 +2,14 @@ import uuid,collections,subprocess,re
 from parts import C
 U=lambda:str(uuid.uuid4());g=lambda v:round(round(v/1.27)*1.27,2)
 sheets=[('Zasilanie',lambda r:r in('J1','J15','Q1','Y1') or re.match(r'U1[0-9]$|Q1[56]$|Q2$|RT|C15$|L15$|C2[3567]$|U2|U7|C7|FL|J10|L[12]\d|L16|U42|U43|L42|L43|C1$|S1',r)),
-        ('Procesor, pamieci i lacznosc',lambda r:re.match(r'U[1-4]$|U4[01]|J[479]$|J1[678]$|H10|U5|H9|J[56]$',r)),
+        ('Procesor, pamieci i lacznosc',lambda r:re.match(r'U[1-4]$|U4[01]|J[479]$|J1[678]$|J2[012]$|H10|U5|H9|J[56]$',r)),
         ('USB, ekran i plytka dolna',lambda r:True)]
 left=list(C);used=[]
 for t,f in sheets:
     s=[c for c in left if f(c['ref'])];left=[c for c in left if c not in s];used.append((t,s))
 root=U()
 def build(fn,title,cs,page):
-    out=[f'(kicad_sch (version 20230121) (generator pcphone) (uuid {root if page==1 else U()}) (paper "{"A2" if len(cs)>30 else "A3"}")\n(title_block (title "PC-PHONE 01: {title}") (rev "M") (comment 1 "Schemat blokowy. Jedna linia to cala grupa sygnalow."))\n(lib_symbols\n'];inst=[]
+    out=[f'(kicad_sch (version 20230121) (generator pcphone) (uuid {root if page==1 else U()}) (paper "{"A2" if len(cs)>20 else "A3"}")\n(title_block (title "PC-PHONE 01: {title}") (rev "N") (comment 1 "Schemat blokowy. Jedna linia to cala grupa sygnalow."))\n(lib_symbols\n'];inst=[]
     x=60;y=30;rowh=0
     for c in cs:
         n=c['ref'];pins=list(c['pins'].items());k=(len(pins)+1)//2;w=45.72 if len(pins)>2 else 25.4;h=g(2.54*k+2.54)
@@ -21,7 +21,7 @@ def build(fn,title,cs,page):
             P.append((px,py,L,nn))
         out.append(s+'))\n')
         W=w+76
-        if x+W>(585 if len(cs)>30 else 400): x=60;y=g(y+rowh+12);rowh=0
+        if x+W>(585 if len(cs)>20 else 400): x=60;y=g(y+rowh+12);rowh=0
         cx=g(x+W/2-20);cy=g(y+h/2);x+=W;rowh=max(rowh,h)
         q=f'(symbol (lib_id "pc:{n}") (at {cx} {cy} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {U()}) (property "Reference" "{n}" (at {cx} {cy-h/2-1.5:.2f} 0) (effects (font (size 1.6 1.6) bold))) (property "Value" "{c["name"]}" (at {cx} {cy+h/2+1.5:.2f} 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))'
         q+=''.join(f' (pin "{pn}" (uuid {U()}))' for pn,_ in pins)+f' (instances (project "pc-phone" (path "/{root}" (reference "{n}") (unit 1)))))\n'

@@ -2,35 +2,191 @@ partdown 3
 part "Płytka portów (jedna na wszystkie gniazda)" {
   material "Electronics" (density: 2200 kg/m3)
   color "#2b4fa3"
-  mass 57 g
+  mass 60 g
   bought
-  // rough: jedna płytka na zamówienie: hub USB 3.2 z HDMI, danymi, Ethernetem, dźwiękiem i przepustem zasilania, a osobno na tej samej płytce port USB4 / eGPU, czyli drugi port telefonu przedłużony 1:1 (cztery pary szybkie, SBU, CC, USB 2.0). Układ odnawiający klasy Intel JHL9040R przepuszcza USB4, USB 3 i DisplayPort, a mały sterownik USB-C słucha linii CC i mówi mu, co podłączono. 5 V do 3 A daje dok przez klucz, który nie wpuszcza prądu z powrotem. Układy do dobrania, gabaryty założone. Gniazda w skali 1:1
-  sketch board_plan on xy(5 mm) { a = polygon([[-48.7 mm, 32 mm], [58.4 mm, 32 mm], [58.4 mm, 55.6 mm], [48.4 mm, 55.6 mm], [48.4 mm, 82.6 mm], [-48.7 mm, 82.6 mm]]) - circle(d: 2.8 mm, center: [-43 mm, 44 mm]) - circle(d: 2.8 mm, center: [-43 mm, 70 mm]) - circle(d: 2.8 mm, center: [42.5 mm, 37 mm]) - circle(d: 2.8 mm, center: [42.5 mm, 52.4 mm]) - circle(d: 2.8 mm, center: [24 mm, 64 mm]) - circle(d: 2.8 mm, center: [-8 mm, 36 mm]) }
+  // rough: płytka na zamówienie, rozmieszczenie i połączenia w plikach KiCad (plytka-doku). Hub USB 10 Gb/s, obraz na HDMI, LAN, dźwięk, zasilanie 5 V i ładowanie telefonu do 45 W, sterownik wentylatora. Osobno port USB4 / eGPU, czyli drugi port telefonu przez układ odnawiający. 5 V do 3 A daje dok przez klucz, który nie wpuszcza prądu z powrotem. Gabaryty układów z kart producentów, drobnica uproszczona, bez ścieżek. Gniazda w skali 1:1
+  sketch board_plan on xy(5 mm) { a = polygon([[-48.7 mm, 32 mm], [59.3 mm, 32 mm], [59.3 mm, 57.1 mm], [48.4 mm, 57.1 mm], [48.4 mm, 66.8 mm], [49.3 mm, 66.8 mm], [49.3 mm, 83.4 mm], [-49.3 mm, 83.4 mm], [-49.3 mm, 66.8 mm], [-48.7 mm, 66.8 mm]]) - circle(d: 2.8 mm, center: [-43 mm, 44 mm]) - circle(d: 2.8 mm, center: [-43 mm, 70 mm]) - circle(d: 2.8 mm, center: [42.5 mm, 37 mm]) - circle(d: 2.8 mm, center: [42.5 mm, 52.4 mm]) - circle(d: 2.8 mm, center: [24 mm, 64 mm]) - circle(d: 2.8 mm, center: [-8 mm, 36 mm]) }
   board = extrude(board_plan, 1.6 mm)
-  sketch chip1_plan on xy(6.6 mm) { a = rect(12.00 mm, 12.00 mm, center: [-6.00 mm, 54.00 mm]) }
-  chip1 = extrude(chip1_plan, 1 mm)
-  color chip1 "#1d2226"
-  sketch chip2_plan on xy(6.6 mm) { a = rect(8.00 mm, 8.00 mm, center: [-30.00 mm, 58.00 mm]) }
-  chip2 = extrude(chip2_plan, 0.9 mm)
-  color chip2 "#1d2226"
-  sketch chip3_plan on xy(6.6 mm) { a = rect(8.00 mm, 8.00 mm, center: [14.00 mm, 56.00 mm]) }
-  chip3 = extrude(chip3_plan, 1 mm)
-  color chip3 "#1d2226"
-  sketch chip4_plan on xy(6.6 mm) { a = rect(6.00 mm, 6.00 mm, center: [32.00 mm, 51.00 mm]) }
-  chip4 = extrude(chip4_plan, 0.9 mm)
-  color chip4 "#1d2226"
-  sketch ribbon_socket_plan on xy(6.6 mm) { a = rect(16.00 mm, 4.00 mm, center: [8.00 mm, 35.00 mm]) }
-  ribbon_socket = extrude(ribbon_socket_plan, 1.8 mm)
-  color ribbon_socket "#e8cf7a"
-  sketch retimer_plan on xy(6.6 mm) { a = rect(6.00 mm, 6.00 mm, center: [-43.00 mm, 59.00 mm]) }
-  retimer = extrude(retimer_plan, 0.9 mm)
-  color retimer "#1d2226"
-  sketch port_ctrl_plan on xy(6.6 mm) { a = rect(3.50 mm, 3.50 mm, center: [-37.05 mm, 58.75 mm]) }
-  port_ctrl = extrude(port_ctrl_plan, 0.8 mm)
-  color port_ctrl "#1d2226"
-  sketch egpu_socket_plan on xy(6.6 mm) { a = rect(9.20 mm, 4.00 mm, center: [-43.00 mm, 35.60 mm]) }
-  egpu_socket = extrude(egpu_socket_plan, 1.8 mm)
-  color egpu_socket "#e8cf7a"
+  sketch j1_plan on xy(6.6 mm) { a = rect(15.00 mm, 3.90 mm, center: [8.00 mm, 35.00 mm]) }
+  j1 = extrude(j1_plan, 1.8 mm)
+  color j1 "#e8cf7a"
+  sketch j2_plan on xy(6.6 mm) { a = rect(15.00 mm, 3.90 mm, center: [-40.40 mm, 35.00 mm]) }
+  j2 = extrude(j2_plan, 1.8 mm)
+  color j2 "#e8cf7a"
+  sketch j11_plan on xy(6.6 mm) { a = rect(9.90 mm, 4.50 mm, center: [20.00 mm, 47.30 mm]) }
+  j11 = extrude(j11_plan, 8 mm)
+  color j11 "#efe8d6"
+  sketch j12_plan on xy(6.6 mm) { a = rect(5.20 mm, 4.60 mm, center: [-15.50 mm, 39.00 mm]) }
+  j12 = extrude(j12_plan, 3.5 mm)
+  color j12 "#efe8d6"
+  sketch u9_plan on xy(6.6 mm) { a = rect(6.00 mm, 4.00 mm, center: [-30.00 mm, 71.60 mm]) }
+  u9 = extrude(u9_plan, 0.8 mm)
+  color u9 "#1d2226"
+  sketch u10_plan on xy(6.6 mm) { a = rect(3.00 mm, 3.00 mm, center: [-35.30 mm, 64.80 mm]) }
+  u10 = extrude(u10_plan, 1 mm)
+  color u10 "#1d2226"
+  sketch l1_plan on xy(6.6 mm) { a = rect(7.20 mm, 7.20 mm, center: [-28.00 mm, 63.60 mm]) }
+  l1 = extrude(l1_plan, 5 mm)
+  color l1 "#4b5257"
+  sketch c1_plan on xy(6.6 mm) { a = rect(4.30 mm, 7.30 mm, center: [-20.60 mm, 64.30 mm]) }
+  c1 = extrude(c1_plan, 2.8 mm)
+  color c1 "#b9a06b"
+  sketch c2_plan on xy(6.6 mm) { a = rect(5.00 mm, 3.60 mm, center: [-35.40 mm, 59.80 mm]) }
+  c2 = extrude(c2_plan, 1.8 mm)
+  color c2 "#b9a06b"
+  sketch u11_plan on xy(6.6 mm) { a = rect(3.00 mm, 5.00 mm, center: [-35.30 mm, 53.60 mm]) }
+  u11 = extrude(u11_plan, 1 mm)
+  color u11 "#1d2226"
+  sketch l2_plan on xy(6.6 mm) { a = rect(8.20 mm, 8.20 mm, center: [-28.20 mm, 54.40 mm]) }
+  l2 = extrude(l2_plan, 4.5 mm)
+  color l2 "#4b5257"
+  sketch c3_plan on xy(6.6 mm) { a = rect(5.00 mm, 5.00 mm, center: [-20.60 mm, 55.90 mm]) }
+  c3 = extrude(c3_plan, 2.5 mm)
+  color c3 "#b9a06b"
+  sketch u12_plan on xy(6.6 mm) { a = rect(2.00 mm, 2.00 mm, center: [-35.30 mm, 48.70 mm]) }
+  u12 = extrude(u12_plan, 0.8 mm)
+  color u12 "#1d2226"
+  sketch u13_plan on xy(6.6 mm) { a = rect(2.00 mm, 2.00 mm, center: [-31.50 mm, 48.40 mm]) }
+  u13 = extrude(u13_plan, 0.8 mm)
+  color u13 "#1d2226"
+  sketch u18_plan on xy(6.6 mm) { a = rect(1.50 mm, 1.50 mm, center: [-16.60 mm, 49.60 mm]) }
+  u18 = extrude(u18_plan, 1 mm)
+  color u18 "#1d2226"
+  sketch l3_plan on xy(6.6 mm) { a = rect(2.50 mm, 2.00 mm, center: [-13.20 mm, 49.60 mm]) }
+  l3 = extrude(l3_plan, 1.2 mm)
+  color l3 "#4b5257"
+  sketch u19_plan on xy(6.6 mm) { a = rect(1.50 mm, 1.50 mm, center: [-16.60 mm, 46.20 mm]) }
+  u19 = extrude(u19_plan, 1 mm)
+  color u19 "#1d2226"
+  sketch l4_plan on xy(6.6 mm) { a = rect(2.50 mm, 2.00 mm, center: [-13.20 mm, 46.20 mm]) }
+  l4 = extrude(l4_plan, 1.2 mm)
+  color l4 "#4b5257"
+  sketch u20_plan on xy(6.6 mm) { a = rect(1.50 mm, 1.50 mm, center: [-16.60 mm, 53.40 mm]) }
+  u20 = extrude(u20_plan, 1 mm)
+  color u20 "#1d2226"
+  sketch l5_plan on xy(6.6 mm) { a = rect(2.50 mm, 2.00 mm, center: [-13.20 mm, 53.40 mm]) }
+  l5 = extrude(l5_plan, 1.2 mm)
+  color l5 "#4b5257"
+  sketch u14_plan on xy(6.6 mm) { a = rect(2.00 mm, 2.00 mm, center: [29.20 mm, 66.60 mm]) }
+  u14 = extrude(u14_plan, 0.8 mm)
+  color u14 "#1d2226"
+  sketch u15_plan on xy(6.6 mm) { a = rect(2.00 mm, 2.00 mm, center: [12.10 mm, 73.90 mm]) }
+  u15 = extrude(u15_plan, 0.8 mm)
+  color u15 "#1d2226"
+  sketch u16_plan on xy(6.6 mm) { a = rect(2.00 mm, 2.00 mm, center: [44.10 mm, 47.20 mm]) }
+  u16 = extrude(u16_plan, 0.8 mm)
+  color u16 "#1d2226"
+  sketch u17_plan on xy(6.6 mm) { a = rect(2.00 mm, 2.00 mm, center: [-36.90 mm, 73.60 mm]) }
+  u17 = extrude(u17_plan, 0.8 mm)
+  color u17 "#1d2226"
+  sketch u8_plan on xy(6.6 mm) { a = rect(3.00 mm, 3.00 mm, center: [-3.00 mm, 40.80 mm]) }
+  u8 = extrude(u8_plan, 0.8 mm)
+  color u8 "#1d2226"
+  sketch u2_plan on xy(6.6 mm) { a = rect(6.00 mm, 4.00 mm, center: [8.00 mm, 44.00 mm]) }
+  u2 = extrude(u2_plan, 0.8 mm)
+  color u2 "#1d2226"
+  sketch ca1_plan on xy(6.6 mm) { a = rect(3.20 mm, 1.40 mm, center: [8.00 mm, 39.80 mm]) }
+  ca1 = extrude(ca1_plan, 0.4 mm)
+  color ca1 "#b9a06b"
+  sketch ca2_plan on xy(6.6 mm) { a = rect(3.20 mm, 1.40 mm, center: [5.40 mm, 49.10 mm]) }
+  ca2 = extrude(ca2_plan, 0.4 mm)
+  color ca2 "#b9a06b"
+  sketch u1_plan on xy(6.6 mm) { a = rect(12.00 mm, 12.00 mm, center: [5.00 mm, 58.00 mm]) }
+  u1 = extrude(u1_plan, 0.9 mm)
+  color u1 "#1d2226"
+  sketch y1_plan on xy(6.6 mm) { a = rect(2.50 mm, 3.20 mm, center: [-3.70 mm, 61.80 mm]) }
+  y1 = extrude(y1_plan, 0.8 mm)
+  color y1 "#b9a06b"
+  sketch ca3_plan on xy(6.6 mm) { a = rect(3.20 mm, 1.40 mm, center: [6.00 mm, 68.30 mm]) }
+  ca3 = extrude(ca3_plan, 0.4 mm)
+  color ca3 "#b9a06b"
+  sketch d3_plan on xy(6.6 mm) { a = rect(5.40 mm, 1.20 mm, center: [6.00 mm, 71.00 mm]) }
+  d3 = extrude(d3_plan, 0.5 mm)
+  color d3 "#1d2226"
+  sketch d4_plan on xy(6.6 mm) { a = rect(2.50 mm, 1.20 mm, center: [12.40 mm, 71.00 mm]) }
+  d4 = extrude(d4_plan, 0.5 mm)
+  color d4 "#1d2226"
+  sketch q1_plan on xy(6.6 mm) { a = rect(2.40 mm, 2.00 mm, center: [-0.60 mm, 71.00 mm]) }
+  q1 = extrude(q1_plan, 0.6 mm)
+  color q1 "#1d2226"
+  sketch ca5_plan on xy(6.6 mm) { a = rect(1.80 mm, 1.40 mm, center: [17.00 mm, 60.40 mm]) }
+  ca5 = extrude(ca5_plan, 0.4 mm)
+  color ca5 "#b9a06b"
+  sketch d7_plan on xy(6.6 mm) { a = rect(4.60 mm, 1.20 mm, center: [18.00 mm, 66.40 mm]) }
+  d7 = extrude(d7_plan, 0.5 mm)
+  color d7 "#1d2226"
+  sketch u4_plan on xy(6.6 mm) { a = rect(4.50 mm, 2.50 mm, center: [46.70 mm, 43.90 mm]) }
+  u4 = extrude(u4_plan, 0.8 mm)
+  color u4 "#1d2226"
+  sketch ca4_plan on xy(6.6 mm) { a = rect(1.40 mm, 3.20 mm, center: [47.80 mm, 40.40 mm]) }
+  ca4 = extrude(ca4_plan, 0.4 mm)
+  color ca4 "#b9a06b"
+  sketch d5_plan on xy(6.6 mm) { a = rect(1.20 mm, 5.40 mm, center: [50.00 mm, 40.40 mm]) }
+  d5 = extrude(d5_plan, 0.5 mm)
+  color d5 "#1d2226"
+  sketch d6_plan on xy(6.6 mm) { a = rect(2.50 mm, 1.20 mm, center: [48.60 mm, 35.30 mm]) }
+  d6 = extrude(d6_plan, 0.5 mm)
+  color d6 "#1d2226"
+  sketch ca6_plan on xy(6.6 mm) { a = rect(5.60 mm, 1.40 mm, center: [-2.20 mm, 49.20 mm]) }
+  ca6 = extrude(ca6_plan, 0.4 mm)
+  color ca6 "#b9a06b"
+  sketch u3_plan on xy(6.6 mm) { a = rect(7.00 mm, 7.00 mm, center: [-12.60 mm, 62.20 mm]) }
+  u3 = extrude(u3_plan, 0.9 mm)
+  color u3 "#1d2226"
+  sketch u23_plan on xy(6.6 mm) { a = rect(2.00 mm, 3.00 mm, center: [-18.30 mm, 70.80 mm]) }
+  u23 = extrude(u23_plan, 0.6 mm)
+  color u23 "#1d2226"
+  sketch d8_plan on xy(6.6 mm) { a = rect(5.40 mm, 1.20 mm, center: [-12.20 mm, 73.20 mm]) }
+  d8 = extrude(d8_plan, 0.5 mm)
+  color d8 "#1d2226"
+  sketch d9_plan on xy(6.6 mm) { a = rect(2.50 mm, 1.20 mm, center: [-6.60 mm, 73.20 mm]) }
+  d9 = extrude(d9_plan, 0.5 mm)
+  color d9 "#1d2226"
+  sketch u21_plan on xy(6.6 mm) { a = rect(2.90 mm, 2.40 mm, center: [-6.20 mm, 69.90 mm]) }
+  u21 = extrude(u21_plan, 1.1 mm)
+  color u21 "#1d2226"
+  sketch u5_plan on xy(6.6 mm) { a = rect(5.00 mm, 5.00 mm, center: [33.50 mm, 58.60 mm]) }
+  u5 = extrude(u5_plan, 0.9 mm)
+  color u5 "#1d2226"
+  sketch l6_plan on xy(6.6 mm) { a = rect(2.00 mm, 2.50 mm, center: [38.30 mm, 58.60 mm]) }
+  l6 = extrude(l6_plan, 1.2 mm)
+  color l6 "#4b5257"
+  sketch y2_plan on xy(6.6 mm) { a = rect(3.20 mm, 2.50 mm, center: [28.20 mm, 59.60 mm]) }
+  y2 = extrude(y2_plan, 0.8 mm)
+  color y2 "#b9a06b"
+  sketch ca7_plan on xy(6.6 mm) { a = rect(3.20 mm, 1.40 mm, center: [24.50 mm, 57.00 mm]) }
+  ca7 = extrude(ca7_plan, 0.4 mm)
+  color ca7 "#b9a06b"
+  sketch u6_plan on xy(6.6 mm) { a = rect(9.00 mm, 9.00 mm, center: [33.30 mm, 40.60 mm]) }
+  u6 = extrude(u6_plan, 1.6 mm)
+  color u6 "#1d2226"
+  sketch c4_plan on xy(6.6 mm) { a = rect(5.40 mm, 3.40 mm, center: [34.00 mm, 48.60 mm]) }
+  c4 = extrude(c4_plan, 1.9 mm)
+  color c4 "#b9a06b"
+  sketch u22_plan on xy(6.6 mm) { a = rect(6.00 mm, 6.00 mm, center: [-43.00 mm, 57.00 mm]) }
+  u22 = extrude(u22_plan, 0.9 mm)
+  color u22 "#1d2226"
+  sketch u24_plan on xy(6.6 mm) { a = rect(2.00 mm, 3.00 mm, center: [-46.90 mm, 49.60 mm]) }
+  u24 = extrude(u24_plan, 0.6 mm)
+  color u24 "#1d2226"
+  sketch ca8_plan on xy(6.6 mm) { a = rect(3.20 mm, 1.40 mm, center: [-41.60 mm, 51.60 mm]) }
+  ca8 = extrude(ca8_plan, 0.4 mm)
+  color ca8 "#b9a06b"
+  sketch ca9_plan on xy(6.6 mm) { a = rect(3.20 mm, 1.40 mm, center: [-43.00 mm, 62.20 mm]) }
+  ca9 = extrude(ca9_plan, 0.4 mm)
+  color ca9 "#b9a06b"
+  sketch d1_plan on xy(6.6 mm) { a = rect(1.20 mm, 2.60 mm, center: [-47.30 mm, 70.60 mm]) }
+  d1 = extrude(d1_plan, 0.5 mm)
+  color d1 "#1d2226"
+  sketch d2_plan on xy(6.6 mm) { a = rect(1.20 mm, 2.60 mm, center: [-38.70 mm, 70.60 mm]) }
+  d2 = extrude(d2_plan, 0.5 mm)
+  color d2 "#1d2226"
+  sketch d10_plan on xy(6.6 mm) { a = rect(1.20 mm, 2.50 mm, center: [-38.50 mm, 66.60 mm]) }
+  d10 = extrude(d10_plan, 0.5 mm)
+  color d10 "#1d2226"
+  sketch u7_plan on xy(6.6 mm) { a = rect(7.00 mm, 7.00 mm, center: [-24.20 mm, 42.70 mm]) }
+  u7 = extrude(u7_plan, 0.6 mm)
+  color u7 "#1d2226"
   // Gniazdo USB-C
   sketch egpu_plan on xz(-85.8 mm) { a0 = slot(from: [-46.87 mm, 8.2 mm], to: [-41.13 mm, 8.2 mm], width: 3.2 mm) }
   egpu = extrude(egpu_plan, 9.5 mm)
@@ -83,7 +239,7 @@ part "Płytka portów (jedna na wszystkie gniazda)" {
   color power_pins "#e8cf7a"
   // Gniazdo HDMI typu A
   sketch hdmi_plan on xz(-85.8 mm) { a0 = polygon([[-19.5 mm, 12.14 mm], [-4.5 mm, 12.14 mm], [-4.5 mm, 8.77 mm], [-6.6 mm, 6.6 mm], [-17.4 mm, 6.6 mm], [-19.5 mm, 8.77 mm]], corner: 0.3 mm) }
-  hdmi = extrude(hdmi_plan, 12 mm)
+  hdmi = extrude(hdmi_plan, 10.5 mm)
   color hdmi "#c9ced1"
   sketch hdmi_in_plan on xz(-77.8 mm) { a0 = polygon([[-19 mm, 11.64 mm], [-5 mm, 11.64 mm], [-5 mm, 8.97 mm], [-6.8 mm, 7.1 mm], [-17.2 mm, 7.1 mm], [-19 mm, 8.97 mm]], corner: 0.3 mm) }
   hdmi_in = cut(hdmi_in_plan, depth: 9 mm)

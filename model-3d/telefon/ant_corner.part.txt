@@ -1,5 +1,5 @@
 partdown 3
-part "Antena 5G trzecia" {
+part "Antena w rogu: 5G i GPS L5" {
   material "Polyimide flex" (density: 1900 kg/m3)
   color "#e2b93b"
   bought

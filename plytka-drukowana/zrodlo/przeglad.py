@@ -22,6 +22,7 @@ R=[('Przyciski zasilania i głośności do EC',[('J6','U50','KLAWISZ_ZAS'),('J6'
 ('Trzy aparaty',[('U1','J5','CSI_GL'),('U1','J5','CSI_SZ'),('U1','J5','CSI_PRZ'),('U18','J5','APARATY'),('S1','U18','APARATY'),('U1','J5','STER_AP')]),
 ('Lampa LED',[('U19','J16','LAMPA')]),
 ('Modem 5G i eSIM',[('U1','J4','PCIE'),('J4','U41','UIM'),('U42','J4','MODEM'),('U1','J4','STER_MOD'),('U1','J4','USB2'),('U57','J4','ZBLIZ')]),
+('GPS: dwie górne anteny i wyłączanie z systemu',[('J20','J21','GPS_L1'),('J20','J22','GPS_L5'),('U1','J4','GPS_WYL'),('U1','J4','USB2')]),
 ('Anteny: dolne 5G, dwie Wi-Fi',[('J18','J19','RF_5G_2'),('J18','J19','RF_5G_4'),('U40','J7','WIFI_1'),('U40','J19','WIFI_2')]),
 ('NFC i ładowanie bezprzewodowe',[('U1','U71','NFC'),('J10','FL71','NFC'),('U70','U20','QI_WYJ'),('U1','U71','STER_NFC')]),
 ('Czytnik palca',[('U1','J6','PALEC')]),

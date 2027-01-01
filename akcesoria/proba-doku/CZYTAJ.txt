@@ -1,0 +1,53 @@
+MSIG Dock: próbny wydruk, czy telefon dobrze siedzi i czy wtyki trafiają w porty
+1.01.2027. Nic z tego nie było jeszcze drukowane.
+
+ETAP 1, MAŁA PRÓBKA (ok. 60 g PETG i 1 g TPU)
+proba-wglebienia.stl     wycinek korpusu doku z wgłębieniem i otworami na wtyki, 96 x 44 x 57 mm
+proba-dolu-telefonu.stl  dolne 38 mm telefonu w etui z dwoma portami, 83 x 15 x 41 mm
+puste-wtyki.stl          płytka z dwoma atrapami wtyków co 15 mm
+docisk-wtyczki.stl       ta sama część co w prawdziwym doku
+podkladki-tpu-doku.stl   dwie miękkie podkładki 0,8 mm
+
+ETAP 2, CAŁY DOK (dopiero gdy próbka pasuje)
+korpus-doku.stl, dno-doku.stl, kratka-wentylatora.stl z folderu akcesoria.
+Do tego docisk, puste wtyki i podkładki z etapu 1. Telefon z folderu druk-probny
+i etui.stl, albo sama próbka dołu telefonu.
+
+USTAWIENIA DRUKARKI
+Części sztywne: PETG, dysza 0,4, warstwa 0,2 mm, 4 obrysy.
+Wypełnienie: 20% w próbce wgłębienia i w korpusie, 15% w dole telefonu,
+100% we wtykach i docisku. Skurcz skalibruj wcześniej, bo liczą się dziesiąte
+części milimetra.
+Podkładki: TPU 95A, warstwa 0,2 mm, czyli 4 warstwy, 100%.
+Podpory: tylko w próbce wgłębienia i w korpusie, pod półką i w otworach wtyków.
+Resztę drukuj bez podpór, tak jak leży w pliku.
+
+SKŁADANIE PRÓBKI
+1. Wyczyść podpory z dwóch otworów na wtyki. Atrapy mają w nich luz 0,5 i 0,9 mm.
+2. Włóż puste wtyki od spodu, załóż docisk. Przykręć 4 wkręty M2,5 x 10 albo na
+   próbę przytrzymaj taśmą.
+3. Wciśnij podkładki w dwie płytkie kieszenie. Krótsza idzie na prawą stronę.
+   Na stałe przyklej cienką warstwą kleju do TPU.
+4. Wstaw dół telefonu, lekko opierając plecki o podpórki.
+
+LISTA KONTROLNA (co ma być i co zmierzyć, jeśli jest inaczej)
+[ ] Wtyki wchodzą bez siły, oba naraz.
+    Ma być: luz atrapy w porcie ok. 0,4 mm z każdej strony.
+    Jeśli nie: zmierz odstęp osi wtyków (15,0 mm) i w którą stronę ucieka.
+[ ] Dół etui leży na podkładkach, a nie na wtykach.
+    Ma być: kartka papieru przechodzi między etui a gołym dnem wgłębienia.
+    Jeśli nie: zmierz wysokość atrap nad dnem wgłębienia (ok. 9 mm).
+[ ] Przednia krawędź dna wgłębienia jest równa z wierzchem skrzynki.
+    Ma być: linijka przyłożona z przodu nie kołysze się.
+[ ] Luz po bokach telefonu jest taki sam.
+    Ma być: ok. 1,6 mm z każdej strony (wgłębienie 86,4, etui 83,2 mm).
+[ ] Plecki dotykają obu podpórek i ścianek po bokach.
+[ ] Przy naciśnięciu 2 do 3 kg z góry docisk i wtyki się nie ruszają.
+[ ] Telefon wychodzi jedną ręką, drugą trzymasz dok.
+Popraw według tych pomiarów model przed wydrukiem całego doku.
+Możesz je też zgłosić w repozytorium, w zakładce Issues.
+
+CZEGO TA PRÓBA NIE POKAŻE
+Atrapy są plastikowe, więc nie sprawdzą prawdziwego wtyku, temperatury,
+hałasu ani sygnału. Nie podłączaj do nich prądu i nie wkładaj prawdziwego
+telefonu na atrapy, bo twardy wydruk może uszkodzić port.

@@ -27,7 +27,7 @@ J3;Zlacze ekranu;główna;ekranu;5,00;107,90;14,00;3,00;1,00;założony;
 U33;Zasilanie OLED;główna;ekranu;1,50;111,65;3,00;2,50;0,80;założony;
 L33;Cewka OLED;główna;ekranu;4,65;111,60;2,50;2,00;1,00;założony;
 U40;Wi-Fi 7 Intel BE201, modul 1216;główna;ekranu;-18,70;105,40;16,00;12,00;1,70;z dokumentacji;12 x 16 x 1,7 mm
-J4;Gniazdo M.2 klucz B, modem 5G;główna;ekranu;21,85;128,40;5,50;22,00;3,85;założony;
+J4;Gniazdo M.2 klucz B, modem 5G z odbiornikiem GPS;główna;ekranu;21,85;128,40;5,50;22,00;3,85;założony;"zamowic wersje modemu z odbiornikiem GNSS; GPS steruje noz W_DISABLE2# (26): stan niski wylacza odbiornik; dane GPS ida po USB 2.0"
 H9;Slupek mocowania modemu;główna;ekranu;-33,30;128,40;3,80;4,00;1,75;założony;
 U41;eSIM MFF2;główna;procesora;7,90;149,50;6,00;5,00;0,90;z dokumentacji;
 U42;Przetwornica 3,3 V modemu;główna;ekranu;14,50;111,30;3,00;3,00;0,80;założony;
@@ -91,7 +91,10 @@ RT2;Czujnik temperatury ladowarki;główna;procesora;34,20;112,85;1,00;0,50;0,50
 RT3;Czujnik temperatury portow USB-C;dolna;tylna;0,00;9,75;1,00;0,50;0,50;założony;
 D60;Ochrona linii 40 Gb/s portu A;dolna;ekranu;-9,70;9,50;4,20;1,20;0,50;założony;pojemnosc ponizej ok. 0,2 pF na linie, sprawdzic w symulacji
 D61;Ochrona linii 40 Gb/s portu B;dolna;ekranu;9,70;9,50;4,20;1,20;0,50;założony;pojemnosc ponizej ok. 0,2 pF na linie, sprawdzic w symulacji
-J18;Zlacza koncentryczne modemu, dolne anteny 2x;główna;ekranu;-30,55;104,00;4,50;2,00;0,90;założony;gniazda klasy MHF4, krotkie przewody od karty modemu
+J18;Zlacza koncentryczne modemu, dolne anteny 2x (ANT0, ANT2);główna;ekranu;-30,55;104,00;4,50;2,00;0,90;założony;gniazda klasy MHF4, krotkie przewody od karty modemu
 J19;Styki dolnych anten;dolna;tylna;-6,00;11,30;6,00;1,80;0,20;założony;sprezynki do dolnych anten
 J17;Pola serwisowe: UEFI i EC;główna;procesora;-30,00;140,25;8,00;3,50;0,05;założony;"dostepne od tylu po zdjeciu klapki; naprawa uszkodzonego UEFI"
 U58;TPM 2.0 Infineon SLB 9672, zapasowy;główna;ekranu;-6,50;140,00;5,00;5,00;0,60;z dokumentacji;"UQFN-32, 5 x 5 mm, wysokosc do 0,6 mm; SPI 1,8 V; osobny sygnal wyboru; domyslnie wylaczony w UEFI, bo dziala TPM w procesorze; brac wersje z programem FW15.23 lub nowszym"
+J20;Zlacza koncentryczne modemu, gorne anteny 2x;główna;ekranu;4,85;151,30;4,50;2,00;0,90;założony;"gniazda kabelkow od ANT3 (GPS L1) i ANT1 (GPS L5); kabelek zamiast dlugiej sciezki, bo kazdy 1 dB straty oslabia GPS"
+J21;Styk gornej anteny, 5G i GPS L1;główna;procesora;-1,20;158,80;2,00;1,60;0,20;założony;"sprezynka do gornego odcinka ramy; antena bierna"
+J22;Styk anteny w rogu, 5G i GPS L5;główna;procesora;9,00;153,05;2,00;1,50;0,20;założony;"antena w rogu ma dzis 6,5 x 6,5 mm, za malo dla L5 (1176 MHz); powiekszyc albo uzywac samego L1"

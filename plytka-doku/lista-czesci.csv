@@ -1,0 +1,73 @@
+﻿Oznaczenie;Do czego służy;Typ lub wartość;Arkusz;x (mm);y (mm);Wymiary (mm);Wysokość (mm);Liczba sygnałów;Źródło;Uwagi
+J1;Złącze przewodu od wtyku portów, 20 styków;I-PEX CABLINE-CA II 20P lub podobne;2;8,00;35,00;15 x 3,9;1,10;14;i-pex.com/product/cabline-ca-II;"mikrokoncentryczne żyły, ekrany do masy; numeracja styków umowna"
+W1;Pole lutownicze przewodu VBUS telefonu;pole 3 x 3 mm;1;19,00;35,00;3 x 3,4;0,10;1;;przewód 20 AWG, do 3 A
+W2;Pole lutownicze masy telefonu;pole 3 x 3 mm;1;23,00;35,00;3 x 3,4;0,10;1;;przewód 20 AWG
+J2;Złącze przewodu od wtyku USB4 / eGPU, 20 styków;I-PEX CABLINE-CA II 20P lub podobne;4;-40,40;35,00;15 x 3,9;1,10;16;i-pex.com/product/cabline-ca-II;"klasa 20 Gb/s na parę; numeracja styków umowna"
+J3;Gniazdo USB4 / eGPU, tył;USB-C klasy USB4 Gen 3, np. Amphenol 12402143E512A;4;-44,00;85,80;9 x 10,6;3,30;25;digikey.co.uk 17028569;pola lutownicze zastępcze (CNC Tech), do podmiany na rysunek wybranego gniazda
+J4;Gniazdo DC IN, tył;USB-C 5 A, np. CNC Tech C-ARA1-AK512;1;-30,00;85,80;9 x 10,6;3,30;11;digikey.co.uk 25894935;samo zasilanie, bez danych
+J5;Gniazdo HDMI typu A, tył;Amphenol 10029449-x01RLF;3;-12,00;85,80;15,1 x 10,5;5,90;19;cdn.amphenol-icc.com/media/wysiwyg/files/drawing/10029449.pdf;
+J6;Gniazdo USB-C danych, tył;USB-C, np. CNC Tech C-ARA1-AK512;2;6,00;85,80;9 x 10,6;3,30;23;digikey.co.uk 25894935;prędkość 10 Gb/s potwierdzić u producenta
+J7;Gniazdo USB-A 3.2, tył;Würth 692122030100 (albo wersja bez kołnierza);2;22,00;85,80;14,5 x 17,2;6,90;10;footprint KiCad;kołnierz ma ok. 15,2 mm, otwór w doku 14 mm: wybrać wersję bez kołnierza
+J8;Gniazdo Ethernet RJ45 z transformatorem, tył;Würth 7499111446;3;40,00;85,80;16 x 22;13,50;15;footprint KiCad;kolejność styków 1 do 14 NIEPOTWIERDZONA, sprawdzić w karcie
+J9;Gniazdo USB-C danych, bok;USB-C, np. CNC Tech C-ARA1-AK512;2;61,80;40,40;10,6 x 9;3,30;23;digikey.co.uk 25894935;prędkość 10 Gb/s potwierdzić u producenta
+J10;Gniazdo Jack 3,5 mm czterostykowe, bok;PJ-320D;3;61,80;52,00;13,9 x 5,9;5,00;4;footprint KiCad;układ CTIA, mikrofon na tulei
+J11;Złącze wentylatora;JST B4B-PH-K;4;20,00;47,30;9,9 x 4,5;8,00;4;footprint KiCad;"wysokość z wtyczką ok. 8 mm; zwykły wtyk 2,54 mm jest za wysoki, więc krótka przejściówka z przedłużacza NA-EC1"
+J12;Złącze czujnika temperatury radiatora;JST BM02B-SRSS-TB;4;-15,50;39,00;5,2 x 4,6;3,50;3;footprint KiCad;
+J13;Pola programowania sterownika;6 pól testowych;4;-30,30;37,30;3,2 x 4,6;0,10;6;;
+U9;Sterownik USB-C PD wejścia 20 V;TI TPS25730D;1;-30,00;71,60;6 x 4;0,80;9;ti.com/product/TPS25730;
+U10;Przetwornica 5 V 10 A;TI TPS56A37;1;-35,30;64,80;3 x 3;1,00;6;ti.com/product/TPS56A37;
+L1;Dławik 5 V;1,0 do 1,5 uH, 15 A, 7 x 7 mm;1;-28,00;63,60;7,2 x 7,2;5,00;2;;
+C1;Kondensator główny 5 V;polimerowy 220 do 330 uF 6,3 V, 7343;1;-20,60;64,30;4,3 x 7,3;2,80;2;;
+C2;Kondensatory wejściowe;6 x 10 uF 35 V 1206;1;-35,40;59,80;5 x 3,6;1,80;2;;
+U11;Przetwornica ładowania telefonu 5 do 20 V;TI TPS55289;1;-35,30;53,60;3 x 5;1,00;9;ti.com/product/TPS55289;
+L2;Dławik ładowania;3,3 do 4,7 uH, 8 A, 8 x 8 mm;1;-28,20;54,40;8,2 x 8,2;4,50;2;;
+C3;Kondensatory wyjścia ładowania;4 x 22 uF 35 V 1210;1;-20,60;55,90;5 x 5;2,50;2;;
+U12;Klucz: 5 do 20 V do telefonu;TI TPS25947;1;-35,30;48,70;2 x 2;0,80;5;ti.com/product/TPS25947;
+U13;Klucz: 5 V z telefonu do doku;TI TPS25947;1;-31,50;48,40;2 x 2;0,80;5;ti.com/product/TPS25947;"próg odcięcia ok. 5,8 V; wyłączony na stałe, gdy jest zasilacz"
+U18;Przetwornica 3,3 V 3 A;TI TPS62826;1;-16,60;49,60;1,5 x 1,5;1,00;6;ti.com/product/TPS62826;
+L3;Dławik 3,3 V;470 nH 2520;1;-13,20;49,60;2,5 x 2;1,20;2;;
+U19;Przetwornica 1,15 V huba;TI TPS62826;1;-16,60;46,20;1,5 x 1,5;1,00;6;ti.com/product/TPS62826;
+L4;Dławik 1,15 V;470 nH 2520;1;-13,20;46,20;2,5 x 2;1,20;2;;
+U20;Przetwornica 1,2 V HDMI;TI TPS62826;1;-16,60;53,40;1,5 x 1,5;1,00;6;ti.com/product/TPS62826;
+L5;Dławik 1,2 V;470 nH 2520;1;-13,20;53,40;2,5 x 2;1,20;2;;
+U14;Klucz 5 V USB-A;TI TPS25947;1;29,20;66,60;2 x 2;0,80;5;ti.com/product/TPS25947;
+U15;Klucz 5 V USB-C z tyłu;TI TPS25947;1;12,10;73,90;2 x 2;0,80;5;ti.com/product/TPS25947;
+U16;Klucz 5 V USB-C z boku;TI TPS25947;1;44,10;47,20;2 x 2;0,80;5;ti.com/product/TPS25947;
+U17;Klucz 5 V portu USB4 / eGPU;TI TPS25947;1;-36,90;73,60;2 x 2;0,80;5;ti.com/product/TPS25947;do 3 A, bez prądu wstecznego
+U8;Ochrona CC i SBU wtyku telefonu;TI TPD6S300A;2;-3,00;40,80;3 x 3;0,80;13;ti.com/product/TPD6S300A;"24 V na CC i SBU; Rd działa bez zasilania"
+U2;Rozdzielacz USB 3.2 i DisplayPort;TI TUSB1064;2;8,00;44,00;6 x 4;0,80;29;ti.com/product/TUSB1064;
+CA1;Kondensatory sprzęgające do telefonu;4 x 220 nF 0201;2;8,00;39,80;3,2 x 1,4;0,40;8;;
+CA2;Kondensatory sprzęgające tor huba;4 x 100 nF 0201;2;5,40;49,10;3,2 x 1,4;0,40;8;;
+U1;Hub USB 3.2 Gen 2, 6 portów;Microchip USB7216C;2;5,00;58,00;12 x 12;0,90;57;microchip.com/en-us/product/usb7216;
+Y1;Kwarc 25 MHz;3225;2;-3,70;61,80;2,5 x 3,2;0,80;3;;
+CA3;Kondensatory sprzęgające USB-C z tyłu;4 x 220 nF 0201;2;6,00;68,30;3,2 x 1,4;0,40;8;;
+D3;Ochrona szybkich par USB-C z tyłu;2 x TI TPD4E02B04;2;6,00;71,00;5,4 x 1,2;0,50;9;ti.com/product/TPD4E02B04;
+D4;Ochrona CC i danych USB-C z tyłu;TI TPD4E05U06;2;12,40;71,00;2,5 x 1,2;0,50;5;ti.com/product/TPD4E05U06;
+Q1;Zasilanie VCONN USB-C z tyłu;2 x P-MOS 20 V SOT-563;2;-0,60;71,00;2,4 x 2;0,60;5;;typ do dobrania
+CA5;Kondensatory sprzęgające USB-A;2 x 100 nF 0201;2;17,00;60,40;1,8 x 1,4;0,40;4;;
+D7;Ochrona USB-A;TPD4E02B04 i TPD2E2U06;2;18,00;66,40;4,6 x 1,2;0,50;7;ti.com/product/TPD4E02B04;
+U4;Przełącznik stron USB-C z boku;TI HD3SS3220;2;46,70;43,90;4,5 x 2,5;0,80;18;ti.com/product/HD3SS3220;
+CA4;Kondensatory sprzęgające USB-C z boku;4 x 220 nF 0201;2;47,80;40,40;1,4 x 3,2;0,40;8;;
+D5;Ochrona szybkich par USB-C z boku;2 x TI TPD4E02B04;2;50,00;40,40;1,2 x 5,4;0,50;9;ti.com/product/TPD4E02B04;
+D6;Ochrona CC i danych USB-C z boku;TI TPD4E05U06;2;48,60;35,30;2,5 x 1,2;0,50;5;ti.com/product/TPD4E05U06;
+CA6;Kondensatory sprzęgające DisplayPort;10 x 100 nF 0201;3;-2,20;49,20;5,6 x 1,4;0,40;20;;
+U3;Zamiana DisplayPort na HDMI 2.0;Parade PS186;3;-12,60;62,20;7 x 7;0,90;31;paradetech.com/products/ps186;
+U23;Pamięć programu HDMI;SPI NOR 4 Mb, USON 2 x 3 mm;3;-18,30;70,80;2 x 3;0,60;6;;
+D8;Ochrona szybkich par HDMI;2 x TI TPD4E02B04;3;-12,20;73,20;5,4 x 1,2;0,50;9;ti.com/product/TPD4E02B04;
+D9;Ochrona wolnych linii HDMI;TI TPD4E05U06;3;-6,60;73,20;2,5 x 1,2;0,50;5;ti.com/product/TPD4E05U06;
+U21;Klucz 5 V HDMI 0,2 A;Diodes AP2331;3;-6,20;69,90;2,9 x 2,4;1,10;3;diodes.com/part/view/AP2331;
+U5;Karta sieciowa 1 Gb/s na USB 3;ASIX AX88179B;3;33,50;58,60;5 x 5;0,90;24;asix.com.tw, AX88179B;
+L6;Dławik 1,1 V karty sieciowej;2,2 uH 2520;3;38,30;58,60;2 x 2,5;1,20;2;;
+Y2;Kwarc 20 MHz;3225;3;28,20;59,60;3,2 x 2,5;0,80;3;;
+CA7;Kondensatory sprzęgające Ethernet;4 x 100 nF 0201;3;24,50;57,00;3,2 x 1,4;0,40;8;;
+U6;Karta dźwiękowa USB;C-Media HS-100B;3;33,30;40,60;9 x 9;1,60;10;cmedia.com.tw, HS-100B;
+C4;Filtr wyjścia słuchawek i mikrofonu;2 x 220 uF, 1 uF, dławiki i ochrona;3;34,00;48,60;5,4 x 3,4;1,90;8;;
+U22;Układ odnawiający USB4;Intel JHL9040R;4;-43,00;57,00;6 x 6;0,90;30;intel.com, JHL9040R;
+U24;Pamięć programu układu USB4;SPI NOR 8 Mb, USON 2 x 3 mm;4;-46,90;49,60;2 x 3;0,60;6;;
+CA8;Kondensatory sprzęgające do telefonu (USB4);4 x 220 nF 0201;4;-41,60;51,60;3,2 x 1,4;0,40;8;;
+CA9;Kondensatory sprzęgające do gniazda USB4;4 x 220 nF 0201;4;-43,00;62,20;3,2 x 1,4;0,40;8;;
+D1;Ochrona szybkich par USB4, lewa;TI TPD4E02B04;4;-47,30;70,60;1,2 x 2,6;0,50;5;ti.com/product/TPD4E02B04;pojemność przy 20 Gb/s sprawdzić symulacją
+D2;Ochrona szybkich par USB4, prawa;TI TPD4E02B04;4;-38,70;70,60;1,2 x 2,6;0,50;5;ti.com/product/TPD4E02B04;pojemność przy 20 Gb/s sprawdzić symulacją
+D10;Ochrona CC i SBU portu USB4;TI TPD4E05U06;4;-38,50;66,60;1,2 x 2,5;0,50;5;ti.com/product/TPD4E05U06;
+U7;Sterownik: USB-C PD, wentylator, kolejność włączania;ST STM32G0B1CBU6;4;-24,20;42,70;7 x 7;0,60;40;st.com, STM32G0B1;program trzeba napisać
+-;Pozostałe oporniki i kondensatory odsprzęgające;ok. 150 szt., 0201 do 0603;;;;;;;;dobiera się przy rysowaniu prawdziwych nóżek układów

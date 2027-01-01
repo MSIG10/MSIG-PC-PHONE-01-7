@@ -58,7 +58,7 @@ def notch(x0,x1,z0,z1,L,Rr):
     for z in L[::-1]: q+=[(x0,z+2.65),(-35.95,z+2.65),(-35.95,z-2.65),(x0,z-2.65)]
     return q
 N12=['F.Cu']+[f'In{i}.Cu' for i in range(1,11)]+['B.Cu'];N6=['F.Cu','In1.Cu','In2.Cu','In3.Cu','In4.Cu','B.Cu']
-notes=['PC-PHONE 01, rev M: rozmieszczenie i polaczenia miedzy blokami.','Pola lutownicze sa umowne: jedno pole to cala grupa sygnalow, a nie prawdziwa nozka.','Strona F.Cu to strona procesora (tyl telefonu), B.Cu to strona ekranu.','Do produkcji potrzebna dokumentacja Intela i projekt elektronika.']
+notes=['PC-PHONE 01, rev N: rozmieszczenie i polaczenia miedzy blokami.','Pola lutownicze sa umowne: jedno pole to cala grupa sygnalow, a nie prawdziwa nozka.','Strona F.Cu to strona procesora (tyl telefonu), B.Cu to strona ekranu.','Do produkcji potrzebna dokumentacja Intela i projekt elektronika.']
 make('glowna','out/plyta-glowna.kicad_pcb',12,HOLES,[OUT],stack(N12,[.025]+[.015]*10+[.025],[.047]*5+[.1]+[.047]*5),'Plyta glowna',notes)
 def low():
     def ps(pts):

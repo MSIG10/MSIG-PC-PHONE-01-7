@@ -18,6 +18,10 @@ part "Korpus doku" {
   sketch sound_plan on shelf_top { a = rect(14.4 mm, 12.75 mm, center: [22.8 mm, -4.375 mm], corner: 1 mm)
     b = rect(6.5 mm, 12.75 mm, center: [-16.7 mm, -4.375 mm], corner: 1 mm) }
   sound = cut(sound_plan, depth: 2.2 mm)
+  // Dwie płytkie kieszenie na miękkie podkładki TPU. Podkładka wystaje 0,2 mm, więc etui dotyka tylko jej
+  sketch soft_plan on shelf_top { a0 = rect(20.60 mm, 9.8 mm, center: [-31.90 mm, 0], corner: 1.7 mm)
+    a1 = rect(11.20 mm, 9.8 mm, center: [36.60 mm, 0], corner: 1.7 mm) }
+  soft_seat = cut(soft_plan, depth: 0.6 mm)
   // Otwory na kołki wkładki do telefonu bez etui
   sketch pin_plan on shelf_top { a = circle(d: 4.4 mm, center: [-34 mm, 0])
     b = circle(d: 4.4 mm, center: [34 mm, 0]) }

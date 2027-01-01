@@ -15,6 +15,7 @@ w porządku Mikrofony przez suwak
 w porządku Trzy aparaty
 w porządku Lampa LED
 w porządku Modem 5G i eSIM
+w porządku GPS: dwie górne anteny i wyłączanie z systemu
 w porządku Anteny: dolne 5G, dwie Wi-Fi
 w porządku NFC i ładowanie bezprzewodowe
 w porządku Czytnik palca
@@ -22,4 +23,4 @@ w porządku Czujniki ruchu i kompas
 w porządku Czujnik światła i zbliżenia przez złącze J5
 w porządku Temperatura
 w porządku Bateria i ładowanie
-24 funkcji, 107 połączeń jest, 0 brakuje
+25 funkcji, 111 połączeń jest, 0 brakuje

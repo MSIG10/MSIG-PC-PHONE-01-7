@@ -501,7 +501,7 @@ w('ssd','''part "Dysk SSD M.2 2230" {
 
 
 
-chip('modem','Modem 5G M.2',-33,19,113.4,143.4,-3,-0.7,'#4f7f9c','karta M.2 3052, wysokość z karty katalogowej',8.7,'5G',lh=8,side='front')
+chip('modem','Modem 5G z odbiornikiem GPS',-33,19,113.4,143.4,-3,-0.7,'#4f7f9c','karta M.2 3052, wysokość z karty katalogowej, zamówić wersję z odbiornikiem GNSS',8.7,'5G + GPS',lh=7,side='front')
 chip('esim','eSIM (eUICC MFF2)',4.9,10.9,147,152,1.85,2.75,'#d9b24a','obudowa MFF2 6 x 5 mm',0.1,'eSIM',lh=1.4,c=0.2)
 chip('sub_board','Płytka dolna',-34,34,3.3,13,-1.7,-0.9,'#2b4fa3','obrys bez elementów',4,c=4.7)
 def speaker(n,t,x0,x1,z0,z1,y0,y1,mass,mz,mh,lz,lh,extra=''):
@@ -597,8 +597,9 @@ boxes('ssd_post','Słupek dysku SSD','"304 stainless"','#c9ced1','nakrętka luto
 boxes('camera_socket','Złącze taśmy aparatów',EL,'#2b3033','gabaryt założony, około 50 styków co 0,35 mm',[('body',-1.6,8,147,149.4,0.35,1.05)])
 boxes('key_flex','Taśma przycisków',FL,fc,'przełączniki i czytnik palca jako proste bryły',[('side',36.75,37,99,139,-1.25,1.25),('tail',33,37,133.5,136.5,0.9,1.05),('power',37,37.95,101,107,-0.85,0.85),('up',37,37.95,130,135,-0.85,0.85),('down',37,37.95,121,126,-0.85,0.85)])
 A='#e2b93b'
-for n,t,b in (('ant_top','Zasilanie górnego segmentu ramy',(-27,-4,162.4,164.5,2.2,5.2)),('ant_feed_low','Zasilanie dolnego segmentu ramy',(-10,10,2.5,3.2,3.4,5.2)),('ant_corner','Antena 5G trzecia',(4.5,11,146.5,153,4.9,5.2)),('ant_wifi_r','Antena Wi-Fi dolna',(-28,-12,3.8,12.6,4.9,5.2))):
+for n,t,b in (('ant_feed_low','Zasilanie dolnego segmentu ramy',(-10,10,2.5,3.2,3.4,5.2)),('ant_corner','Antena w rogu: 5G i GPS L5',(4.5,11,146.5,153,4.9,5.2)),('ant_wifi_r','Antena Wi-Fi dolna',(-28,-12,3.8,12.6,4.9,5.2))):
     boxes(n,t,FL,A,'tylko rezerwacja miejsca, strojenie po stronie inżyniera RF',[('body',)+b])
+boxes('ant_top','Górna antena: 5G i GPS',FL,A,'zasilanie górnego segmentu ramy, tylko rezerwacja miejsca, strojenie po stronie inżyniera RF',[('body',-27,-4,162.4,164.5,2.2,5.2),('tail',-4.1,-0.2,162.4,163.4,2.2,2.5),('finger',-2.2,-0.2,158.0,163.4,2.05,2.25)])
 for n,t,x0,x1,z0,z1,up in (('ant_low','Antena 5G czwarta',14,30,3.6,12.6,1),('ant_wifi_l','Antena Wi-Fi górna',12.5,30,147,162,0)):
     boxes(n,t,FL,A,'tylko rezerwacja miejsca w kształcie wąskiej pętli wokół głośnika, strojenie po stronie inżyniera RF',[('left',x0,x0+.8,z0,z1,4.9,5.2),('right',x1-.8,x1,z0,z1,4.9,5.2),('low',x0,x1,z0,z0+.8,4.9,5.2),('high',x0,x1,z1-.8,z1,4.9,5.2)])
 def ringpart(n,t,note,y1,h,ow,oh,oc,iw,ih,ic):
@@ -729,7 +730,7 @@ boxes('fast_slug','Miedziana podkładka szybkiego ładowania','"C11000 copper" (
 boxes('fast_pad','Kit termiczny szybkiego ładowania','"Silicone" (density: 2800 kg/m3)','#a9c4d6','kit nietwardniejący, co najmniej 6 W/mK, bez nacisku na układ',[('pad',21.0,25.08,105.6,108.8,4.6,4.9)])
 grp('usb5','Zasilanie 5 V dla urządzeń USB','#c8553d','przetwornica 5 V 6 A i podwójny klucz, żeby pendrive i klawiatura działały na obu portach',['U23','C23','U24'])
 grp('sensors','Czujniki temperatury i zbliżenia dłoni','#7d5a8a','temperatura procesora, ładowarki i portów oraz czujnik SAR dla modemu',['RT1','RT2','RT3','U57'])
-grp('rf_contacts','Złącza dolnych anten','#d9b24a','gniazda koncentryczne przy modemie i styki na płytce dolnej, sygnał idzie taśmami bocznymi',['J18','J19'])
+grp('rf_contacts','Złącza anten 5G i GPS','#d9b24a','gniazda koncentryczne i styki anten: dolne idą taśmami bocznymi, górne z GPS są na ramieniu płyty',['J18','J19','J20','J21','J22'])
 grp('coils','Cewki przetwornic','#6d6a62','liczba i wielkość założone',[c['ref'] for c in PC if c['ref'][0]=='L' and c['ref']!='LS1'])
 grp('retimers','Retimery Thunderbolt 4 JHL9040R','#3f6f55','obudowa BGA 6 x 6 mm z karty produktu',['U30','U31'])
 grp('tpm','TPM 2.0 Infineon SLB 9672','#8a3f5c','zapasowy układ zabezpieczeń dla Windows 11, 5 x 5 x 0,6 mm z karty producenta',['U58'])

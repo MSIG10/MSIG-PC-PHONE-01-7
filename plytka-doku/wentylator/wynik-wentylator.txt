@@ -1,0 +1,10 @@
+Lekka praca, 2 godziny, pokój 25 °C: wentylator stoi 100% czasu, włączeń 0, plecki najwyżej 36 °C, radiator 34 °C, średnie PWM w pracy 0%
+Lekka praca, pokój 30 °C: wentylator stoi 31% czasu, włączeń 1, plecki najwyżej 39 °C, radiator 38 °C, średnie PWM w pracy 25%
+Stałe 4 W przez 2 godziny: wentylator stoi 26% czasu, włączeń 1, plecki najwyżej 40 °C, radiator 38 °C, średnie PWM w pracy 25%
+Stałe 6 W przez 2 godziny: wentylator stoi 12% czasu, włączeń 1, plecki najwyżej 44 °C, radiator 38 °C, średnie PWM w pracy 27%
+Stałe 8 W przez 2 godziny: wentylator stoi 9% czasu, włączeń 1, plecki najwyżej 49 °C, radiator 41 °C, średnie PWM w pracy 38%
+Stałe 10 W przez 2 godziny: wentylator stoi 7% czasu, włączeń 1, plecki najwyżej 53 °C, radiator 43 °C, średnie PWM w pracy 48%
+Lekko, 40 minut po 10 W, znów lekko: wentylator stoi 53% czasu, włączeń 1, plecki najwyżej 53 °C, radiator 43 °C, średnie PWM w pracy 39%
+To samo bez odczytu z systemu: wentylator stoi 53% czasu, włączeń 1, plecki najwyżej 53 °C, radiator 43 °C, średnie PWM w pracy 39%
+Odłączony czujnik: po 600 s PWM 1.0
+Zablokowane śmigło: alarm True po ruszeniu znika True
