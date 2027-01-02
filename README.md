@@ -278,6 +278,6 @@ Pliki `.part.txt` i `.asm.txt` to tekstowy zapis modelu z narzędzia 3D Builds w
 
 ## Licencje
 
-Sprzęt: CERN-OHL-S-2.0. Obliczenia i skrypty pomocnicze: MIT. Dokumentacja i obrazy: CC BY-SA 4.0. Dokładny podział jest w [LICENCJE.md](LICENCJE.md).
+Otwarty dla ludzi, symboliczna opłata dla korporacji. Prywatnie i do 10 urządzeń rocznie za darmo, a większa produkcja i sprzedaż wymagają umowy i opłaty 1% od sprzedaży: msig@tutamail.com. Sprzęt, dokumentacja i obrazy: [Licencja MSIG 1.0](LICENSE). Obliczenia i skrypty pomocnicze: MIT. Dokładny podział jest w [LICENCJE.md](LICENCJE.md).
 
 Projekt powstał z pomocą Claude (Anthropic). Nazwy producentów i układów należą do ich właścicieli i służą tylko do opisu. Projekt nie jest z nimi powiązany.

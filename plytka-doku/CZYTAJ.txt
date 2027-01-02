@@ -74,4 +74,4 @@ Tylna krawędź wchodzi 0,4 mm w ściankę dna, żeby nóżki gniazd trzymały s
 Wentylator ma na płytce małe złącze JST PH, bo zwykły wtyk jest za wysoki. Wystarczy przeciąć
 przedłużacz NA-EC1 z pudełka Noctua i dać mu wtyczkę PHR-4.
 
-Licencja jak w projekcie: sprzęt CERN-OHL-S-2.0, program MIT.
+Licencja jak w projekcie: sprzęt Licencja MSIG 1.0, program MIT.
