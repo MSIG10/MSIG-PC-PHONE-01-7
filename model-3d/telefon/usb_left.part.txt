@@ -9,7 +9,7 @@ part "USB4 lewy" {
   shell = extrude(plan, 7.5 mm)
   // Wejście wtyczki
   sketch mouth_plan on shell.bottom { mouth = slot(from: [x - 2.87 mm, 0 mm], to: [x + 2.87 mm, 0 mm], width: 2.6 mm) - rect(6.7 mm, 0.7 mm, center: [x, 0 mm]) }
-  mouth = cut(mouth_plan, depth: 6 mm)
+  mouth = cut(mouth_plan, depth: 6.2 mm)
   // Wspólny punkt odniesienia wszystkich części
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

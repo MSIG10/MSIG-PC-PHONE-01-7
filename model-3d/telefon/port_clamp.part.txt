@@ -1,0 +1,20 @@
+partdown 3
+part "Stalowy mostek portów" {
+  material "17-4 PH" (density: 7800 kg/m3)
+  color "#aeb6bc"
+  made by machine
+  // Płytka nad oboma gniazdami, przykręcona trzema śrubami i słupkiem do ramy
+  sketch plan on xz(-2.6 mm) { outline = rect(26.4 mm, 9.6 mm, center: [0, 8.65 mm], corner: 1.4 mm) - circle(d: 1.7 mm, center: [0 mm, 5.6 mm]) }
+  plate = extrude(plan, 1 mm)
+  // Belka tuż za gniazdami przejmuje nacisk wtyczki
+  sketch bar_plan on xz(-1.6 mm) { a = rect(25.4 mm, 2.3 mm, center: [0, 9.05 mm], corner: 0.3 mm) }
+  bar = extrude(bar_plan, 2.05 mm)
+  // Trzy nóżki: stoją na płytce dolnej, a tyłem opierają się o metalową ściankę ramy
+  sketch leg_plan on xz(-1.6 mm) { a = rect(2.6 mm, 3.35 mm, center: [-11.4 mm, 11.775 mm])
+    b = rect(2.6 mm, 3.35 mm, center: [0 mm, 11.775 mm])
+    c = rect(2.6 mm, 3.35 mm, center: [11.4 mm, 11.775 mm]) }
+  legs = extrude(leg_plan, 2.5 mm)
+  screw_holes = hole(plate.back, at: [[-11.4 mm, 11.6 mm], [0 mm, 11.6 mm], [11.4 mm, 11.6 mm]], d: 1.5 mm, depth: 4 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

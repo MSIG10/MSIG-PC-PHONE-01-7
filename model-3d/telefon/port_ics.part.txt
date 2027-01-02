@@ -10,13 +10,13 @@ part "Ochrona portów i sterownik wibracji" {
   j12 = extrude(j12_plan, 0.300 mm)
   sketch u60_plan on xz(0.300 mm) { a = rect(2.600 mm, 2.600 mm, center: [-17.100 mm, 7.100 mm]) }
   u60 = extrude(u60_plan, 0.600 mm)
-  sketch u61_plan on xz(0.300 mm) { a = rect(2.600 mm, 2.600 mm, center: [-13.900 mm, 10.200 mm]) }
+  sketch u61_plan on xz(0.300 mm) { a = rect(2.600 mm, 2.600 mm, center: [-14.450 mm, 10.200 mm]) }
   u61 = extrude(u61_plan, 0.600 mm)
   sketch u62_plan on xz(0.300 mm) { a = rect(2.200 mm, 2.200 mm, center: [-17.300 mm, 10.300 mm]) }
   u62 = extrude(u62_plan, 0.600 mm)
-  sketch d60_plan on xz(1.700 mm) { a = rect(4.200 mm, 1.200 mm, center: [-9.700 mm, 9.500 mm]) }
+  sketch d60_plan on xz(1.700 mm) { a = rect(4.200 mm, 1.200 mm, center: [-7.500 mm, 9.500 mm]) }
   d60 = extrude(d60_plan, 0.500 mm)
-  sketch d61_plan on xz(1.700 mm) { a = rect(4.200 mm, 1.200 mm, center: [9.700 mm, 9.500 mm]) }
+  sketch d61_plan on xz(1.700 mm) { a = rect(4.200 mm, 1.200 mm, center: [7.500 mm, 9.500 mm]) }
   d61 = extrude(d61_plan, 0.500 mm)
   // Wspólny punkt odniesienia wszystkich części
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

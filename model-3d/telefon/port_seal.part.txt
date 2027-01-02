@@ -1,0 +1,11 @@
+partdown 3
+part "Uszczelka portu USB-C" {
+  material "Silicone" (density: 1150 kg/m3)
+  color "#1b1d20"
+  bought
+  // rough: pierścień gniazda klasy IP68, tu ściśnięty w ramie z ok. 1,1 do 0,85 mm
+  sketch plan on xy(1 mm) { ring = slot(from: [-2.87 mm, 0 mm], to: [2.87 mm, 0 mm], width: 4.9 mm) - slot(from: [-2.87 mm, 0 mm], to: [2.87 mm, 0 mm], width: 3.2 mm) }
+  ring = extrude(plan, 1.3 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

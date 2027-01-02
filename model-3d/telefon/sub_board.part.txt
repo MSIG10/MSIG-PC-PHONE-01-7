@@ -8,12 +8,12 @@ part "Płytka dolna" {
   // Bryła podzespołu
   sketch plan on xz(0.9 mm) { outline = rect(68.00 mm, 9.70 mm, center: [0.00 mm, 8.15 mm], corner: 4.7 mm) }
   body = extrude(plan, 0.80 mm)
-  // Otwory na śruby M1,4
-  screw_holes = hole(body.back, at: [[31.5 mm, 8 mm], [-31.5 mm, 8 mm]], d: 1.6 mm, depth: 2 mm)
-  sketch notch_plan on body.back { notch = rect(3.8 mm, 5 mm, center: [0, 5.2 mm])
+  // Dwa otwory na końcach i trzy przy portach, na śruby M1,4
+  screw_holes = hole(body.back, at: [[31.5 mm, 8 mm], [-31.5 mm, 8 mm], [-11.4 mm, 11.6 mm], [0 mm, 11.6 mm], [11.4 mm, 11.6 mm]], d: 1.6 mm, depth: 2 mm)
+  sketch notch_plan on body.back { notch = rect(3.8 mm, 6 mm, center: [0, 4.7 mm], corner: 0.5 mm)
     // Porty osadzone w płytce trafiają na środek grubości telefonu
-    port_a = rect(9.3 mm, 5.2 mm, center: [7.5 mm, 5.6 mm])
-    port_b = rect(9.3 mm, 5.2 mm, center: [-7.5 mm, 5.6 mm])
+    port_a = rect(9.3 mm, 6.2 mm, center: [7.5 mm, 5.1 mm], corner: 0.5 mm)
+    port_b = rect(9.3 mm, 6.2 mm, center: [-7.5 mm, 5.1 mm], corner: 0.5 mm)
     // Miejsce na narożne śruby klapki
     corner_a = circle(d: 4.2 mm, center: [33.8 mm, 4.8 mm])
     corner_b = circle(d: 4.2 mm, center: [-33.8 mm, 4.8 mm]) }

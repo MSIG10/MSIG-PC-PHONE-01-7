@@ -10,7 +10,7 @@ part "Czujniki temperatury i zbliżenia dłoni" {
   rt1 = extrude(rt1_plan, 0.500 mm)
   sketch rt2_plan on xz(-2.350 mm) { a = rect(1.000 mm, 0.500 mm, center: [34.200 mm, 112.850 mm]) }
   rt2 = extrude(rt2_plan, 0.500 mm)
-  sketch rt3_plan on xz(0.400 mm) { a = rect(1.000 mm, 0.500 mm, center: [0.000 mm, 9.750 mm]) }
+  sketch rt3_plan on xz(0.400 mm) { a = rect(1.000 mm, 0.500 mm, center: [2.400 mm, 10.650 mm]) }
   rt3 = extrude(rt3_plan, 0.500 mm)
   // Wspólny punkt odniesienia wszystkich części
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

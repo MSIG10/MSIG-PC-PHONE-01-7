@@ -193,6 +193,7 @@ To są założenia projektu, niesprawdzone na prototypie.
 | Ekran | OLED 7 cali, proporcje 19,5:9, ok. 1280 x 2772 |
 | Porty | 2x USB-C (USB4), bez Jacka i tacki SIM |
 | Łączność | 5G z eSIM, Wi-Fi 7, Bluetooth, NFC |
+| Mocowanie portów | stalowy mostek na metalowej ramie i uszczelki ([szczegóły](#porty-usb-c)) |
 | Nawigacja | GPS, Galileo, GLONASS i BeiDou, odbiornik w modemie 5G ([szczegóły](#gps-i-nawigacja)) |
 | Czujniki z przodu | światło i zbliżenie, pod ekranem |
 | Bateria | 2 ogniwa po ok. 4800 mAh szeregowo, ok. 37,5 Wh |
@@ -200,6 +201,19 @@ To są założenia projektu, niesprawdzone na prototypie.
 | Obudowa | aluminium 7075, klapka na 18 śrubach, 80 x 167 x 12,5 mm |
 
 Pojemność, moc ładowania, temperatury i wytrzymałość to obliczenia i szacunki, a nie pomiary.
+
+### Porty USB-C
+
+![Dół telefonu od tyłu bez mostka i z mostkiem oraz przekrój przez port USB-C z silikonową uszczelką](obrazy/porty-usb-c.png)
+
+Częste wkładanie do doku nie powinno wciskać portów ani łamać płytki, dlatego oba gniazda opierają się o metalową ramę.
+
+- **Mocowanie:** stalowy mostek na trzech śrubach M1,4 i słupku M1,6 przenosi nacisk wtyczki na ramę. Śruby przechodzą przez małe otwory w płytce z portami, a jej narożniki przy gniazdach są zaokrąglone. Według szacunku przy nacisku 100 N (ok. 10 kg) gniazdo cofa się o ok. 0,01 mm.
+- **Uszczelnienie:** wokół każdego gniazda jest silikonowy pierścień w zagłębieniu ramy.
+- **IP68 to cel, a nie potwierdzona klasa.** Przyciski, suwak, mikrofony i klapka też muszą być szczelne, a o klasie zdecyduje badanie prototypu.
+- **Naprawa:** zużyte porty wymienia się razem z małą płytką dolną, bez odklejania.
+
+Gniazdo [Same Sky UJ40-C-MSMT-TR-68](https://www.sameskydevices.com/product/interconnect/connectors/usb-connectors/uj40-c-msmt-tr-68) to na razie kandydat. Jego wymiary trzeba przenieść z rysunku producenta.
 
 ### GPS i nawigacja
 
@@ -226,6 +240,7 @@ Odbiornik jest w modemie 5G klasy Quectel RM520N-GL, więc nie potrzeba osobnego
 | [gamepad](gamepad/) | pliki STL rozsuwanego gamepada, dwie szyny w DXF i STEP, opis złożenia; bez elektroniki |
 | [podstawka-podrozna](podstawka-podrozna/) | pliki STL składanej podstawki, lista kołków i nóżek, obliczenia |
 | [obliczenia-ramy](obliczenia-ramy/) | obliczenia wytrzymałości ramy i ich wyniki |
+| [obliczenia-portow](obliczenia-portow/) | obliczenia mocowania portów USB-C i ich wyniki |
 
 ## Czego brakuje
 

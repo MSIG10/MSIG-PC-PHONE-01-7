@@ -61,7 +61,7 @@ a('S1','Wylacznik mikrofonow i aparatow',M,'F',33.5,36.4,42,54,3.05,'Z',{'Mikr. 
 # płytka dolna
 for n,x in (('A',-7.5),('B',7.5)):
     a('J1'+('1' if n=='A' else '2'),'Gniazdo USB-C port '+n,D,'R',x-4.4,x+4.4,8.3,9.4,0.3,'Z',{'VBUS':'VBUS_'+n+'_ZLACZE','CC':'CC_'+n+'_ZLACZE','SBU':'SBU_'+n+'_ZLACZE','USB2':'USB2_'+n,'USB4':'USB4_'+n+'_PORT','GND':'GND'})
-for n,x in (('A',-18.4),('B',-15.2)):
+for n,x in (('A',-18.4),('B',-15.75)):
     a('U6'+('0' if n=='A' else '1'),'Ochrona portu USB-C '+n,D,'R',x,x+2.6,5.8 if n=='A' else 8.9,(5.8 if n=='A' else 8.9)+2.6,0.6,'Z',{'VBUS wej':'VBUS_'+n+'_ZLACZE','VBUS wyj':'VBUS_'+n,'CC wej':'CC_'+n+'_ZLACZE','CC wyj':'CC_'+n,'SBU wej':'SBU_'+n+'_ZLACZE','SBU wyj':'SBU_'+n,'GND':'GND'})
 a('U62','Sterownik wibracji',D,'R',-18.4,-16.2,9.2,11.4,0.6,'Z',{'I2C':'I2C_CZUJNIKI','VPH':'VPH_PWR','Wyj':'WIBRACJE','GND':'GND'})
 a('MK1','Mikrofon dolny',D,'R',-17,-14,3.5,5.4,1.0,'Z',{'DMIC':'DMIC','VDD':'MIKROFONY_VDD','GND':'GND'})
@@ -220,11 +220,11 @@ a('J16','Styki lampy LED',M,'R',8.4,9.6,157.0,158.0,0.05,'Z',{'+/-':'LAMPA_LED'}
 a('U57','Czujnik zblizenia dloni, SAR (np. SX9324)',D,'R',4.0,6.2,10.2,12.2,0.6,'Z',{'Elektrody':'RF_5G_2','I2C':'I2C_CZUJNIKI','Wyj':'ZBLIZENIE_DLONI','1V8':'V1V8','GND':'GND'})
 pin('J2',Zblizenie='ZBLIZENIE_DLONI'); pin('J13',Zblizenie='ZBLIZENIE_DLONI')
 # temperatura: procesor, ładowarka, porty
-for r,t,b_,x,z in(('RT1','procesora',M,-11.4,119.5),('RT2','ladowarki',M,33.7,112.6),('RT3','portow USB-C',D,-0.5,9.5)):
+for r,t,b_,x,z in(('RT1','procesora',M,-11.4,119.5),('RT2','ladowarki',M,33.7,112.6),('RT3','portow USB-C',D,1.9,10.4)):
     a(r,'Czujnik temperatury '+t,b_,'R',x,x+1.0,z,z+0.5,0.5,'Z',{'1':'TEMPERATURY','2':'GND'})
 pin('J8',Temperatury='TEMPERATURY'); pin('J14',Temperatury='TEMPERATURY')
 # ochrona linii danych portów
-for n,u,j,x in(('A','U60','J11',-11.8),('B','U61','J12',7.6)):
+for n,u,j,x in(('A','U60','J11',-9.6),('B','U61','J12',5.4)):
     c[j]['pins']['USB2']=f'USB2_{n}_ZLACZE'; pin(u,USB2_wej=f'USB2_{n}_ZLACZE',USB2_wyj='USB2_'+n)
     a('D6'+('0' if n=='A' else '1'),f'Ochrona linii 40 Gb/s portu {n}',D,'F',x,x+4.2,8.9,10.1,0.5,'Z',{'Linie':f'USB4_{n}_PORT','GND':'GND'})
 # tory dolnych anten i pola serwisowe
@@ -258,3 +258,6 @@ a('J21','Styk gornej anteny, 5G i GPS L1',M,'R',-2.2,-0.2,158.0,159.6,0.2,'Z',{'
 a('J22','Styk anteny w rogu, 5G i GPS L5',M,'R',8.0,10.0,152.3,153.8,0.2,'Z',{'Antena':G5,'GND':'GND'})
 c={q['ref']:q for q in C}
 c['J18']['name']='Zlacza koncentryczne modemu, dolne anteny 2x (ANT0, ANT2)'
+# --- wersja R: mocniejsze porty. Mostek portów ściska płytkę dolną trzema śrubami, płytka ma tylko otwory 1,6 mm; U61, D60, D61 i RT3 odsunięte od śrub ---
+c['J11']['name']='Gniazdo USB-C port A, klasa IP68 z uszczelka'; c['J12']['name']='Gniazdo USB-C port B, klasa IP68 z uszczelka'
+SRUBY=[(-11.4,11.6),(0.0,11.6),(11.4,11.6)]

@@ -55,6 +55,10 @@ def build(lc=2.2,lf=.7,plate=.8,rib=None,split=True,gap=1.5,ring=1.5,extra=None)
     for z0,z1 in((143,155),(ZL-6,ZL+6)):
         for x0,x1 in((33,41),(-41,-33)):
             k=f.add("Box");f.setNumber(k,"VIn",lf);f.setNumber(k,"VOut",lc);f.setNumber(k,"XMin",x0);f.setNumber(k,"XMax",x1);f.setNumber(k,"YMin",-7);f.setNumber(k,"YMax",7);f.setNumber(k,"ZMin",z0);f.setNumber(k,"ZMax",z1);f.setNumber(k,"Thickness",5);fs.append(k)
+    if os.environ.get('GP'):
+        k=f.add("Box")
+        for n_,v_ in dict(VIn=float(os.environ['GP']),VOut=lc,XMin=-15,XMax=15,YMin=-4.8,YMax=-1,ZMin=1,ZMax=8,Thickness=4).items(): f.setNumber(k,n_,v_)
+        fs.append(k)
     k=f.add("Min");f.setNumbers(k,"FieldsList",fs);f.setAsBackgroundMesh(k)
     gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary",0);gmsh.option.setNumber("Mesh.Algorithm3D",10)
     gmsh.model.mesh.generate(3);gmsh.model.mesh.setOrder(2)

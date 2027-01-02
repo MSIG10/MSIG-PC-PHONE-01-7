@@ -1,0 +1,40 @@
+Porty USB-C i płytka dolna w telefonie: wyniki z 2027-01-02. Szacunki metodą elementów skończonych, nic nie zmierzono.
+new = stalowy mostek na trzech śrubach przez otwory 1,6 mm (płytka rev R),
+luz = to samo, ale nóżki mostka nie dotykają płytki. Styki policzone jako zespolone.
+Przy zginaniu góra/dół osłona opiera się o krawędź otworu w ramie (szczelina 0,15 mm pominięta).
+
+1. OBCIĄŻENIE JEDNEGO PORTU (fe_porty.py)
+new LC 0.6 węzły 128409 elementy 71757
+pchanie 100 N | ruch gniazda um [0.2, 6.5, 6.1] | płytka 3 max 7 [12.9, -1.0, 12.8] | tworzywo 3 max 8 [10.7, -2.6, 4.1] | rama 9 max 18 [10.7, -4.2, 14.7] | mostek i śruby 10 max 27 [11.3, -0.8, 11.0] | łapki lutowane max 10 
+zginanie góra/dół 1 Nm | ruch gniazda um [0.7, 0.2, 2.7] | płytka 14 max 93 [2.8, -0.9, 8.0] | tworzywo 5 max 12 [10.7, -2.6, 4.1] | rama 15 max 53 [12.9, 1.2, 13.6] | mostek i śruby 18 max 63 [10.2, 1.7, 4.1] | łapki lutowane max 81 
+zginanie lewo/prawo 1 Nm | ruch gniazda um [4.6, 1.6, 1.2] | płytka 7 max 49 [2.8, -1.0, 8.0] | tworzywo 3 max 7 [3.9, -2.0, 4.5] | rama 8 max 37 [10.0, -1.7, 4.3] | mostek i śruby 24 max 67 [5.0, 1.7, 4.0] | łapki lutowane max 39 
+luz LC 0.6 węzły 128495 elementy 71426
+pchanie 100 N | ruch gniazda um [0.2, 6.4, 6.3] | płytka 2 max 5 [11.0, -1.0, 8.4] | tworzywo 3 max 8 [10.7, -2.6, 4.1] | rama 9 max 19 [11.7, -4.2, 14.5] | mostek i śruby 12 max 39 [11.4, -1.0, 11.2] | łapki lutowane max 12 
+zginanie góra/dół 1 Nm | ruch gniazda um [0.8, 0.2, 2.9] | płytka 15 max 97 [2.8, -0.9, 8.1] | tworzywo 5 max 11 [10.7, -2.6, 4.1] | rama 15 max 53 [12.9, 1.2, 13.6] | mostek i śruby 21 max 65 [10.2, 1.7, 4.1] | łapki lutowane max 84 
+zginanie lewo/prawo 1 Nm | ruch gniazda um [4.5, 1.6, 1.2] | płytka 7 max 49 [2.8, -1.0, 8.0] | tworzywo 3 max 7 [3.9, -2.0, 4.5] | rama 8 max 39 [10.5, -1.7, 4.4] | mostek i śruby 24 max 67 [5.0, 1.7, 4.0] | łapki lutowane max 41 
+
+2. SAMA PŁYTKA (fe_plytka.py). hole = obecna płytka z otworami
+Upadek: 2000 g, mniej więcej upadek z 1 m na beton w etui (z sił w obliczeniach ramy). Głośnik i silnik wibracji po 3 g.
+hole    upadek na plecy, 2000 g, bez podparcia       przy porcie    44  środek     5  pod układami USB4    22 MPa; ugięcie 0.063 mm
+hole    upadek na ekran, 2000 g, bez podparcia       przy porcie   149  środek     5  pod układami USB4    83 MPa; ugięcie 0.272 mm
+hole    upadek na ekran, 2000 g, kołnierz podpiera   przy porcie    53  środek     5  pod układami USB4    44 MPa; ugięcie 0.076 mm
+hole    upadek na dolną krawędź, 2000 g              przy porcie     6  środek     1  pod układami USB4     4 MPa; ugięcie 0.000 mm
+hole    upadek na bok, 2000 g                        przy porcie     3  środek     1  pod układami USB4     2 MPa; ugięcie 0.000 mm
+hole    śruby: słupki o 0,1 mm za wysoko             przy porcie    16  środek     0  pod układami USB4    11 MPa; ugięcie 0.102 mm
+hole    w ręce przed montażem: 3 N na końcu          przy porcie    51  środek     2  pod układami USB4    48 MPa; ugięcie 1.042 mm
+
+3. UPADEK RAMY, naprężenie w dolnym tworzywie na 1 kN.
+f17LW | róg dolny na 1 kN: dół vM 26.7 @[-14.9  -1.9   2.7] 
+f17LW | róg dolny lewy na 1 kN: dół vM 27.7 @[-13.1  -2.    6.3] 
+f17LW | dolna krawędź przez pełne etui na 1 kN: dół vM 18.2 @[-31.4  -1.9   2.8] 
+f17LW | róg dolny przez etui na 1 kN: dół vM 26.8 @[-34.4   2.6   9.5] 
+
+4. MONTAŻ PŁYTKI (montaz_portow.py, uproszczone pudełka)
+0 °, wolnych położeń 12
+5 °, wolnych położeń 15
+10 °, wolnych położeń 7
+15 °, wolnych położeń 7
+20 °, wolnych położeń 17
+25 °, wolnych położeń 29
+30 °, wolnych położeń 32
+płytka wychodzi z otworów ramy przy 33 °

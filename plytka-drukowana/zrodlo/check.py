@@ -28,3 +28,12 @@ for c in C:
 if 1:
     for c in C:
         if c['b']=='glowna' and c['z1']>145.2-.15 and c['ref']!='U1' and not(c['z0']>=145.2 and c['x0']>=-5.3+.2 and c['x1']<=11.5-.2 and c['z1']<=160.1): print('poza obrysem',c['ref'])
+
+# płytka dolna: odstęp od stopek mostka i podkładek ramy (2,6 x 3,2 mm), od górnej krawędzi
+from parts import SRUBY
+for c in C:
+    if c['b']!='dolna': continue
+    for x,z in SRUBY:
+        g=max(c['x0']-x-1.3,x-1.3-c['x1'],c['z0']-13.45,10.1-c['z1'])
+        if g<.14: print('stopka mostka',c['ref'],x,round(g,2))
+    if c['z1']>12.95: print('górna krawędź dolnej płytki',c['ref'])

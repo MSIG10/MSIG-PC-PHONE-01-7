@@ -58,7 +58,7 @@ def notch(x0,x1,z0,z1,L,Rr):
     for z in L[::-1]: q+=[(x0,z+2.65),(-35.95,z+2.65),(-35.95,z-2.65),(x0,z-2.65)]
     return q
 N12=['F.Cu']+[f'In{i}.Cu' for i in range(1,11)]+['B.Cu'];N6=['F.Cu','In1.Cu','In2.Cu','In3.Cu','In4.Cu','B.Cu']
-notes=['PC-PHONE 01, rev N: rozmieszczenie i polaczenia miedzy blokami.','Pola lutownicze sa umowne: jedno pole to cala grupa sygnalow, a nie prawdziwa nozka.','Strona F.Cu to strona procesora (tyl telefonu), B.Cu to strona ekranu.','Do produkcji potrzebna dokumentacja Intela i projekt elektronika.']
+notes=['PC-PHONE 01, rev R: rozmieszczenie i polaczenia miedzy blokami.','Pola lutownicze sa umowne: jedno pole to cala grupa sygnalow, a nie prawdziwa nozka.','Strona F.Cu to strona procesora (tyl telefonu), B.Cu to strona ekranu.','Do produkcji potrzebna dokumentacja Intela i projekt elektronika.']
 make('glowna','out/plyta-glowna.kicad_pcb',12,HOLES,[OUT],stack(N12,[.025]+[.015]*10+[.025],[.047]*5+[.1]+[.047]*5),'Plyta glowna',notes)
 def low():
     def ps(pts):
@@ -67,8 +67,8 @@ def low():
         return q
     arc=lambda cx,cz,R,t0,t1,n=12:[(cx+R*math.cos(math.radians(t0+(t1-t0)*i/n)),cz+R*math.sin(math.radians(t0+(t1-t0)*i/n))) for i in range(n+1)]
     g=ps(arc(29.3,8,4.7,-90,0)+arc(29.3,8.3,4.7,0,90)+arc(-29.3,8.3,4.7,90,180)+arc(-29.3,8,4.7,180,270))
-    for x,w,z in((0,3.8,7.7),(7.5,9.3,8.2),(-7.5,9.3,8.2)): g.BooleanSubtract(ps([(x-w/2,0),(x+w/2,0),(x+w/2,z),(x-w/2,z)]),p.SHAPE_POLY_SET.PM_FAST)
+    for x,w,z in((0,3.8,7.7),(7.5,9.3,8.2),(-7.5,9.3,8.2)): g.BooleanSubtract(ps([(x-w/2,0),(x+w/2,0)]+arc(x+w/2-.5,z-.5,.5,0,90)+arc(x-w/2+.5,z-.5,.5,90,180)),p.SHAPE_POLY_SET.PM_FAST)
     for s in(1,-1): g.BooleanSubtract(ps(arc(s*33.8,4.8,2.1,0,360,40)[:-1]),p.SHAPE_POLY_SET.PM_FAST)
     o=max((g.Outline(i) for i in range(g.OutlineCount())),key=lambda c:abs(c.Area()))
     return [[(p.ToMM(o.CPoint(i).x),p.ToMM(o.CPoint(i).y)) for i in range(o.PointCount())]]
-make('dolna','out/plytka-dolna.kicad_pcb',6,[(31.5,8,1.6),(-31.5,8,1.6)],low(),stack(N6,[.035]+[.018]*4+[.035],[.07,.1,.29,.1,.07]),'Plytka dolna',notes)
+make('dolna','out/plytka-dolna.kicad_pcb',6,[(31.5,8,1.6),(-31.5,8,1.6),(-11.4,11.6,1.6),(0,11.6,1.6),(11.4,11.6,1.6)],low(),stack(N6,[.035]+[.018]*4+[.035],[.07,.1,.29,.1,.07]),'Plytka dolna',notes)

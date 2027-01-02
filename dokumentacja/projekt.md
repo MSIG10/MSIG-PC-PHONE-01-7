@@ -1,6 +1,6 @@
 # Telefon-PC 7 cali: projekt i komponenty
 
-Stan na 1 stycznia 2027. To projekt wstępny, nie do produkcji. Najpierw przeczytaj [BEZPIECZENSTWO.md](../BEZPIECZENSTWO.md).
+Stan na 2 stycznia 2027. To projekt wstępny, nie do produkcji. Najpierw przeczytaj [BEZPIECZENSTWO.md](../BEZPIECZENSTWO.md).
 
 Projekt opiera się na procesorze Intel Core Ultra 5 226V (x86-64) z 16 GB RAM w jednej obudowie. Działa z nim zwykły Windows 11 i zwykły Linux. Ceną jest grubość: 12,5 mm wobec 8,25 mm w Xiaomi 17T Pro. Dane są na wymiennym dysku SSD, bez pamięci UFS. Telefon ma też NFC, ładowanie bezprzewodowe z magnesami Qi2, czytnik linii papilarnych i dwa ogniwa baterii po około 4800 mAh, ładowane w spoczynku do około 60 W.
 
@@ -281,8 +281,50 @@ Liczby o cieple pochodzą z uproszczonego obliczenia i trzeba je zmierzyć.
 - **Anteny:** cztery przerwy i dwie wstawki z tworzywa oddzielają górny i dolny odcinek ramy, które służą jako anteny 5G. Kolejne dwie anteny 5G i dwie Wi-Fi leżą pod tylną klapką. Dolne przerwy leżą teraz 9 mm od dolnej krawędzi (wcześniej 18 mm), bo bateria sięga niżej. Zasięg musi obliczyć i zmierzyć inżynier radiowy.
 - **Dysk:** niskie gniazdo M.2 musi zmieścić się w 3 mm między płytą a komorą parową. Wysokość gniazda jest założona.
 - **Ciepło ładowania:** układ ładowania leży z tyłu płyty, obok procesora i blisko komory parowej. Trzeba sprawdzić jego temperaturę przy pełnych 60 W.
-- **Szczelność:** jest miejsce na uszczelki ekranu, tylnej klapki i aparatu oraz membrany głośników. Porty USB-C, przyciski i mikrofony potrzebują jeszcze uszczelnionych wersji. Klasę wodoodporności można podać dopiero po badaniu.
+- **Szczelność:** jest miejsce na uszczelki ekranu, tylnej klapki i aparatu oraz membrany głośników. Porty USB-C mają już własne uszczelki w ramie, opisane niżej. Przyciski, suwak i mikrofony potrzebują jeszcze uszczelnionych wersji. Klasę wodoodporności można podać dopiero po badaniu.
 - **Wytrzymałość:** rama dobrze znosi zginanie, ale upadek na beton bez etui płasko na krawędź może ją uszkodzić. Liczby są w części „Wytrzymałość ramy”.
+
+### Porty USB-C: mocowanie i uszczelnienie
+
+Siłę z wtyczki przejmuje metalowa rama, a nie płytka z portami.
+
+![Dół telefonu od tyłu bez mostka i z mostkiem oraz przekrój przez port: gniazdo, stalowa belka, nóżka mostka oparta o ściankę ramy, płytka, podpora i silikonowa uszczelka](../obrazy/porty-usb-c.png)
+
+*Dół telefonu od tyłu bez mostka i z mostkiem oraz przekrój przez port: gniazdo, stalowa belka, nóżka mostka oparta o ściankę ramy, płytka, podpora i silikonowa uszczelka*
+
+- **Nacisk do środka:** tuż za gniazdami leży stalowa belka, część mostka ze stali 17-4 PH. Trzy nóżki mostka opierają się o metalową ściankę ramy przy baterii.
+- **Szarpanie na boki, w górę i w dół:** każde gniazdo jest ściśnięte między mostkiem a podporą w ramie. Mostek trzymają słupek z gwintem M1,6 i trzy śruby M1,4, które przechodzą przez otwory w płytce i wchodzą w metalowe podkładki ramy.
+- **Uszczelnienie:** wokół każdego gniazda jest silikonowy pierścień, ściśnięty o około 20% w zagłębieniu dolnej ścianki ramy. Samo gniazdo też musi być szczelne w środku.
+- **Naprawa:** zużyte porty wymienia się razem z płytką dolną, po odkręceniu mostka i dwóch śrub. Niczego nie trzeba odklejać.
+
+| Obciążenie jednego portu | Mostek i rama |
+| --- | --- |
+| Pchanie 100 N (ok. 10 kg): o ile cofa się gniazdo | ok. 0,01 mm |
+| Pchanie 100 N: największe naprężenie w płytce | poniżej 15 MPa |
+| Wyginanie w górę lub w dół, 1 Nm: lutowane łapki gniazda | ok. 80 MPa |
+| Wyginanie na boki, 1 Nm: lutowane łapki gniazda | ok. 40 MPa |
+
+To szacunki metodą elementów skończonych, bez próby na gotowej części. Dla porównania zwykłe włożenie wtyczki wymaga 5–20 N, a [próba USB-IF na wyginanie](https://docs.ampnuts.ru/eevblog.docs/Standards/USB%203.1/usb_31_030215/USB%20Type-C/USB%20Type-C%20ECNs/USB%20Type-C%20ECN%20wrenching%20test.pdf) wymaga braku uszkodzeń przy 0,75 Nm.
+
+**Płytka z portami:** ma trzy otwory 1,6 mm na śruby mostka, a jej narożniki przy gniazdach są zaokrąglone.
+
+| Sytuacja | Największe naprężenie w samej płytce |
+| --- | --- |
+| Trzymanie luzem, nacisk 3 N na koniec | ok. 50 MPa |
+| Skręcanie, gdy podparcie ma 0,1 mm różnicy wysokości | ok. 15 MPa |
+| Upadek w etui na ekran | ok. 55 MPa |
+| Upadek w etui na plecki | ok. 45 MPa |
+
+Laminat FR-4 pęka zwykle przy kilkuset MPa. Luty i małe elementy znoszą mniej, dlatego pod nóżkami mostka nie ma żadnych elementów, a przy narożnikach są tylko same gniazda.
+
+Płytkę dolną wkłada się pod kątem, nosami gniazd w otwory, i obraca w dół. Sprawdzono to na uproszczonych bryłach.
+
+**IP68 jest celem, a nie potwierdzoną klasą.** Do zrobienia:
+
+- **Gniazdo:** kandydat to [Same Sky UJ40-C-MSMT-TR-68](https://www.sameskydevices.com/product/interconnect/connectors/usb-connectors/uj40-c-msmt-tr-68), czyli USB4 40 Gb/s, IP68, 10 000 cykli i uszczelka w komplecie. Nie mam jego rysunku, więc zagłębienie w ramie i otwór w płytce trzeba dopasować przed produkcją.
+- **Woda w porcie:** sterownik USB-C powinien wykryć wilgoć i odciąć zasilanie gniazda. [Texas Instruments opisuje tę funkcję](https://www.ti.com/lit/pdf/SDAA491) dla TPS25751A. Dla obecnego kandydata CYPD8225 jej nie potwierdziłem.
+- **Reszta obudowy:** przyciski, suwak, mikrofony i klapka też muszą być szczelne. O klasie decyduje badanie całego prototypu.
+- **Anteny:** nowe metalowe części leżą przy dolnej antenie, więc inżynier radiowy musi uwzględnić je przy strojeniu.
 
 ### GPS i nawigacja
 
@@ -436,11 +478,11 @@ Wydruk nie nadaje się do prób upadku, szczelności ani temperatury. Nie wkład
 
 ## Płytka drukowana
 
-Wszystkie układy mieszczą się na dwóch płytkach: głównej w kształcie L (73 x 62,3 mm z ramieniem) i małej dolnej z portami USB-C. To projekt wstępny, wersja N, z 99 elementami i 136 grupami połączeń. Nie ma jeszcze ścieżek ani prawdziwych pól lutowniczych, więc plików nie wolno wysłać do produkcji.
+Wszystkie układy mieszczą się na dwóch płytkach: głównej w kształcie L (73 x 62,3 mm z ramieniem) i małej dolnej z portami USB-C. To projekt wstępny, wersja R, z 99 elementami i 136 grupami połączeń. Nie ma jeszcze ścieżek ani prawdziwych pól lutowniczych, więc plików nie wolno wysłać do produkcji.
 
 ### Przegląd przed wersją finalną
 
-Płyta nie jest jeszcze gotowa do wersji finalnej. Przejrzałem ją układ po układzie i porównałem z kartami producentów. Braki, które dało się usunąć w projekcie, są usunięte w wersji K. W wersji L doszedł zapasowy układ TPM 2.0, w wersji M podłączenie czujnika światła i zbliżenia, a w wersji N złącza górnych anten dla 5G i GPS. Resztę muszą zrobić firmy z drugiej tabeli.
+Płyta nie jest jeszcze gotowa do wersji finalnej. Przejrzałem ją układ po układzie i porównałem z kartami producentów. Braki, które dało się usunąć w projekcie, są usunięte w wersji K. W wersji L doszedł zapasowy układ TPM 2.0, w wersji M podłączenie czujnika światła i zbliżenia, w wersji N złącza górnych anten dla 5G i GPS, a w wersji R otwory w płytce dolnej na śruby mostka, który trzyma porty. Resztę muszą zrobić firmy z drugiej tabeli.
 
 | Obszar | Było w porządku | Poprawione w wersji K |
 | --- | --- | --- |
@@ -489,9 +531,9 @@ Procesor, dysk SSD, układy ładowania i NFC leżą od strony tylnej klapki, prz
 
 *Rozmieszczenie elementów na płycie głównej z obu stron, wersja N, ze złączami górnych anten dla 5G i GPS*
 
-![Rozmieszczenie elementów po obu stronach płytki dolnej, wersja K, z ochroną linii USB4 i czujnikiem zbliżenia dłoni](../plytka-drukowana/rozmieszczenie-plytka-dolna.png)
+![Rozmieszczenie elementów po obu stronach płytki dolnej, wersja R, z trzema otworami na śruby mostka](../plytka-drukowana/rozmieszczenie-plytka-dolna.png)
 
-*Rozmieszczenie elementów po obu stronach płytki dolnej, wersja K, z ochroną linii USB4 i czujnikiem zbliżenia dłoni*
+*Rozmieszczenie elementów po obu stronach płytki dolnej, wersja R, z trzema otworami na śruby mostka*
 
 ### Warstwy płyty głównej
 
@@ -535,7 +577,7 @@ Największe ryzyko to dostęp do procesora i jego dokumentacji oraz praca przy 5
 
 - **Rozmieszczenie:** KiCad nie znalazł kolizji ani zbyt małych odstępów. Połączenia są celowo niepoprowadzone.
 - **Schemat:** wszystkie 136 grup połączeń zgadza się z listą elementów.
-- **Przegląd funkcji:** skrypt szuka 111 potrzebnych połączeń w 25 funkcjach i w wersji N znajduje wszystkie. W wersji J, przed poprawkami, brakowało 49 z 99. Listę potrzebnych połączeń ułożyłem sam, więc nie zastępuje ona sprawdzenia przez elektronika.
+- **Przegląd funkcji:** skrypt szuka 111 potrzebnych połączeń w 25 funkcjach i w wersji R znajduje wszystkie. W wersji J, przed poprawkami, brakowało 49 z 99. Listę potrzebnych połączeń ułożyłem sam, więc nie zastępuje ona sprawdzenia przez elektronika.
 - **Model 3D:** żadne części nie zachodzą na siebie. Nad najwyższą cewką zostaje 0,55 mm do karty modemu.
 - **Niesprawdzone:** nagrzewanie się układów zasilania pod modemem, zakłócenia i jakość sygnału, zwłaszcza w długich taśmach USB4, którymi idą też tory dolnych anten.
 

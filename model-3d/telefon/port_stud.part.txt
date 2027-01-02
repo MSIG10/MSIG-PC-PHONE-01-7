@@ -1,0 +1,14 @@
+partdown 3
+part "Słupek z gwintem M1,6" {
+  material "304 stainless"
+  color "#d5d9db"
+  made by machine
+  // Trzyma przód mostka, a od góry przyjmuje środkową śrubę klapki
+  sketch plan on xz(-2.25 mm) { hex = polygon([[1.8 mm, 0 mm], [0.9 mm, 1.5588 mm], [-0.9 mm, 1.5588 mm], [-1.8 mm, 0 mm], [-0.9 mm, -1.5588 mm], [0.9 mm, -1.5588 mm]]) }
+  hex = extrude(plan, 2.25 mm)
+  sketch stud_plan on xz { stud = circle(d: 1.25 mm) }
+  stud = extrude(stud_plan, 4 mm)
+  tap = hole(hex.back, at: [0, 0], d: 0.95 mm, depth: 1.9 mm)
+  // Wspólny punkt odniesienia wszystkich części
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

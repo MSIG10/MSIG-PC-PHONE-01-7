@@ -36,6 +36,12 @@ w('chassis','''part "Rama" {
     right_port = slot(from: [port_gap / 2 - 2.95 mm, 0 mm], to: [port_gap / 2 + 2.95 mm, 0 mm], width: 3.5 mm)
   }
   usb_ports = cut(usb_plan, depth: 4 mm)
+  // Gniazda na silikonowe uszczelki portów, frezowane od środka: na zewnątrz zostaje 1 mm ścianki, która trzyma uszczelkę
+  sketch port_seat_plan on xy(3 mm) {
+    left_seat = slot(from: [-port_gap / 2 - 2.87 mm, 0 mm], to: [-port_gap / 2 + 2.87 mm, 0 mm], width: 4.9 mm)
+    right_seat = slot(from: [port_gap / 2 - 2.87 mm, 0 mm], to: [port_gap / 2 + 2.87 mm, 0 mm], width: 4.9 mm)
+  }
+  port_seats = cut(port_seat_plan, depth: 2 mm)
   // Otwory głośników i mikrofonów
   sound_low = hole(body.bottom, at: row(from: [15.5 mm, 0 mm], to: [28 mm, 0 mm], count: 6), d: 1.5 mm, depth: 4 mm)
   mic_low = hole(body.bottom, at: row(from: [-16.5 mm, 0 mm], to: [-14.5 mm, 0 mm], count: 2), d: 1.2 mm, depth: 4 mm)
@@ -62,8 +68,8 @@ w('chassis','''part "Rama" {
     l2 = rect(4 mm, 1.5 mm, center: [-39.4 mm, 9 mm])
     // Otwory, przez które tworzywo zakotwicza się w półce
     k1 = circle(d: 2 mm, center: [-20 mm, 5.2 mm])
-    k2 = circle(d: 2 mm, center: [-10 mm, 5.2 mm])
-    k3 = circle(d: 2 mm, center: [10 mm, 5.2 mm])
+    k2 = circle(d: 2 mm, center: [-12.9 mm, 5.2 mm])
+    k3 = circle(d: 2 mm, center: [12.9 mm, 5.2 mm])
     k4 = circle(d: 2 mm, center: [20 mm, 5.2 mm])
     k5 = circle(d: 2 mm, center: [-20 mm, 161.8 mm])
     k6 = circle(d: 2 mm, center: [-10 mm, 161.8 mm])
@@ -88,6 +94,22 @@ w('chassis','''part "Rama" {
   // Ścianka między baterią a płytką dolną trzyma boki ramy, gdy telefon upadnie na długi bok
   sketch low_wall_plan on xz(-1.5 mm) { a = rect(68.4 mm, 0.85 mm, center: [0, 13.875 mm]) }
   low_wall = extrude(low_wall_plan, 5.4 mm)
+  // Trzy metalowe podkładki pod płytką dolną: śruby mostka ściskają płytkę z metalem z obu stron, a nacisk wtyczki przejmuje ścianka
+  sketch port_block_plan on xz(1.7 mm) {
+    a = rect(2.6 mm, 3.2 mm, center: [-11.4 mm, 11.9 mm])
+    b = rect(2.6 mm, 3.2 mm, center: [0 mm, 11.9 mm])
+    c = rect(2.6 mm, 3.2 mm, center: [11.4 mm, 11.9 mm])
+  }
+  port_blocks = extrude(port_block_plan, 2.3 mm)
+  port_block_holes = hole(port_blocks.back, at: [[-11.4 mm, 11.6 mm], [0 mm, 11.6 mm], [11.4 mm, 11.6 mm]], d: 1.1 mm, depth: 2.4 mm)
+  // Słupek między portami trzyma przód mostka
+  sketch port_post_plan on xz(-1.5 mm) { a = circle(d: 3.2 mm, center: [0 mm, 5.6 mm]) }
+  port_post = extrude(port_post_plan, 5.5 mm)
+  port_post_hole = hole(port_post.back, at: [0 mm, 5.6 mm], d: 1.25 mm, depth: 3.2 mm)
+  // Podpory pod osłonami gniazd: wtyczka szarpnięta w górę lub w dół opiera port o ramę, nie o luty
+  sketch port_bed_plan on xz(1.6 mm) { a = rect(7 mm, 3.7 mm, center: [-7.5 mm, 6.05 mm])
+    b = rect(7 mm, 3.7 mm, center: [7.5 mm, 6.05 mm]) }
+  port_beds = extrude(port_bed_plan, 2.4 mm)
   // Wyższe końce ścianki łączą półkę z bokiem ramy ponad taśmą USB4
   sketch low_end_plan on xz(-4.7 mm) { a = rect(2 mm, 0.85 mm, center: [33.2 mm, 13.875 mm])
     b = rect(2 mm, 0.85 mm, center: [-33.2 mm, 13.875 mm]) }
@@ -202,6 +224,12 @@ w('chassis','''part "Rama" {
   frame s1 = place(origin: [31.7 mm, 1.85 mm, 140.5 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame s2 = place(origin: [-31.5 mm, -0.9 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame s3 = place(origin: [31.5 mm, -0.9 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame p1 = place(origin: [-11.4 mm, 2.6 mm, 11.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame p2 = place(origin: [0 mm, 2.6 mm, 11.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame p3 = place(origin: [11.4 mm, 2.6 mm, 11.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame p4 = place(origin: [0 mm, 2.6 mm, 5.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame g1 = place(origin: [-7.5 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame g2 = place(origin: [7.5 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame s4 = place(origin: [-3.6 mm, 2.15 mm, 151.9 mm], z: [0, 0, 1], x: [1, 0, 0])
 ''')
 w('insert','''part "Wstawka antenowa" {
@@ -236,8 +264,8 @@ w('insert','''part "Wstawka antenowa" {
     l2 = rect(4 mm, 1.5 mm, center: [-39.4 mm, 9 mm])
     // Otwory, przez które tworzywo zakotwicza się w półce
     k1 = circle(d: 2 mm, center: [-20 mm, 5.2 mm])
-    k2 = circle(d: 2 mm, center: [-10 mm, 5.2 mm])
-    k3 = circle(d: 2 mm, center: [10 mm, 5.2 mm])
+    k2 = circle(d: 2 mm, center: [-12.9 mm, 5.2 mm])
+    k3 = circle(d: 2 mm, center: [12.9 mm, 5.2 mm])
     k4 = circle(d: 2 mm, center: [20 mm, 5.2 mm])
     k5 = circle(d: 2 mm, center: [-20 mm, 161.8 mm])
     k6 = circle(d: 2 mm, center: [-10 mm, 161.8 mm])
@@ -248,8 +276,11 @@ w('insert','''part "Wstawka antenowa" {
   // Kołnierz z tworzywa wzmacnia końce ramy
   sketch top_rib_plan on xz(3.05 mm) { a = (rect(75 mm, 162 mm, center: [0, 83.5 mm], corner: 5.5 mm) - rect(65 mm, 152 mm, center: [0, 83.5 mm], corner: 3 mm)) & rect(80 mm, 20 mm, center: [0, 162.3 mm]) - rect(7 mm, 10.2 mm, center: [0, 155.1 mm]) }
   top_rib = extrude(top_rib_plan, 0.7 mm)
-  sketch low_rib_plan on xz(1.75 mm) { a = (rect(75 mm, 162 mm, center: [0, 83.5 mm], corner: 5.5 mm) - rect(65 mm, 152 mm, center: [0, 83.5 mm], corner: 3 mm)) & rect(80 mm, 20 mm, center: [0, 0 mm]) - rect(6.6 mm, 3 mm, center: [16.2 mm, 7.9 mm]) - rect(6.6 mm, 3 mm, center: [-16.2 mm, 7.9 mm]) - circle(d: 4 mm, center: [-31.5 mm, 8 mm]) - circle(d: 4 mm, center: [31.5 mm, 8 mm]) }
+  sketch low_rib_plan on xz(1.75 mm) { a = (rect(75 mm, 162 mm, center: [0, 83.5 mm], corner: 5.5 mm) - rect(65 mm, 152 mm, center: [0, 83.5 mm], corner: 3 mm)) & rect(80 mm, 20 mm, center: [0, 0 mm]) - rect(6.6 mm, 3 mm, center: [16.2 mm, 7.9 mm]) - rect(6.6 mm, 3 mm, center: [-16.2 mm, 7.9 mm]) - circle(d: 4 mm, center: [-31.5 mm, 8 mm]) - circle(d: 4 mm, center: [31.5 mm, 8 mm]) - circle(d: 3.2 mm, center: [0 mm, 5.6 mm]) - rect(7 mm, 3.7 mm, center: [-7.5 mm, 6.05 mm]) - rect(7 mm, 3.7 mm, center: [7.5 mm, 6.05 mm]) }
   low_rib = extrude(low_rib_plan, 2 mm)
+  // Niżej przy gniazdach uszczelek, inaczej tworzywo mocniej się napręża przy upadku na róg
+  sketch rib_relief_plan on xz(2.5 mm) { a = rect(26.4 mm, 2 mm, center: [0, 3.4 mm]) }
+  rib_relief = cut(rib_relief_plan, depth: 0.9 mm)
   // Klocki narożne spinają ramę przy przerwach
   sketch block_a_plan on xz(-4.7 mm) { a = rect(5.5 mm, 6.75 mm, center: [34.75 mm, 151.625 mm]) }
   block_a = extrude(block_a_plan, 8.45 mm)
@@ -277,11 +308,10 @@ w('insert','''part "Wstawka antenowa" {
   sketch spare_plan on xz(-4.4 mm) { a = rect(6.5 mm, 3.9 mm, center: [34.25 mm, 156.85 mm]) }
   spare = extrude(spare_plan, 3.2 mm)
   spare_holes = hole(spare.back, at: [[-32.6 mm, 157.3 mm], [-35.6 mm, 157.3 mm]], d: 1 mm, depth: 2.8 mm)
-  // Sześć słupków z tulejkami na śruby tylnej klapki
+  // Siedem słupków z tulejkami na śruby tylnej klapki
   sketch tall_plan on xz(-4.85 mm) {
     c2 = circle(d: 3.4 mm, center: [33.8 mm, 4.8 mm])
     c3 = circle(d: 3.4 mm, center: [-33.8 mm, 4.8 mm])
-    c5 = circle(d: 3.4 mm, center: [0 mm, 5.6 mm])
   }
   tall = extrude(tall_plan, 7 mm)
   sketch mid_plan on xz(-4.85 mm) {
@@ -295,7 +325,7 @@ w('insert','''part "Wstawka antenowa" {
     c1 = circle(d: 3.4 mm, center: [-35.6 mm, 150.6 mm])
   }
   cap = extrude(cap_plan, 1 mm)
-  nut_a = hole(tall.back, at: [[-33.8 mm, 4.8 mm], [33.8 mm, 4.8 mm], [0 mm, 5.6 mm]], d: 2.2 mm, depth: 2.2 mm)
+  nut_a = hole(tall.back, at: [[-33.8 mm, 4.8 mm], [33.8 mm, 4.8 mm]], d: 2.2 mm, depth: 2.2 mm)
   nut_b = hole(cap.back, at: [[-34.75 mm, 150.6 mm], [35.6 mm, 150.6 mm]], d: 2.2 mm, depth: 2.2 mm)
   nut_c = hole(mid.back, at: [[-1.5 mm, 162.4 mm], [33.5 mm, 162 mm], [-33.5 mm, 162 mm]], d: 2.2 mm, depth: 2.2 mm)
 ''')
@@ -547,7 +577,56 @@ for n,t,x in (('usb_left','USB4 lewy',-7.5),('usb_right','USB4 prawy',7.5)):
   shell = extrude(plan, 7.5 mm)
   // Wejście wtyczki
   sketch mouth_plan on shell.bottom {{ mouth = slot(from: [x - 2.87 mm, 0 mm], to: [x + 2.87 mm, 0 mm], width: 2.6 mm) - rect(6.7 mm, 0.7 mm, center: [x, 0 mm]) }}
-  mouth = cut(mouth_plan, depth: 6 mm)
+  mouth = cut(mouth_plan, depth: 6.2 mm)
+''')
+w('port_clamp','''part "Stalowy mostek portów" {
+  material "17-4 PH" (density: 7800 kg/m3)
+  color "#aeb6bc"
+  made by machine
+  // Płytka nad oboma gniazdami, przykręcona trzema śrubami i słupkiem do ramy
+  sketch plan on xz(-2.6 mm) { outline = rect(26.4 mm, 9.6 mm, center: [0, 8.65 mm], corner: 1.4 mm) - circle(d: 1.7 mm, center: [0 mm, 5.6 mm]) }
+  plate = extrude(plan, 1 mm)
+  // Belka tuż za gniazdami przejmuje nacisk wtyczki
+  sketch bar_plan on xz(-1.6 mm) { a = rect(25.4 mm, 2.3 mm, center: [0, 9.05 mm], corner: 0.3 mm) }
+  bar = extrude(bar_plan, 2.05 mm)
+  // Trzy nóżki: stoją na płytce dolnej, a tyłem opierają się o metalową ściankę ramy
+  sketch leg_plan on xz(-1.6 mm) { a = rect(2.6 mm, 3.35 mm, center: [-11.4 mm, 11.775 mm])
+    b = rect(2.6 mm, 3.35 mm, center: [0 mm, 11.775 mm])
+    c = rect(2.6 mm, 3.35 mm, center: [11.4 mm, 11.775 mm]) }
+  legs = extrude(leg_plan, 2.5 mm)
+  screw_holes = hole(plate.back, at: [[-11.4 mm, 11.6 mm], [0 mm, 11.6 mm], [11.4 mm, 11.6 mm]], d: 1.5 mm, depth: 4 mm)
+''')
+w('port_seal','''part "Uszczelka portu USB-C" {
+  material "Silicone" (density: 1150 kg/m3)
+  color "#1b1d20"
+  bought
+  // rough: pierścień gniazda klasy IP68, tu ściśnięty w ramie z ok. 1,1 do 0,85 mm
+  sketch plan on xy(1 mm) { ring = slot(from: [-2.87 mm, 0 mm], to: [2.87 mm, 0 mm], width: 4.9 mm) - slot(from: [-2.87 mm, 0 mm], to: [2.87 mm, 0 mm], width: 3.2 mm) }
+  ring = extrude(plan, 1.3 mm)
+''')
+w('port_screw','''part "Śruba mostka M1,4 x 6" {
+  material "304 stainless"
+  color "#d5d9db"
+  bought
+  // Łeb i trzpień, gwint pominięty
+  sketch head_plan on xz(-0.6 mm) { head = circle(d: 2.5 mm) }
+  head = extrude(head_plan, 0.6 mm)
+  sketch shank_plan on xz { shank = circle(d: 1.1 mm) }
+  shank = extrude(shank_plan, 6 mm)
+  sketch slot_plan on head.back { a = rect(1.3 mm, 0.3 mm) + rect(0.3 mm, 1.3 mm) }
+  drive = cut(slot_plan, depth: 0.3 mm)
+  color shank.sides "#d5d9db"
+''')
+w('port_stud','''part "Słupek z gwintem M1,6" {
+  material "304 stainless"
+  color "#d5d9db"
+  made by machine
+  // Trzyma przód mostka, a od góry przyjmuje środkową śrubę klapki
+  sketch plan on xz(-2.25 mm) { hex = polygon([[1.8 mm, 0 mm], [0.9 mm, 1.5588 mm], [-0.9 mm, 1.5588 mm], [-1.8 mm, 0 mm], [-0.9 mm, -1.5588 mm], [0.9 mm, -1.5588 mm]]) }
+  hex = extrude(plan, 2.25 mm)
+  sketch stud_plan on xz { stud = circle(d: 1.25 mm) }
+  stud = extrude(stud_plan, 4 mm)
+  tap = hole(hex.back, at: [0, 0], d: 0.95 mm, depth: 1.9 mm)
 ''')
 w('volume_key','''part "Głośność" {
   material "7075-T6"
@@ -573,7 +652,7 @@ w('power_key','''part "Zasilanie z czytnikiem palca" {
 ''')
 
 
-s=open(P+'sub_board.part.txt').read(); s=s.replace('  // Wspólny','  // Otwory na śruby M1,4\n  screw_holes = hole(body.back, at: [[31.5 mm, 8 mm], [-31.5 mm, 8 mm]], d: 1.6 mm, depth: 2 mm)\n  sketch notch_plan on body.back { notch = rect(3.8 mm, 5 mm, center: [0, 5.2 mm])\n    // Porty osadzone w płytce trafiają na środek grubości telefonu\n    port_a = rect(9.3 mm, 5.2 mm, center: [7.5 mm, 5.6 mm])\n    port_b = rect(9.3 mm, 5.2 mm, center: [-7.5 mm, 5.6 mm])\n    // Miejsce na narożne śruby klapki\n    corner_a = circle(d: 4.2 mm, center: [33.8 mm, 4.8 mm])\n    corner_b = circle(d: 4.2 mm, center: [-33.8 mm, 4.8 mm]) }\n  notch = cut(notch_plan, depth: 2 mm)\n  // Wspólny'); open(P+'sub_board.part.txt','w').write(s)
+s=open(P+'sub_board.part.txt').read(); s=s.replace('  // Wspólny','  // Dwa otwory na końcach i trzy przy portach, na śruby M1,4\n  screw_holes = hole(body.back, at: [[31.5 mm, 8 mm], [-31.5 mm, 8 mm], [-11.4 mm, 11.6 mm], [0 mm, 11.6 mm], [11.4 mm, 11.6 mm]], d: 1.6 mm, depth: 2 mm)\n  sketch notch_plan on body.back { notch = rect(3.8 mm, 6 mm, center: [0, 4.7 mm], corner: 0.5 mm)\n    // Porty osadzone w płytce trafiają na środek grubości telefonu\n    port_a = rect(9.3 mm, 6.2 mm, center: [7.5 mm, 5.1 mm], corner: 0.5 mm)\n    port_b = rect(9.3 mm, 6.2 mm, center: [-7.5 mm, 5.1 mm], corner: 0.5 mm)\n    // Miejsce na narożne śruby klapki\n    corner_a = circle(d: 4.2 mm, center: [33.8 mm, 4.8 mm])\n    corner_b = circle(d: 4.2 mm, center: [-33.8 mm, 4.8 mm]) }\n  notch = cut(notch_plan, depth: 2 mm)\n  // Wspólny'); open(P+'sub_board.part.txt','w').write(s)
 def boxes(n,t,mat,col,note,bs,mass=None):
     s=f'''part "{t}" {{\n  material {mat}\n  color "{col}"\n'''+(f'  mass {mass} g\n' if mass else '')+f'  bought\n  // rough: {note}\n'
     for nm,x0,x1,z0,z1,y0,y1 in bs:
@@ -791,7 +870,7 @@ w('sensor_seal_front','''part "Uszczelka czujnika od strony ekranu" {
   sketch front_plan on xz(4.55 mm) { a = rect(7.4 mm, 4.6 mm, center: [7.5 mm, 156.4 mm], corner: 0.8 mm) - rect(5.4 mm, 2.6 mm, center: [7.5 mm, 156.4 mm], corner: 0.4 mm) }
   front = extrude(front_plan, 0.25 mm)
 ''')
-ps='chassis display back camera ring front_camera flash battery battery_pcm board soc soc_plate ssd ssd_socket ssd_post modem esim sub_board speaker_low haptic speaker_top chamber usb_left usb_right power_key volume_key modem_socket wifi bridge display_flex usb_flex battery_tab camera_flex key_flex insert ant_top ant_feed_low ant_corner ant_low ant_wifi_l ant_wifi_r seal_front seal_back seal_ring flash_window cover_tape mesh_low mesh_top mic_low mic_top tape tape_b rail gap_pad graphite privacy_switch privacy_slider power_ics fast_charger fast_slug fast_pad coils retimers logic_ics modem_post port_ics soc_caps camera_wide camera_socket camera_holder coil_ferrite qi_coil qi_magnets nfc_antenna coil_tail coil_contacts coil_foam finger wireless_ics nfc_ics usb5 sensors rf_contacts tpm front_sensor sensor_seal sensor_seal_front'.split()
+ps='chassis display back camera ring front_camera flash battery battery_pcm board soc soc_plate ssd ssd_socket ssd_post modem esim sub_board speaker_low haptic speaker_top chamber usb_left usb_right power_key volume_key modem_socket wifi bridge display_flex usb_flex battery_tab camera_flex key_flex insert ant_top ant_feed_low ant_corner ant_low ant_wifi_l ant_wifi_r seal_front seal_back seal_ring flash_window cover_tape mesh_low mesh_top mic_low mic_top tape tape_b rail gap_pad graphite privacy_switch privacy_slider power_ics fast_charger fast_slug fast_pad coils retimers logic_ics modem_post port_ics soc_caps camera_wide camera_socket camera_holder coil_ferrite qi_coil qi_magnets nfc_antenna coil_tail coil_contacts coil_foam finger port_clamp wireless_ics nfc_ics usb5 sensors rf_contacts tpm front_sensor sensor_seal sensor_seal_front'.split()
 s='partdown 3\nassembly "Telefon-PC 7 cali" {\n'
 for p in ps: s+=f'  use {p} = part("{p}.part")\n'
 s+='  joint base = fixed(world, chassis.home, same_way: true)\n'
@@ -801,8 +880,12 @@ for i,(x,y,z) in enumerate([(31.7,1.85,140.5),(-31.5,-0.9,8),(31.5,-0.9,8),(-3.6
     s+=f'  use screw_{i} = part("screw.part")\n  joint j_screw_{i} = fixed(chassis.s{i}, screw_{i}.home, same_way: true)\n'
 s+='  // Osiemnaście jednakowych płaskich śrub klapki\n'
 for i in range(1,19): s+=f'  use cover_screw_{i} = part("cover_screw.part")\n  joint j_cover_screw_{i} = fixed(chassis.c{i}, cover_screw_{i}.home, same_way: true)\n'
-for i in range(1,9): s+=f'  use nut_{i} = part("nut.part")\n  joint j_nut_{i} = fixed(chassis.n{i}, nut_{i}.home, same_way: true)\n'
+for i in(1,2,3,4,5,7,8): s+=f'  use nut_{i} = part("nut.part")\n  joint j_nut_{i} = fixed(chassis.n{i}, nut_{i}.home, same_way: true)\n'
 for i in(1,2): s+=f'  use spare_screw_{i} = part("cover_screw.part")\n  joint j_spare_{i} = fixed(chassis.z{i}, spare_screw_{i}.home, same_way: true)\n'
 for i in(1,2): s+=f'  use standoff_{i} = part("standoff.part")\n  joint j_standoff_{i} = fixed(chassis.d{i}, standoff_{i}.home, same_way: true)\n'
+s+='  // Mostek portów: trzy śruby i słupek z gwintem, pod nim dwie uszczelki\n'
+for i in(1,2,3): s+=f'  use port_screw_{i} = part("port_screw.part")\n  joint j_port_screw_{i} = fixed(chassis.p{i}, port_screw_{i}.home, same_way: true)\n'
+s+='  use port_stud = part("port_stud.part")\n  joint j_port_stud = fixed(chassis.p4, port_stud.home, same_way: true)\n'
+for i in(1,2): s+=f'  use port_seal_{i} = part("port_seal.part")\n  joint j_port_seal_{i} = fixed(chassis.g{i}, port_seal_{i}.home, same_way: true)\n'
 s+='  check no_collisions(sweep: [])\n}\n'
 open(P+'main.asm.txt','w').write(s)

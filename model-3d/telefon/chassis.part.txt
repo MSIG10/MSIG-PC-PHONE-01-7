@@ -29,6 +29,12 @@ part "Rama" {
     right_port = slot(from: [port_gap / 2 - 2.95 mm, 0 mm], to: [port_gap / 2 + 2.95 mm, 0 mm], width: 3.5 mm)
   }
   usb_ports = cut(usb_plan, depth: 4 mm)
+  // Gniazda na silikonowe uszczelki portów, frezowane od środka: na zewnątrz zostaje 1 mm ścianki, która trzyma uszczelkę
+  sketch port_seat_plan on xy(3 mm) {
+    left_seat = slot(from: [-port_gap / 2 - 2.87 mm, 0 mm], to: [-port_gap / 2 + 2.87 mm, 0 mm], width: 4.9 mm)
+    right_seat = slot(from: [port_gap / 2 - 2.87 mm, 0 mm], to: [port_gap / 2 + 2.87 mm, 0 mm], width: 4.9 mm)
+  }
+  port_seats = cut(port_seat_plan, depth: 2 mm)
   // Otwory głośników i mikrofonów
   sound_low = hole(body.bottom, at: row(from: [15.5 mm, 0 mm], to: [28 mm, 0 mm], count: 6), d: 1.5 mm, depth: 4 mm)
   mic_low = hole(body.bottom, at: row(from: [-16.5 mm, 0 mm], to: [-14.5 mm, 0 mm], count: 2), d: 1.2 mm, depth: 4 mm)
@@ -55,8 +61,8 @@ part "Rama" {
     l2 = rect(4 mm, 1.5 mm, center: [-39.4 mm, 9 mm])
     // Otwory, przez które tworzywo zakotwicza się w półce
     k1 = circle(d: 2 mm, center: [-20 mm, 5.2 mm])
-    k2 = circle(d: 2 mm, center: [-10 mm, 5.2 mm])
-    k3 = circle(d: 2 mm, center: [10 mm, 5.2 mm])
+    k2 = circle(d: 2 mm, center: [-12.9 mm, 5.2 mm])
+    k3 = circle(d: 2 mm, center: [12.9 mm, 5.2 mm])
     k4 = circle(d: 2 mm, center: [20 mm, 5.2 mm])
     k5 = circle(d: 2 mm, center: [-20 mm, 161.8 mm])
     k6 = circle(d: 2 mm, center: [-10 mm, 161.8 mm])
@@ -81,6 +87,22 @@ part "Rama" {
   // Ścianka między baterią a płytką dolną trzyma boki ramy, gdy telefon upadnie na długi bok
   sketch low_wall_plan on xz(-1.5 mm) { a = rect(68.4 mm, 0.85 mm, center: [0, 13.875 mm]) }
   low_wall = extrude(low_wall_plan, 5.4 mm)
+  // Trzy metalowe podkładki pod płytką dolną: śruby mostka ściskają płytkę z metalem z obu stron, a nacisk wtyczki przejmuje ścianka
+  sketch port_block_plan on xz(1.7 mm) {
+    a = rect(2.6 mm, 3.2 mm, center: [-11.4 mm, 11.9 mm])
+    b = rect(2.6 mm, 3.2 mm, center: [0 mm, 11.9 mm])
+    c = rect(2.6 mm, 3.2 mm, center: [11.4 mm, 11.9 mm])
+  }
+  port_blocks = extrude(port_block_plan, 2.3 mm)
+  port_block_holes = hole(port_blocks.back, at: [[-11.4 mm, 11.6 mm], [0 mm, 11.6 mm], [11.4 mm, 11.6 mm]], d: 1.1 mm, depth: 2.4 mm)
+  // Słupek między portami trzyma przód mostka
+  sketch port_post_plan on xz(-1.5 mm) { a = circle(d: 3.2 mm, center: [0 mm, 5.6 mm]) }
+  port_post = extrude(port_post_plan, 5.5 mm)
+  port_post_hole = hole(port_post.back, at: [0 mm, 5.6 mm], d: 1.25 mm, depth: 3.2 mm)
+  // Podpory pod osłonami gniazd: wtyczka szarpnięta w górę lub w dół opiera port o ramę, nie o luty
+  sketch port_bed_plan on xz(1.6 mm) { a = rect(7 mm, 3.7 mm, center: [-7.5 mm, 6.05 mm])
+    b = rect(7 mm, 3.7 mm, center: [7.5 mm, 6.05 mm]) }
+  port_beds = extrude(port_bed_plan, 2.4 mm)
   // Wyższe końce ścianki łączą półkę z bokiem ramy ponad taśmą USB4
   sketch low_end_plan on xz(-4.7 mm) { a = rect(2 mm, 0.85 mm, center: [33.2 mm, 13.875 mm])
     b = rect(2 mm, 0.85 mm, center: [-33.2 mm, 13.875 mm]) }
@@ -195,6 +217,12 @@ part "Rama" {
   frame s1 = place(origin: [31.7 mm, 1.85 mm, 140.5 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame s2 = place(origin: [-31.5 mm, -0.9 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame s3 = place(origin: [31.5 mm, -0.9 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame p1 = place(origin: [-11.4 mm, 2.6 mm, 11.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame p2 = place(origin: [0 mm, 2.6 mm, 11.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame p3 = place(origin: [11.4 mm, 2.6 mm, 11.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame p4 = place(origin: [0 mm, 2.6 mm, 5.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame g1 = place(origin: [-7.5 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame g2 = place(origin: [7.5 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame s4 = place(origin: [-3.6 mm, 2.15 mm, 151.9 mm], z: [0, 0, 1], x: [1, 0, 0])
   // Wspólny punkt odniesienia wszystkich części
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

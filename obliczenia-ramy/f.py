@@ -9,6 +9,8 @@ def wedge(o,p,y0,y1):
     ps=[o.addPoint(x,y0,z) for x,z in p]; ls=[o.addLine(ps[i],ps[(i+1)%len(ps)]) for i in range(len(ps))]
     s=o.addPlaneSurface([o.addCurveLoop(ls)]); return [e for e in o.extrude([(2,s)],0,y1-y0,0) if e[0]==3]
 def ex(o,b,ins,ss):
+    if os.environ.get('PORTY'):   # gniazda na uszczelki portów: 1 mm ścianki na zewnątrz, wybranie 10,64 x 4,9 mm
+        for x in(-7.5,7.5): b,_=o.cut(b,bx(o,x-5.32+.9,x+5.32-.9,-2.45,2.45,1,3)+bx(o,x-5.32,x+5.32,-1.55,1.55,1,3))
     g=[]
     for x in(-37.25,37.25):
         for z in(36,62,90,120): g+=bx(o,37.4 if x>0 else -38,38 if x>0 else -37.4,4.85,6,z-2.35,z+2.35)
@@ -63,6 +65,7 @@ def ex(o,b,ins,ss):
         if EX.get('cut'): q,_=o.cut(q,add(EX['cut']))
         pc=pc+q
     b,_=o.fuse(b,pc)
+    if os.environ.get('ULGA'): ins,_=o.cut(ins,sum((bx(o,*q) for q in json.loads(os.environ['ULGA'])),[]))
     ins,_=o.cut(ins,b,removeTool=False)
     return b,ins,ss
 X,T,M=build(lc=2.2,lf=lf,rib=A,extra=ex);fe=FE(X,T,M);print(V,lf,'ZL',ZL,'tworzywo E',PLE,'wytrz',PLS,len(X),np.bincount(M),'V tworzywa',fe.vol[M==1].sum().round(0),'V al',fe.vol[M==0].sum().round(0));run(fe,V)

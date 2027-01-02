@@ -9,7 +9,7 @@ for t,f in sheets:
     s=[c for c in left if f(c['ref'])];left=[c for c in left if c not in s];used.append((t,s))
 root=U()
 def build(fn,title,cs,page):
-    out=[f'(kicad_sch (version 20230121) (generator pcphone) (uuid {root if page==1 else U()}) (paper "{"A2" if len(cs)>20 else "A3"}")\n(title_block (title "PC-PHONE 01: {title}") (rev "N") (comment 1 "Schemat blokowy. Jedna linia to cala grupa sygnalow."))\n(lib_symbols\n'];inst=[]
+    out=[f'(kicad_sch (version 20230121) (generator pcphone) (uuid {root if page==1 else U()}) (paper "{"A2" if len(cs)>20 else "A3"}")\n(title_block (title "PC-PHONE 01: {title}") (rev "R") (comment 1 "Schemat blokowy. Jedna linia to cala grupa sygnalow."))\n(lib_symbols\n'];inst=[]
     x=60;y=30;rowh=0
     for c in cs:
         n=c['ref'];pins=list(c['pins'].items());k=(len(pins)+1)//2;w=45.72 if len(pins)>2 else 25.4;h=g(2.54*k+2.54)

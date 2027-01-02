@@ -171,6 +171,19 @@ The phone has a regular x86-64 processor, the Intel Core Ultra 5 226V from the L
 
 Touch, cameras, modem, sound and sleep will have to be checked separately in every system. For example, users report [the display freezing after sleep](https://discussion.fedoraproject.org/t/lunar-lake-arc-130v-140v-graphic-freezing-on-resume-from-suspend/199710) on laptops with this processor family.
 
+## USB-C ports
+
+![Bottom of the phone from the back without and with the steel bridge, and a section through a USB-C port with its silicone seal; captions in Polish](obrazy/porty-usb-c.png)
+
+Frequent docking should not push the ports in or crack their board, so both sockets rest on the metal frame.
+
+- **Mounting:** a steel bridge on three M1.4 screws and an M1.6 stud carries the plug force into the frame. The screws pass through small holes in the port board, whose corners next to the sockets are rounded. By estimate, a 100 N push (about 10 kg) moves the socket by about 0.01 mm.
+- **Sealing:** each socket has a silicone ring in a recess of the frame.
+- **IP68 is a goal, not a confirmed rating.** The buttons, slider, microphones and back cover must be sealed too, and only testing a prototype can settle the rating.
+- **Repair:** worn ports are replaced together with the small lower board, with nothing to unglue.
+
+The [Same Sky UJ40-C-MSMT-TR-68](https://www.sameskydevices.com/product/interconnect/connectors/usb-connectors/uj40-c-msmt-tr-68) socket is only a candidate so far. Its dimensions must be taken from the maker's drawing.
+
 ## GPS and navigation
 
 ![Top of the phone from the back with the two upper antennas, and the board from the screen side with the 5G and GPS modem; captions in Polish](obrazy/gps-w-telefonie.png)
@@ -204,6 +217,7 @@ The full documentation is in Polish: [dokumentacja/projekt.md](dokumentacja/proj
 | `gamepad` | STL files for the sliding gamepad, two rails in DXF and STEP; no electronics |
 | `podstawka-podrozna` | STL files and calculations for the folding travel stand |
 | `obliczenia-ramy` | frame strength calculations |
+| `obliczenia-portow` | USB-C port mounting calculations |
 
 Licences: hardware CERN-OHL-S-2.0, calculations and helper scripts MIT, documentation and images CC BY-SA 4.0. Details: [LICENCJE.md](LICENCJE.md).
 
