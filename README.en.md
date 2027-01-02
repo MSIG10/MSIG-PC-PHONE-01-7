@@ -219,6 +219,8 @@ The full documentation is in Polish: [dokumentacja/projekt.md](dokumentacja/proj
 | `obliczenia-ramy` | frame strength calculations |
 | `obliczenia-portow` | USB-C port mounting calculations |
 
+Related projects (in Polish): [MSIG PC-TV](https://github.com/MSIG10/MSIG-PC-TV), a TV with a swappable computer, and [MSIG nanoPC](https://github.com/MSIG10/MSIG-nanoPC), a small PC concept in the size of the Dell Wyse 3040, with or without a fan.
+
 Licences: hardware CERN-OHL-S-2.0, calculations and helper scripts MIT, documentation and images CC BY-SA 4.0. Details: [LICENCJE.md](LICENCJE.md).
 
 Made with help from Claude (Anthropic). Product names belong to their owners; this project is not affiliated with them.

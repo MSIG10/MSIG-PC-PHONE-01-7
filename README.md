@@ -272,6 +272,10 @@ Skrypty rysujące płytki wymagają KiCad 7, a obliczenia bibliotek wymienionych
 
 Pliki `.part.txt` i `.asm.txt` to tekstowy zapis modelu z narzędzia 3D Builds w Claude. Nie otworzy ich zwykły program CAD. Dlatego obok są pliki STEP z całymi złożeniami: `telefon.step`, `etui.step`, `podstawka.step`, `dok.step`, `gamepad.step`, `gamepad-zlozony.step`, `podstawka-podrozna.step` i `skrzynka-egpu.step`. Można je otworzyć i zmieniać na przykład w FreeCAD, ale bez historii operacji. Po zmianie generatorów pliki STEP trzeba wyeksportować od nowa.
 
+## Podobne projekty
+
+[MSIG PC-TV](https://github.com/MSIG10/MSIG-PC-TV), telewizor z wymiennym komputerem, i [MSIG nanoPC](https://github.com/MSIG10/MSIG-nanoPC), mały komputer w wymiarach Dell Wyse 3040, z wentylatorem albo bez.
+
 ## Licencje
 
 Sprzęt: CERN-OHL-S-2.0. Obliczenia i skrypty pomocnicze: MIT. Dokumentacja i obrazy: CC BY-SA 4.0. Dokładny podział jest w [LICENCJE.md](LICENCJE.md).
